@@ -1,0 +1,24 @@
+# One equation per line. Blank lines and # comments are ignored.
+
+# explicit functions
+f(x,y,z) = xy + 6zx + xy
+g(x) = 3x^2 + 2sinx - e^x
+damped(t) = A e^(-gamma t) cos(omega t)
+
+# plain equations
+circle: x^2 + y^2 = 4
+
+# ODEs (prime or Leibniz notation)
+oscillator: y'' + 3y' + 2y = sin(x)
+decay: dy/dt = -k y
+vdp: x(t): x'' - mu(1 - x^2) x' + x = 0
+
+# PDEs (subscript, Leibniz or ∂ notation)
+heat: u_t = k u_xx
+wave: ∂²u/∂t² = c² ∂²u/∂x²
+laplace: u_xx + u_yy = 0
+advection: u_t + c u_x = 0
+
+# a trailing backslash continues a line
+long(x) = x^4 - 3x^3 \
+          + 2x^2 - x + 1
