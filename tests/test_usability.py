@@ -157,3 +157,33 @@ def test_astro_textbook_values():
         A.star(L="1 L_sun")
     # classical.kepler is a different function and must not be shadowed by astro.kepler
     assert "e" in lb.classical.kepler.__signature__.parameters
+
+
+# ---------------------------------------------------------------- quantities
+def test_values_keep_their_units_and_arithmetic_is_checked():
+    v = lb.value
+    assert repr(v("5 mm") + v("2 cm")) == "25 mm"
+    assert repr((v("100 m") / v("9.58 s")).to("km/h")) == "37.5783 km/h"
+    assert repr(v("2 kg") * v("9.81 m/s^2")) == "19.62 N"
+    assert repr(v("1 atm").to("kPa")) == "101.325 kPa"
+    assert v("10 mm") / v("2 mm") == 5                       # same units cancel to a plain number
+    assert repr(v("25 °C") + v("5 K")) == "30 °C"
+    for bad in (lambda: v("5 K") + v("5 mm"), lambda: v("5 mm") + 3, lambda: v("5 mm") < v("2 s"),
+                lambda: v("5 mm").to("kg"), lambda: v("25 °C") + v("25 °C")):
+        with pytest.raises(lb.UnitError):
+            bad()
+    assert v("4.7k") == 4700 and not isinstance(v("4.7k"), lb.Quantity)   # shorthand stays a number
+    assert v("30°") == 30 and not isinstance(v("30°"), lb.Quantity)        # angles: plain degrees
+
+
+def test_toolkits_and_formulas_accept_quantities():
+    v = lb.value
+    r = lb.mechanics.Beam(v("6 m")).point(v("10 kN"), at=v("2 m")).solve()
+    assert close(r.R_a, 20000 / 3)
+    assert close(lb.astro.kepler(a=v("1 AU")).P_days, 365.25)
+    with pytest.raises(lb.UnitError, match="temperature"):
+        lb.earth.saturation_vapour_pressure(T_C=v("5 m"))
+    E = lb.formula("E = hc/lambda")(lambda_=v("500 nm"))["E"]
+    assert isinstance(E, lb.Quantity) and close(E.value_in("eV"), 2.47968)
+    with pytest.raises(lb.UnitError, match="an energy"):
+        E + v("1 m")

@@ -1228,7 +1228,7 @@ def _friendly(fn, qual):
         if unit_params and _VALUE[0] is not None:
             for p, u in unit_params.items():         # T_C="300 K" → 26.85, L_km="5000 m" → 5
                 v = bound.arguments.get(p)
-                if isinstance(v, str) and re.search(r"[A-Za-z°%]", v):
+                if (isinstance(v, str) and re.search(r"[A-Za-z°%]", v)) or type(v).__name__ == "Quantity":
                     try:
                         bound.arguments[p] = _VALUE[0](v, unit=u, name=p)
                     except InputError as exc:

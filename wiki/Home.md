@@ -104,25 +104,49 @@ astro.escape_velocity  v_esc = √(2GM/R) and circular orbit speed √(GM/R) at 
 
 ## Writing numbers and units
 
-`lb.value` (and every function that takes a number) reads numbers the way you'd write them on paper. Results are in SI units.
+`lb.value` (and every function that takes a number) reads numbers the way you'd write them on paper. A number with a unit stays a quantity that knows its unit:
 
 ```python
-lb.value("4.7 kΩ"), lb.value("100nF"), lb.value("5 m"), lb.value("2 mm"), lb.value("18 kN/m^3")
+lb.value("4.7 kΩ"), lb.value("100nF"), lb.value("5 m"), lb.value("18 kN/m^3"), lb.value("25 °C")
 ```
 
 <!-- out -->
 ```text
-(4700, 1/10000000, 5, 1/500, 18000)
+(4.7 kΩ, 100 nF, 5 m, 18 kN/m^3, 25 °C)
 ```
 <!-- /out -->
 
+So arithmetic checks units, and `.to()` changes the unit a result is shown in:
+
 ```python
-lb.value("25 °C"), lb.value("3 ft"), lb.value("1 AU"), lb.value("30°"), lb.value("4.7k")
+lb.value("5 mm") + lb.value("2 cm"), (lb.value("100 m") / lb.value("9.58 s")).to("km/h")
 ```
 
 <!-- out -->
 ```text
-(5963/20, 1143/1250, 149597870700, 30, 4700)
+(25 mm, 37.5783 km/h)
+```
+<!-- /out -->
+
+```python raises
+lb.value("5 K") + lb.value("5 mm")
+```
+
+<!-- out -->
+```text
+UnitError: can't add 5 K (a temperature) and 5 mm (a length): they're different kinds of quantity
+```
+<!-- /out -->
+
+Engineering shorthand gives plain numbers, and angles are plain numbers in degrees:
+
+```python
+lb.value("4.7k"), lb.value("2.2u"), lb.value("30°"), lb.value("0.5 rad")
+```
+
+<!-- out -->
+```text
+(4700, 11/5000000, 30, 90/pi)
 ```
 <!-- /out -->
 
@@ -161,7 +185,7 @@ UnitError: '1 Mpa': unknown unit 'Mpa' in 'Mpa'. Did you mean 'MPa' or 'mPa'?
 <!-- /out -->
 
 ```python
-lb.value("300 K", unit="°C"), lb.in_units("1 atm", "kPa")
+lb.value("300 K", unit="°C"), lb.value("1 atm").value_in("kPa")
 ```
 
 <!-- out -->
@@ -275,7 +299,7 @@ ParseError: this '(' is never closed — add a ')'
 
 ## Conventions in one place
 
-- **Numbers and units**: SI prefixes and units are read (`"4.7 kΩ"`, `"2 mm"`, `"18 kN/m^3"`, `"25 °C"`, `"1 AU"`) and converted to SI. Engineering shorthand works too (`"4.7k"`, `"2.2u"`, `"1meg"`), but `m`, `M`, `K` and `T` straight after a number are refused as ambiguous: write `"5 m"` or `"5 mm"`. Angles are in degrees (`"30°"`, `"0.5 rad"` → 28.65). Inside a netlist, SPICE habits apply: `4.7K` is kilo and `10m` is milli.
+- **Numbers and units**: SI prefixes and units are read (`"4.7 kΩ"`, `"2 mm"`, `"18 kN/m^3"`, `"25 °C"`, `"1 AU"`) into quantities that keep their unit, so adding a length to a temperature is an error; functions work with their SI values. Engineering shorthand works too (`"4.7k"`, `"2.2u"`, `"1meg"`), but `m`, `M`, `K` and `T` straight after a number are refused as ambiguous: write `"5 m"` or `"5 mm"`. Angles are in degrees (`"30°"`, `"0.5 rad"` → 28.65). Inside a netlist, SPICE habits apply: `4.7K` is kilo and `10m` is milli.
 - **Results**: a `Result` is a dict that prints as a report; `r.V_th` and `r["V_th"]` are the same, and a misspelt key suggests the right one. Numbers print as decimals with the exact form beside them when it's short (`18.6667  (= 56/3)`); the exact value is what's stored. `lb.display(numbers="decimal")` or `"exact"` changes that.
 - **Tables**: `t["V"]` is a column, `t["R1"]` the row that starts with R1.
 - **Symbols**: `lb.s` (Laplace), `lb.t` (time, positive), `lb.w` (ω). Unknown names in strings become positive symbols.

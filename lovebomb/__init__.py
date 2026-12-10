@@ -37,7 +37,8 @@ from . import _engineering, _maths
 from ._maths import (ODE, PDE, Fn, InputError, display, ODESystem, ParseError, Relation, Result, Table, define, defined,
                      forget, load, loads, orthogonal_trajectories, parse, save, system)
 from ._engineering import (Formula, FormulaSet, Quantity, UnitError, const, formula, formula_constants,
-                           load_formulas, in_units, j, phasor, polar, s, t, value, w)
+                           load_formulas, in_units, j, phasor, polar, s, t, w)
+from ._engineering import _public_value as value
 
 MATHS_TOOLKITS = ['linalg', 'calculus', 'transforms', 'vector', 'complex_analysis', 'pde_tools', 'numerical',
                   'probability', 'stats', 'markov', 'discrete', 'graphs', 'algebra', 'numbertheory',

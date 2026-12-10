@@ -2,7 +2,7 @@
 
 ## How do I write numbers?
 
-With units, the way you'd write them on paper: `"4.7 kΩ"`, `"100nF"`, `"5 m"`, `"2 mm"`, `"18 kN/m^3"`, `"9.81 m/s^2"`, `"25 °C"`, `"1 atm"`, `"3 ft"`, `"1.2 AU"`, `"2 M_sun"`. Everything is converted to SI (°C to kelvin). Angles stay in degrees, since that's what every function here expects (`"0.5 rad"` becomes 28.65°). Engineering shorthand still works for the unambiguous prefixes (`"4.7k"`, `"2.2u"`, `"10n"`, `"1meg"`, `"5G"`), and phasors are `"230∠-30"` or `"230<-30"` (degrees, or add `rad`).
+With units, the way you'd write them on paper: `"4.7 kΩ"`, `"100nF"`, `"5 m"`, `"2 mm"`, `"18 kN/m^3"`, `"9.81 m/s^2"`, `"25 °C"`, `"1 atm"`, `"3 ft"`, `"1.2 AU"`, `"2 M_sun"`. A number with a unit stays a `Quantity`: arithmetic checks dimensions (`lb.value("5 K") + lb.value("5 mm")` is an error), `.to("mm")` changes the display unit, `.si` is the exact SI value, and functions receive the SI value (°C as kelvin). Angles stay in degrees, since that's what every function here expects (`"0.5 rad"` becomes 28.65°). Engineering shorthand still works for the unambiguous prefixes (`"4.7k"`, `"2.2u"`, `"10n"`, `"1meg"`, `"5G"`), and phasors are `"230∠-30"` or `"230<-30"` (degrees, or add `rad`).
 
 ```python
 import lovebomb as lb
@@ -12,7 +12,7 @@ lb.value("10 kΩ"), lb.value("4.7nF"), lb.value("1meg"), lb.value("300 K"), lb.v
 
 <!-- out -->
 ```text
-(10000, 47/10000000000, 1000000, 300, 5 + 3*I)
+(10 kΩ, 4.7 nF, 1000000, 300 K, 5 + 3*I)
 ```
 <!-- /out -->
 

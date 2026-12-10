@@ -35,17 +35,20 @@ Installing is optional: run Python from this folder and `import lovebomb` finds 
 
 ## Numbers and units
 
-Anywhere a number goes, you can write it with units. It's converted to SI.
+Anywhere a number goes, you can write it with units. A number with a unit stays a quantity that knows its unit, so arithmetic is checked:
 
 ```python
-lb.value("4.7 kΩ")        # 4700
-lb.value("18 kN/m^3")     # 18000
-lb.value("5 m"), lb.value("2 mm"), lb.value("25 °C"), lb.value("3 ft"), lb.value("1 AU")
-lb.value("4.7k"), lb.value("2.2u"), lb.value("1meg")      # engineering shorthand still works
-lb.value("300 K", unit="°C")                              # 26.85 (and checks it's a temperature)
+lb.value("5 mm") + lb.value("2 cm")          # 25 mm
+lb.value("100 m") / lb.value("9.58 s")       # 10.4384 m/s      → .to("km/h") gives 37.5783 km/h
+lb.value("2 kg") * lb.value("9.81 m/s^2")    # 19.62 N
+lb.value("5 K") + lb.value("5 mm")           # UnitError: can't add 5 K (a temperature) and 5 mm (a length)
+lb.value("1 atm").value_in("kPa")            # 101.325
+lb.value("4.7k"), lb.value("2.2u")           # engineering shorthand: plain numbers 4700, 2.2e-6
 ```
 
-Shorthand that could mean two things is refused, with the fix in the message. `"5m"` could be milli or metres, `"4.7K"` kilo or kelvin, `"1M"` mega or molar, `"10T"` tera or tesla. Inside a netlist, SPICE habits apply (`4.7K` is kilo, `10m` is milli). Angles are in degrees (`"30°"`, `"0.5 rad"`).
+Every toolkit function takes quantities (or strings with units) and works in SI internally. `q.si` is the exact SI value. Angles are plain numbers in degrees (`"30°"`, `"0.5 rad"`).
+
+Shorthand that could mean two things is refused, with the fix in the message. `"5m"` could be milli or metres, `"4.7K"` kilo or kelvin, `"1M"` mega or molar, `"10T"` tera or tesla. Inside a netlist, SPICE habits apply (`4.7K` is kilo, `10m` is milli).
 
 ## Results you can read
 
@@ -65,7 +68,7 @@ Stored values are never rounded. To change the printing, use `lb.display(numbers
 
 ```python
 f = lb.formula("E = hc/lambda")     # h, c recognised; 'hc' is read as h·c
-f(lambda_="500 nm")                 # E = 3.97289e-19 J   (unit worked out from the inputs)
+f(lambda_="500 nm")                 # E = 3.97289e-19 J   (a quantity: .to("eV") → 2.47968 eV)
 f(E="2 eV")                         # λ = 6.19921e-07 m
 f.solve_for("lambda")               # λ = c·h/E
 

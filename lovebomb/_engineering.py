@@ -360,6 +360,11 @@ def value(v, vars=("s", "t", "omega", "x", "y", "z"), unit=None, name=None):
     that says how to write it.
     """
     label = f"{name} = " if name else ""
+    if isinstance(v, Quantity):
+        try:
+            return v._in(unit) if unit else v.si
+        except UnitError as err:
+            raise UnitError(f"{label}{err}") from None
     if isinstance(v, sp.Basic):
         return v
     if isinstance(v, bool):
@@ -421,6 +426,248 @@ sf._VALUE[0] = value
 def in_units(v, unit):
     """Convert a value with units to the given unit: in_units("3 ft", "m") → 0.9144, in_units("1 atm", "kPa")."""
     return value(v, unit=unit)
+
+
+# --------------------------------------------------------------------------- quantities
+# lb.value("5 mm") returns a Quantity: a number that keeps its unit, so arithmetic is checked.
+# 5 mm + 2 cm = 25 mm, (3 m)/(2 s) = 1.5 m/s, but 5 K + 5 mm raises an error naming both.
+# Toolkit functions take Quantities wherever they take numbers (they receive the SI value).
+
+_TEMPERATURE_UNITS = ("°C", "degC", "°F", "degF")
+
+
+def _unit_factor(u):
+    """(factor to SI, dimension) of a unit text, including °C/°F (as kelvin-sized steps)."""
+    if u in ("°C", "degC"):
+        return sp.Integer(1), _dim(K=1)
+    if u in ("°F", "degF"):
+        return _R(5, 9), _dim(K=1)
+    return _parse_unit(u)
+
+
+class Quantity:
+    """A value with a unit. Arithmetic checks dimensions; .to("mm") changes the unit it's shown in.
+
+        L = lb.value("5 mm") + lb.value("2 cm")      # 25 mm
+        v = lb.value("100 m") / lb.value("9.58 s")   # 10.4384 m/s
+        v.to("km/h")                                  # 37.5783 km/h
+        lb.value("5 K") + lb.value("5 mm")           # UnitError: can't add a temperature and a length
+
+    q.si is the exact value in SI units, float(q) the same as a float, q.dim its dimension.
+    """
+
+    __slots__ = ("si", "dim", "unit")
+
+    def __init__(self, si, dim, unit=None):
+        self.si = sp.sympify(si)
+        self.dim = tuple(sp.Rational(x) for x in dim)
+        self.unit = unit if unit is not None else _dims_text_si(self.dim)
+
+    # ---------------------------------------------------------------- conversion
+    def _in(self, unit):
+        """The number this quantity is in another unit (checks it's the same kind of quantity)."""
+        u = unit.strip()
+        f, d = _unit_factor(u)
+        if d != self.dim:
+            raise UnitError(f"can't express {self} ({_quantity(self.dim)}) in {u} ({_quantity(d)})")
+        if u in ("°C", "degC"):
+            return self.si - _R("273.15")
+        if u in ("°F", "degF"):
+            return (self.si - _R("273.15")) * _R(9, 5) + 32
+        return self.si / f
+
+    def to(self, unit):
+        """The same quantity shown in another unit: lb.value("1 atm").to("kPa") → 101.325 kPa."""
+        self._in(unit)
+        return Quantity(self.si, self.dim, unit.strip())
+
+    def value_in(self, unit):
+        """Just the number, in the given unit: lb.value("2 ft").value_in("mm") → 609.6."""
+        return self._in(unit)
+
+    @property
+    def magnitude(self):
+        """The number in the unit it's shown in."""
+        return self._in(self.unit) if self.unit else self.si
+
+    def __float__(self):
+        return float(self.si)
+
+    def __complex__(self):
+        return complex(sp.N(self.si))
+
+    def _sympy_(self):
+        return self.si
+
+    # ---------------------------------------------------------------- arithmetic
+    @staticmethod
+    def _lift(o):
+        if isinstance(o, Quantity):
+            return o
+        if isinstance(o, str):
+            o = _public_value(o)
+            return o if isinstance(o, Quantity) else Quantity(o, _D0, "")
+        return Quantity(sp.sympify(o), _D0, "")
+
+    def _same_kind(self, o, verb):
+        if self.dim != o.dim:
+            a = f"{self} ({_quantity(self.dim)})"
+            b = f"{o} ({_quantity(o.dim)})" if o.unit or o.dim != _D0 else f"{o.magnitude} (a plain number)"
+            raise UnitError(f"can't {verb} {a} and {b}: they're different kinds of quantity")
+
+    def __add__(self, o):
+        o = self._lift(o)
+        self._same_kind(o, "add")
+        if self.unit in _TEMPERATURE_UNITS and o.unit in _TEMPERATURE_UNITS:
+            raise UnitError(f"adding two temperatures on the {self.unit} scale ({self} + {o}) is ambiguous: "
+                            f"for a temperature change write it in K ('5 K'), or convert both with .to('K')")
+        return Quantity(self.si + o.si, self.dim, self.unit)
+
+    def __radd__(self, o):
+        return self._lift(o).__add__(self)
+
+    def __sub__(self, o):
+        o = self._lift(o)
+        self._same_kind(o, "subtract")
+        return Quantity(self.si - o.si, self.dim, self.unit)
+
+    def __rsub__(self, o):
+        return self._lift(o).__sub__(self)
+
+    def __neg__(self):
+        return Quantity(-self.si, self.dim, self.unit)
+
+    def __pos__(self):
+        return self
+
+    def __abs__(self):
+        return Quantity(abs(self.si), self.dim, self.unit)
+
+    def __mul__(self, o):
+        if not isinstance(o, (Quantity, str)):
+            return Quantity(self.si * sp.sympify(o), self.dim, self.unit if self.unit not in _TEMPERATURE_UNITS else None)
+        o = self._lift(o)
+        d = tuple(a + b for a, b in zip(self.dim, o.dim))
+        return Quantity(self.si * o.si, d) if d != _D0 else self.si * o.si
+
+    def __rmul__(self, o):
+        return self.__mul__(o)
+
+    def __truediv__(self, o):
+        if not isinstance(o, (Quantity, str)):
+            return Quantity(self.si / sp.sympify(o), self.dim, self.unit if self.unit not in _TEMPERATURE_UNITS else None)
+        o = self._lift(o)
+        d = tuple(a - b for a, b in zip(self.dim, o.dim))
+        return Quantity(self.si / o.si, d) if d != _D0 else self.si / o.si
+
+    def __rtruediv__(self, o):
+        return self._lift(o).__truediv__(self)
+
+    def __pow__(self, p):
+        if isinstance(p, Quantity):
+            if p.dim != _D0:
+                raise UnitError(f"can't raise to the power of {p}: an exponent has to be a plain number")
+            p = p.si
+        p = sp.nsimplify(p)
+        return Quantity(self.si ** p, tuple(x * p for x in self.dim))
+
+    def sqrt(self):
+        return self ** sp.Rational(1, 2)
+
+    # ---------------------------------------------------------------- comparison
+    def _cmp(self, o, verb):
+        o = self._lift(o)
+        self._same_kind(o, verb)
+        return float(self.si), float(o.si)
+
+    def __lt__(self, o):
+        a, b = self._cmp(o, "compare")
+        return a < b
+
+    def __le__(self, o):
+        a, b = self._cmp(o, "compare")
+        return a <= b
+
+    def __gt__(self, o):
+        a, b = self._cmp(o, "compare")
+        return a > b
+
+    def __ge__(self, o):
+        a, b = self._cmp(o, "compare")
+        return a >= b
+
+    def __eq__(self, o):
+        if isinstance(o, Quantity):
+            return self.dim == o.dim and sp.simplify(self.si - o.si) == 0
+        try:                                  # a plain number compares with the SI value
+            return bool(sp.simplify(self.si - sp.sympify(o)) == 0)
+        except (sp.SympifyError, TypeError):
+            return NotImplemented
+
+    def __hash__(self):
+        return hash((self.si, self.dim))
+
+    # ---------------------------------------------------------------- display
+    def __repr__(self):
+        m = self.magnitude
+        try:
+            num = sf._dec(m) if not (isinstance(m, sp.Basic) and m.free_symbols) else sp.sstr(m)
+        except (TypeError, ValueError):
+            num = sp.sstr(m)
+        if not self.unit:
+            return num
+        return f"{num}{'' if self.unit in ('°', '%') else ' '}{self.unit}"
+
+    __str__ = __repr__
+
+    def _repr_latex_(self):
+        return f"${sp.latex(sp.N(self.magnitude, 6))}\\ \\mathrm{{{self.unit}}}$"
+
+
+def _dims_text_si(d):
+    """The tidiest SI name for a dimension: 'N', 'J', 'm/s', 'kg/m^3' …"""
+    return _dims_text(d) if d != _D0 else ""
+
+
+def _public_value(v, vars=("s", "t", "omega", "x", "y", "z"), unit=None, name=None):
+    """Read a number the way you'd write it. With a unit you get a Quantity that keeps it:
+
+        lb.value("5 mm")                    # 5 mm     (a Quantity; .si = 1/200 m)
+        lb.value("5 mm") + lb.value("2 cm") # 25 mm
+        lb.value("5 K") + lb.value("5 mm")  # UnitError: different kinds of quantity
+        lb.value("18 kN/m^3").to("N/m^3")   # 18000 N/m^3
+        lb.value("4.7k"), lb.value("2.2u")  # 4700, 11/5000000   (shorthand: plain numbers)
+        lb.value("30°")                     # 30  (angles are plain numbers in degrees)
+        lb.value("300 K", unit="°C")        # 26.85  (a plain number in the unit you ask for)
+        lb.value("1/(s C)")                 # expressions stay SymPy expressions
+
+    Ambiguous shorthand such as '5m' (milli or metres?) or '4.7K' (kilo or kelvin?) raises an error that
+    says how to write it. Every toolkit function accepts Quantities (and strings with units) as inputs.
+    """
+    if isinstance(v, Quantity):
+        return v._in(unit) if unit else v
+    if unit is not None or not isinstance(v, str):
+        return value(v, vars=vars, unit=unit, name=name)
+    si = value(v, vars=vars, name=name)               # all the checking and error messages
+    m = _NUMBER.match(v.strip())
+    if not m or not re.match(r"[A-Za-zΩµμ°Å%_]", m.group(3).strip() or "x"):
+        return si
+    rest, gap = m.group(3).strip(), m.group(2)
+    if rest in _LONE_PREFIX or (rest in vars and not (gap and rest == "s")):
+        return si
+    if rest in _TEMPERATURE_UNITS:
+        return Quantity(si, _dim(K=1), rest)
+    try:
+        f, d = _parse_unit(rest)
+    except UnitError:
+        return si                                       # it was maths after all ('2 pi', '3 x')
+    if d == _D0:
+        return si                                       # degrees, %, rpm, dB: plain numbers by convention
+    return Quantity(si, d, rest)
+
+
+_public_value.__name__ = _public_value.__qualname__ = "value"
+
 
 
 def vector(v, vars=("x", "y", "z", "t", "r", "theta", "phi")):
@@ -12529,6 +12776,8 @@ def _dims_text(d):
 
 def _value_dims(v):
     """(SI value, dimension or None if the input had no unit)."""
+    if isinstance(v, Quantity):
+        return v.si, v.dim
     if isinstance(v, str):
         m = _NUMBER.match(v)
         rest = m.group(3).strip() if m else ""
@@ -12567,20 +12816,6 @@ def _expr_dims(e, dims):
                 return d
         return None
     return _D0 if all(_expr_dims(a, dims) is not None for a in e.args) else None
-
-
-class Quantity(float):
-    """A number with a unit for display: Quantity(3.97e-19, "J") prints as 3.97289e-19 J."""
-
-    def __new__(cls, x, unit=""):
-        q = super().__new__(cls, x)
-        q.unit = unit
-        return q
-
-    def __repr__(self):
-        return f"{sf._dec(float(self))}{' ' + self.unit if self.unit else ''}"
-
-    __str__ = __repr__
 
 
 class Formula:
@@ -12670,15 +12905,13 @@ class Formula:
         pos = [r for r in real if r > 0]
         pick = pos or real
         symbolic = sp.solve(sp.Eq(self.lhs, self.rhs), q)
-        unit = ""
-        if symbolic:
-            d = _expr_dims(symbolic[0], {k: v for k, v in dims.items()})
-            unit = _dims_text(d) if d is not None else ""
+        d = _expr_dims(symbolic[0], dict(dims)) if symbolic else None
+        wrap = (lambda r: Quantity(sp.Float(r, 15), d)) if d is not None and d != _D0 else float
         out = Result()
         if pick:
-            out[_show_name(q)] = Quantity(pick[0], unit)
+            out[_show_name(q)] = wrap(pick[0])
             if len(pick) > 1:
-                out["other_roots"] = [Quantity(r, unit) for r in pick[1:]]
+                out["other_roots"] = [wrap(r) for r in pick[1:]]
         else:
             out[_show_name(q)] = [complex(z) for z in nums]
         out["formula"] = (f"{_show_name(q)} = " + sp.sstr(symbolic[0]).replace("lamda", "λ").replace("**", "^")
@@ -12763,7 +12996,7 @@ class FormulaSet(list):
                     continue
                 n = missing[0]
                 val = r[n]
-                have[n] = f"{float(val)!r} {val.unit}".strip() if isinstance(val, Quantity) and val.unit else float(val)
+                have[n] = val
                 steps.add(n, val, f.name or f.text)
                 progress = True
         if not steps.rows:
