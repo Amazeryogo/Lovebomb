@@ -36,17 +36,17 @@ c.dc()
 <!-- out -->
 ```text
 nodes:
-    node   V
-    ────  ──
-       1  10
-       2   6
+    node  V [V]
+    ────  ─────
+       1     10
+       2      6
 elements:
-    element   V   I    P
-    ───────  ──  ──  ───
-         V1  10  -2  -20
-         R1   4   2    8
-         R2   6   2   12
-power_balance: 'supplied 20.0 W = absorbed 20.0 W'
+    element  V [V]  I [A]  P [W]
+    ───────  ─────  ─────  ─────
+    V1          10     -2    -20
+    R1           4      2      8
+    R2           6      2     12
+power_balance: supplied 20.0 W = absorbed 20.0 W
 ```
 <!-- /out -->
 
@@ -94,7 +94,7 @@ d.max_power("2")
 ```text
 R_L: 1.93548
 P_max: 4.35484
-rule: 'R_L = R_th, P = V_th²/(4R_th)'
+rule: R_L = R_th, P = V_th²/(4R_th)
 ```
 <!-- /out -->
 
@@ -133,9 +133,9 @@ two.superposition("V(2)")
 Superposition for V(2)
 source     V(2)
 ──────  ───────
-    V1  6.66667
-    I1        4
- total  10.6667
+V1      6.66667
+I1            4
+total   10.6667
 ```
 <!-- /out -->
 
@@ -155,22 +155,22 @@ ac.ac(omega=1)
 <!-- out -->
 ```text
 nodes:
-    node          V
+    node  V [V]
     ────  ─────────
-       1        100
+       1  100
        2  80∠36.87°
 elements:
-    element           V           I       S = V I*
+    element  V [V]       I [A]       S = V I* [VA]
     ───────  ──────────  ──────────  ─────────────
-         V1         100   20∠126.9°  (-1200-1600j)
-         R1  60∠-53.13°  20∠-53.13°           1200
-         L1   80∠36.87°  20∠-53.13°          1600j
+    V1       100         20∠126.9°   (-1200-1600j)
+    R1       60∠-53.13°  20∠-53.13°  1200
+    L1       80∠36.87°   20∠-53.13°  1600j
 ```
 <!-- /out -->
 
 ## Transients by Laplace
 
-Constant sources are steps at t = 0; `ic=` sets initial states. `transient` inverts symfn's Laplace solution.
+Constant sources are steps at t = 0; `ic=` sets initial states. `transient` inverts lovebomb's Laplace solution.
 
 ```python
 rlc = lb.circuits.Circuit("""
@@ -263,16 +263,16 @@ equations: [Eq(6*I1 + 2*I2 - 10, 0), Eq(2*I1 + 3*I2 - 5, 0)]
 loop_currents:
     loop  chord   current
     ────  ─────  ────────
-      I1     R2   1.42857
-      I2     R3  0.714286
+    I1    R2      1.42857
+    I2    R3     0.714286
 branch_currents:
     branch   current
     ──────  ────────
-        V1  -2.14286
-        R1   2.14286
-        R2   1.42857
-        R3  0.714286
-        V2  0.714286
+    V1      -2.14286
+    R1       2.14286
+    R2       1.42857
+    R3      0.714286
+    V2      0.714286
 ```
 <!-- /out -->
 
@@ -291,7 +291,7 @@ Q:
     ⎢0  0  0   -1  1⎥
     ⎢               ⎥
     ⎣0  1  -1  -1  0⎦
-check: 'Q·Bᵀ = 0: True'
+check: Q·Bᵀ = 0: True
 ```
 <!-- /out -->
 
@@ -357,13 +357,13 @@ expansion:
             ⎛ 2    ⎞   2⋅s
           2⋅⎝s  + 4⎠      
 elements:
-                  term  element  value         ≈  connection
-    ──────────────────  ───────  ─────  ────────  ──────────
-                   2*s        L      2         2      series
-               9/(2*s)        C    2/9  0.222222      series
-    15*s/(2*(s^2 + 4))        C   2/15  0.133333        tank
-    15*s/(2*(s^2 + 4))        L   15/8     1.875        tank
-form: 'Z(s) = k∞ s + k₀/s + Σ 2kᵢ s/(s² + ωᵢ²)  (series connection)'
+    term                element     value         ≈  connection
+    ──────────────────  ───────  ────────  ────────  ──────────
+    2*s                 L               2         2  series
+    9/(2*s)             C        0.222222  0.222222  series
+    15*s/(2*(s^2 + 4))  C        0.133333  0.133333  tank
+    15*s/(2*(s^2 + 4))  L           1.875     1.875  tank
+form: Z(s) = k∞ s + k₀/s + Σ 2kᵢ s/(s² + ωᵢ²)  (series connection)
 ```
 <!-- /out -->
 
@@ -373,15 +373,15 @@ lb.circuits.cauer1("(s^4+4s^2+3)/(s^3+2s)")
 
 <!-- out -->
 ```text
-continued_fraction: 's + 1/(s/2 + 1/(4*s + 1/(s/6)))'
+continued_fraction: s + 1/(s/2 + 1/(4*s + 1/(s/6)))
 elements:
-    step  removed from  term  element  value         ≈    position
-    ────  ────────────  ────  ───────  ─────  ────────  ──────────
-       1             Z     s        L      1         1  series arm
-       2             Y   s/2        C    1/2       0.5   shunt arm
-       3             Z   4*s        L      4         4  series arm
-       4             Y   s/6        C    1/6  0.166667   shunt arm
-form: 'repeatedly remove the pole at infinity, invert'
+    step  removed from  term  element     value         ≈  position
+    ────  ────────────  ────  ───────  ────────  ────────  ──────────
+       1  Z             s     L               1         1  series arm
+       2  Y             s/2   C             0.5       0.5  shunt arm
+       3  Z             4*s   L               4         4  series arm
+       4  Y             s/6   C        0.166667  0.166667  shunt arm
+form: repeatedly remove the pole at infinity, invert
 ```
 <!-- /out -->
 
@@ -425,20 +425,11 @@ lb.circuits.waveform([("10 sin t", 0, "pi"), ("0", "pi", "2 pi")])
 
 <!-- out -->
 ```text
-average:
-    10
-    ──
-    π 
-average_rectified:
-    10
-    ──
-    π 
+average: 3.1831  (= 10/pi)
+average_rectified: 3.1831  (= 10/pi)
 rms: 5
 peak: 10
-form_factor:
-    π
-    ─
-    2
+form_factor: 1.5708  (= pi/2)
 form_factor_value: 1.5708
 peak_factor: 2
 peak_factor_value: 2
@@ -513,8 +504,8 @@ lb.circuits.star_to_delta(1, 2, 3)
 
 <!-- out -->
 ```text
-Rab: 11/3
+Rab: 3.66667  (= 11/3)
 Rbc: 11
-Rca: 11/2
+Rca: 5.5  (= 11/2)
 ```
 <!-- /out -->

@@ -65,8 +65,8 @@ lb.relativity.velocity_addition(0.5, 0.5), lb.relativity.time_dilation(2.2e-6, b
 
 <!-- out -->
 ```text
-(w: 4/5, gamma: 7.08881
-dilated: 1.55954e-05, L: 80)
+(w: 0.8  (= 4/5), gamma: 7.08881
+dilated: 1.55954e-5, L: 80)
 ```
 <!-- /out -->
 
@@ -98,7 +98,7 @@ redshift_z: -0.42265)
 
 ## Curvature from a metric
 
-Christoffel symbols, Ricci tensor and scalar come from symfn's `Metric`; the Einstein tensor is added:
+Christoffel symbols, Ricci tensor and scalar come from lovebomb's `Metric`; the Einstein tensor is added:
 
 ```python
 lb.relativity.einstein_tensor("1, 0; 0, sin(theta)^2", "theta phi")
@@ -148,7 +148,7 @@ r_s: 2954.13
 photon_sphere: 4431.19
 ISCO: 8862.38
 time_dilation: 0.999998
-redshift_z: 2.12222e-06
+redshift_z: 2.12222e-6
 escape_speed: 617633
 ```
 <!-- /out -->
@@ -159,9 +159,9 @@ lb.relativity.perihelion_precession("5.79e10", 0.2056, "1.989e30", T_orbit=87.97
 
 <!-- out -->
 ```text
-(per_orbit_rad: 5.02087e-07
+(per_orbit_rad: 5.02087e-7
 per_orbit_arcsec: 0.103563
-per_century_arcsec: 42.9992, deflection_rad: 8.48887e-06
+per_century_arcsec: 42.9992, deflection_rad: 8.48887e-6
 deflection_arcsec: 1.75096)
 ```
 <!-- /out -->
@@ -178,7 +178,7 @@ age_Gyr: 13.467
 Hubble_time_Gyr: 13.9685
 Omega_k: 0
 q0: -0.55
-matter_only: 'a(t) = (3H₀t/2)^{2/3}, t₀ = 2/(3H₀)'
+matter_only: a(t) = (3H₀t/2)^{2/3}, t₀ = 2/(3H₀)
 matter_only_age_Gyr: 9.31231
 ```
 

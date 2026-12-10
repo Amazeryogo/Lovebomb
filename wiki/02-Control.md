@@ -37,8 +37,8 @@ lb.control.TF("25/(s^2+6s+25)").specs()
 <!-- out -->
 ```text
 omega_n: 5
-zeta: 3/5
-damping: 'underdamped'
+zeta: 0.6  (= 3/5)
+damping: underdamped
 omega_d: 4
 t_r: 0.553574
 t_p: 0.785398
@@ -60,12 +60,12 @@ G.steady_state_errors()
 <!-- out -->
 ```text
 type: 1
-Kp: ∞
+Kp: inf  (= ∞)
 Kv: 1
 Ka: 0
 e_step: 0
 e_ramp: 1
-e_parabola: ∞
+e_parabola: inf  (= ∞)
 ```
 <!-- /out -->
 
@@ -89,20 +89,20 @@ lb.control.routh("s^5+2s^4+24s^3+48s^2-25s-50")
 ```text
 array:
     Routh array
-    power     c1   c2   c3
-    ─────  ─────  ───  ───
-      s^5      1   24  -25
-      s^4      2   48  -50
-      s^3      8   96    0
-      s^2     24  -50    0
-      s^1  338/3    0    0
-      s^0    -50    0    0
-first_column: [1, 2, 8, 24, 338/3, -50]
+    power       c1   c2   c3
+    ─────  ───────  ───  ───
+    s^5          1   24  -25
+    s^4          2   48  -50
+    s^3          8   96    0
+    s^2         24  -50    0
+    s^1    112.667    0    0
+    s^0        -50    0    0
+first_column: [1, 2, 8, 24, 112.667, -50]
 notes: ['row s^3 was all zeros → replaced by d/ds of A(s) = 2*s^4 + 48*s^2 - 50']
 sign_changes: 1
 rhp_roots: 1
-jw_axis_roots: [-5*I, 5*I]
-verdict: 'unstable'
+jw_axis_roots: [0 - 5j, 0 + 5j]
+verdict: unstable
 ```
 <!-- /out -->
 
@@ -116,19 +116,19 @@ lb.control.TF("K/(s(s+1)(s+3))").routh()
 ```text
 array:
     Routh array
-    power       c1  c2
+    power  c1       c2
     ─────  ───────  ──
-      s^3        1   3
-      s^2        4   K
-      s^1  3 - K/4   0
-      s^0        K   0
+    s^3    1        3
+    s^2    4        K
+    s^1    3 - K/4  0
+    s^0    K        0
 first_column: [1, 4, 3 - K/4, K]
 stable_for: 0 < K ∧ K < 12
 K_marginal: 12
-omega_oscillation: √3
+omega_oscillation: 1.73205  (= √3)
 marginal:
     K: 12
-    omega: √3
+    omega: 1.73205  (= √3)
 ```
 <!-- /out -->
 
@@ -143,12 +143,12 @@ G.root_locus()
 poles: [-5, -2, 0]
 zeros: []
 branches: 3
-centroid: -7/3
+centroid: -2.33333  (= -7/3)
 asymptote_angles_deg: [60, 180, 300]
 breakaway: [(-0.88037, 0.40607)]
 jw_crossing:
     K: 7
-    omega: √10
+    omega: 3.16228  (= √10)
 ```
 
 ![plot](images/02-Control-2.png)
@@ -167,7 +167,7 @@ PM_deg: 55.641
 omega_pc: 3.1623
 GM_dB: 16.902
 GM: 7
-closed_loop: 'stable'
+closed_loop: stable
 ```
 <!-- /out -->
 
@@ -188,7 +188,7 @@ lb.control.TF("(s+1)/(s (s-1) (s^2+4s+16))").nyquist()
 P_open_loop_RHP: 1
 N_clockwise: 1
 Z_closed_loop_RHP: 2
-closed_loop: 'unstable (2 RHP poles)'
+closed_loop: unstable (2 RHP poles)
 ```
 
 ![plot](images/02-Control-4.png)
@@ -204,13 +204,13 @@ lb.control.mason([("R", "1", 1), ("1", "2", "G1"), ("2", "3", "G2"), ("3", "C", 
 <!-- out -->
 ```text
 forward_paths:
-         path    P_k  Δ_k
+    path       P_k    Δ_k
     ─────────  ─────  ───
     R→1→2→3→C  G1*G2    1
 loops:
-       loop       gain
+    loop     gain
     ───────  ─────────
-      2→3→2     -G2*H1
+    2→3→2    -G2*H1
     1→2→3→1  -G1*G2*H2
 non_touching_pairs: None
 Delta: G₁⋅G₂⋅H₂ + G₂⋅H₁ + 1
@@ -231,16 +231,13 @@ ku, lb.control.ziegler_nichols(Ku=ku.K_u, Pu=ku.P_u)
 <!-- out -->
 ```text
 (K_u: 30
-omega_u: √5
-P_u:
-    2⋅√5⋅π
-    ──────
-      5   , Ziegler–Nichols settings
+omega_u: 2.23607  (= √5)
+P_u: 2.80993  (= 2·√(5)·pi/5), Ziegler–Nichols settings
 controller   K_p      T_i       T_d
 ──────────  ────  ───────  ────────
-         P    15                   
-        PI  13.5   2.3416          
-       PID    18  1.40496  0.351241)
+P             15
+PI          13.5   2.3416
+PID           18  1.40496  0.351241)
 ```
 <!-- /out -->
 
@@ -255,12 +252,13 @@ phi_m_deg: 37.036
 alpha: 0.248193
 T: 0.226722
 omega_m: 8.85345
+compensator: G(s) = 10.0*(0.226721759881028*s + 1.0)/(0.0562706842769893*s + 1.0)
 new_margins:
     omega_gc: 8.8479
     PM_deg: 49.773
     omega_pc: None
     GM_dB: inf
-    closed_loop: 'stable'
+    closed_loop: stable
 ```
 <!-- /out -->
 
@@ -349,9 +347,9 @@ P:
     ⎡5/4  1/4⎤
     ⎢        ⎥
     ⎣1/4  1/4⎦
-leading_minors: [5/4, 1/4]
+leading_minors: [1.25, 0.25]
 positive_definite: True
-verdict: 'asymptotically stable'
+verdict: asymptotically stable
 ```
 <!-- /out -->
 
@@ -361,11 +359,8 @@ lb.control.limit_cycle("10/(s (s+1) (s+2))", "relay", M=1)
 
 <!-- out -->
 ```text
-omega: √2
-G_at_crossing: -5/3
-amplitude:
-    20 
-    ───
-    3⋅π
+omega: 1.41421  (= √2)
+G_at_crossing: -1.66667  (= -5/3)
+amplitude: 2.12207  (= 20/(3·pi))
 ```
 <!-- /out -->

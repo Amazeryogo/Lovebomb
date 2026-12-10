@@ -31,9 +31,9 @@ lb.biology.enzyme_fit(data), lb.biology.enzyme_fit(data, "nonlinear")
 ```text
 (V_max: 10.0127
 K_m: 2.00647
-method: 'lineweaver', V_max: 10.0047
+method: lineweaver, V_max: 10.0047
 K_m: 2.00238
-method: 'nonlinear')
+method: nonlinear)
 ```
 <!-- /out -->
 
@@ -52,8 +52,8 @@ N:
             ───
              2 
     1 + 99⋅ℯ   
-matches_symfn_solution: True
-inflection: 'N = K/2, maximum growth rate rK/4'
+matches_ode_solution: True
+inflection: N = K/2, maximum growth rate rK/4
 N_at_t: 599.86
 ```
 <!-- /out -->
@@ -84,18 +84,15 @@ lb.biology.lotka_volterra(1, "0.1", "0.075", "1.5", plot=True, x0=(10, 5))
 ```text
 equations: [Eq(x', -x*y/10 + x), Eq(y', 3*x*y/40 - 3*y/2)]
 equilibria:
-       point                  eigenvalues                               type
+    point     eigenvalues                  type
     ────────  ───────────────────────────  ─────────────────────────────────
-      (0, 0)                    [1, -3/2]                  saddle (unstable)
+    (0, 0)    [1, -3/2]                    saddle (unstable)
     (20, 10)  [-sqrt(6)*I/2, sqrt(6)*I/2]  centre (linear: neutrally stable)
 conserved:
     3⋅x   y    3⋅log(x)         
     ─── + ── - ──────── - log(y)
     40    10      2             
-period_small_oscillation:
-    2⋅√6⋅π
-    ──────
-      3   
+period_small_oscillation: 5.1302  (= 2·√(6)·pi/3)
 ```
 
 ![plot](images/12-Biology-1.png)
@@ -108,13 +105,13 @@ lb.biology.competition(1, 1, 100, 80, 0.5, 0.6)
 <!-- out -->
 ```text
 equilibria:
-             point  eigenvalues                      type
+    point           eigenvalues  type
     ──────────────  ───────────  ────────────────────────
-            (0, 0)          [1]  unstable degenerate node
-           (0, 80)    [3/5, -1]         saddle (unstable)
-    (600/7, 200/7)  [-1, -3/14]               stable node
-          (100, 0)    [1/4, -1]         saddle (unstable)
-outcome: 'stable coexistence'
+    (0, 0)          [1]          unstable degenerate node
+    (0, 80)         [3/5, -1]    saddle (unstable)
+    (600/7, 200/7)  [-1, -3/14]  stable node
+    (100, 0)        [1/4, -1]    saddle (unstable)
+outcome: stable coexistence
 ```
 <!-- /out -->
 
@@ -178,27 +175,27 @@ gametes: (['AB', 'Ab', 'aB', 'ab'], ['AB', 'Ab', 'aB', 'ab'])
 genotypes:
     genotype  count  fraction
     ────────  ─────  ────────
-        AABB      1      1/16
-        AABb      2       1/8
-        AAbb      1      1/16
-        AaBB      2       1/8
-        AaBb      4       1/4
-        Aabb      2       1/8
-        aaBB      1      1/16
-        aaBb      2       1/8
-        aabb      1      1/16
+    AABB          1    0.0625
+    AABb          2     0.125
+    AAbb          1    0.0625
+    AaBB          2     0.125
+    AaBb          4      0.25
+    Aabb          2     0.125
+    aaBB          1    0.0625
+    aaBb          2     0.125
+    aabb          1    0.0625
 phenotypes:
     phenotype  count  fraction
     ─────────  ─────  ────────
-           AB      9      9/16
-           Ab      3      3/16
-           aB      3      3/16
-           ab      1      1/16
-phenotype_ratio: '9:3:3:1'
+    AB             9    0.5625
+    Ab             3    0.1875
+    aB             3    0.1875
+    ab             1    0.0625
+phenotype_ratio: 9:3:3:1
 ```
 <!-- /out -->
 
-χ² goodness of fit (symfn.stats):
+χ² goodness of fit (lb.stats):
 
 ```python
 lb.biology.chi_square([315, 108, 101, 32], "9:3:3:1")
@@ -206,10 +203,10 @@ lb.biology.chi_square([315, 108, 101, 32], "9:3:3:1")
 
 <!-- out -->
 ```text
-statistic: 0.4700239808
-critical: '7.8147'
-p_value: 0.9254258951
-decision: 'fail to reject H₀ at α = 0.05'
+statistic: 0.470024
+critical: 7.8147
+p_value: 0.925426
+decision: fail to reject H₀ at α = 0.05
 df: 3
 table:
       O       E  (O−E)²/E
@@ -302,7 +299,7 @@ lb.biology.fitzhugh_nagumo(plot=True)
 <!-- out -->
 ```text
 fixed_points:
-           v*        w*                           eigenvalues               behaviour
+           v*        w*  eigenvalues                           behaviour
     ─────────  ────────  ────────────────────────────────────  ──────────────────────
     -0.804848  -0.13106  [(0.1441-0.1915j), (0.1441+0.1915j)]  unstable → oscillation
 ```
@@ -344,7 +341,7 @@ lb.biology.sequence_stats("ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG"), lb.biology
 counts: {'A': 9, 'C': 8, 'G': 14, 'T': 8}
 GC: 0.564103
 Tm_wallace: 122
-reverse_complement: 'CTATCGGGCACCCTTTCAGCGGCCCATTACAATGGCCAT'
+reverse_complement: CTATCGGGCACCCTTTCAGCGGCCCATTACAATGGCCAT
 MW_dsDNA: 24136.5
 ORFs: [(0, 0, 24)], 'MAIVMGR*')
 ```
@@ -357,11 +354,11 @@ lb.biology.jukes_cantor(0.2), lb.biology.anova([1, 2, 3], [2, 3, 4], [5, 6, 7])
 <!-- out -->
 ```text
 (d: 0.232616, table:
-     source  SS  df  MS   F
+    source   SS  df  MS   F
     ───────  ──  ──  ──  ──
     between  26   2  13  13
-     within   6   6   1    
-      total  32   8        
+    within    6   6   1
+    total    32   8
 F: 13
 p_value: 0.0065918)
 ```

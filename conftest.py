@@ -1,1 +1,1 @@
-"""Lets `pytest` import lovebomb and symfn straight from this folder, without installing."""
+"""Lets `pytest` import lovebomb straight from this folder, without installing."""

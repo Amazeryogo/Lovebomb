@@ -40,11 +40,11 @@ lb.earth.snell_layers([2, 4, 6], [1, 2, 3], angle0=20), lb.earth.refraction_surv
 ```text
 (p: 0.17101
 layers:
-    layer                      angle (°)       Δx        Δt
+    layer  angle (°)                           Δx        Δt
     ─────  ─────────────────────────────  ───────  ────────
-        1                             20  0.36397  0.532089
-        2                        43.1602  1.87551  0.685453
-        3  turned / critically refracted                   
+        1  20                             0.36397  0.532089
+        2  43.1602                        1.87551  0.685453
+        3  turned / critically refracted
 offset_one_way: 2.23948
 time_one_way: 1.21754
 critical_angles_deg: [30.0, 41.8103], depth: 0.040452
@@ -59,7 +59,7 @@ lb.earth.magnitude(M0="1e20"), lb.earth.gutenberg_richter(data=[(3, 1000), (4, 1
 <!-- out -->
 ```text
 (Mw: 7.26333
-energy_J: 4.95444e+15
+energy_J: 4.95444e15
 energy_ratio_per_unit: 31.6228, a: 5.95103
 b: 0.984961)
 ```
@@ -73,7 +73,7 @@ lb.earth.radiometric_age(ratio=0.1, half_life="1.25e9")
 
 <!-- out -->
 ```text
-age: 171879000
+age: 1.71879e8
 lambda_: 5.54518e-10
 ```
 <!-- /out -->
@@ -86,7 +86,7 @@ lb.earth.isochron([(0.5, 0.7105), (1.0, 0.7176), (2.0, 0.7318), (3.0, 0.7460)], 
 ```text
 slope: 0.0142
 initial_ratio: 0.7034
-age: 992698000
+age: 9.92698e8
 r2: 1
 ```
 <!-- /out -->
@@ -175,7 +175,7 @@ lb.earth.radiative_balance(), lb.earth.leaky_greenhouse(0.78), lb.earth.co2_forc
 ```text
 (T_effective: 254.578
 T_surface: 254.578
-single_leaky_layer: 'T_s = T_e (2/(2 − ε))^{1/4}', T_surface: 288.064
+single_leaky_layer: T_s = T_e (2/(2 − ε))^{1/4}, T_surface: 288.064
 T_atmosphere: 242.232
 T_effective: 254.578, forcing: 3.70834
 warming: 2.96667
@@ -183,7 +183,7 @@ ECS_2xCO2: 2.96667)
 ```
 <!-- /out -->
 
-The zero-dimensional energy balance model is solved by symfn:
+The zero-dimensional energy balance model is solved by lovebomb:
 
 ```python
 lb.earth.energy_balance_model(plot=True, t_end_years=150)
@@ -218,6 +218,6 @@ wavelength: 121.21
 period: 10
 c_phase: 12.121
 c_group: 9.27161
-regime: 'intermediate')
+regime: intermediate)
 ```
 <!-- /out -->

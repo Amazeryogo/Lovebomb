@@ -88,7 +88,7 @@ P_c:
     ─────
         2
     27⋅b 
-Z_c: 3/8
+Z_c: 0.375  (= 3/8)
 reduced:
                 2           
          8⋅Tᵣ⋅Vᵣ  - 9⋅Vᵣ + 3
@@ -206,14 +206,14 @@ lb.statmech.fermi_gas(n="8.47e28", Tv=300), lb.statmech.bose_condensation("1e20"
 
 <!-- out -->
 ```text
-(k_F: 1.35863e+10
+(k_F: 1.35863e10
 E_F_eV: 7.03276
 T_F: 81611.8
-v_F: 1572850
+v_F: 1.57285e6
 mean_energy_eV: 4.21966
-pressure: 3.81751e+10
-C_v_per_electron_over_k: 0.01814, T_c: 3.99205e-07
-condensate_fraction: '1 − (T/T_c)^{3/2}')
+pressure: 3.81751e10
+C_v_per_electron_over_k: 0.01814, T_c: 3.99205e-7
+condensate_fraction: 1 − (T/T_c)^{3/2})
 ```
 <!-- /out -->
 
@@ -237,16 +237,12 @@ lb.statmech.blackbody(5800, plot=True)
 
 <!-- out -->
 ```text
-integral:
-     4
-    π 
-    ──
-    15
+integral: 6.49394  (= pi^4/15)
 wien_x: 4.96511
 wien_b: 0.00289777
-sigma: 5.67037e-08
-lambda_max: 4.99616e-07
-exitance: 64168800
+sigma: 5.67037e-8
+lambda_max: 4.99616e-7
+exitance: 6.41688e7
 ```
 
 ![plot](images/15-Statistical-physics-2.png)
@@ -270,7 +266,7 @@ lb.statmech.einstein_solid(), lb.statmech.debye(428, 20)
      2 ⎜  T     ⎟ 
     T ⋅⎝ℯ    - 1⎠ 
 high_T: 3
-low_T_form: '3(θ/T)² e^{−θ/T}', C_v_over_Nk: 0.0238543
+low_T_form: 3(θ/T)² e^{−θ/T}, C_v_over_Nk: 0.0238543
 C_v_molar: 0.198336
 T3_law: 0.0238545
 dulong_petit: 3)
@@ -322,10 +318,10 @@ lb.statmech.mean_field_ising(4, 1, 0, 3), lb.statmech.random_walk(100)
 <!-- out -->
 ```text
 (T_c: 4
-equation: 'm = tanh((zJm + h)/kT)'
+equation: m = tanh((zJm + h)/kT)
 m: 0.775516, mean: 0
 variance: 100
 rms: 10
-diffusion: '⟨x²⟩ = 2Dt')
+diffusion: ⟨x²⟩ = 2Dt)
 ```
 <!-- /out -->

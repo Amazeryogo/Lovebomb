@@ -1,12 +1,8 @@
 # 23 · FAQ
 
-## Does lovebomb need symfn?
-
-Yes, and it ships in the same repo: `symfn/` sits next to `lovebomb/`, so running from the repo root (or `pip install -e .`, which installs both) is all it takes. lovebomb uses symfn for parsing, ODE/PDE solving, transforms, linear algebra and plotting style. If Python ever picks up some other `symfn` (an old install, or a stray folder called `symfn`), `import lovebomb` explains which one it found and how to fix it.
-
 ## How do I write numbers?
 
-`lb.value` reads engineering notation. Suffixes: `T G M k c m u µ n p f` and `meg`. `M` is mega, `m` is milli, `K` is kelvin (not kilo). A unit after the number is ignored (`"4.7 kΩ"`, `"100nF"`). Phasors: `"230∠-30"` or `"230<-30"` (degrees, or add `rad`).
+With units, the way you'd write them on paper: `"4.7 kΩ"`, `"100nF"`, `"5 m"`, `"2 mm"`, `"18 kN/m^3"`, `"9.81 m/s^2"`, `"25 °C"`, `"1 atm"`, `"3 ft"`, `"1.2 AU"`, `"2 M_sun"`. Everything is converted to SI (°C to kelvin). Angles stay in degrees, since that's what every function here expects (`"0.5 rad"` becomes 28.65°). Engineering shorthand still works for the unambiguous prefixes (`"4.7k"`, `"2.2u"`, `"10n"`, `"1meg"`, `"5G"`), and phasors are `"230∠-30"` or `"230<-30"` (degrees, or add `rad`).
 
 ```python
 import lovebomb as lb
@@ -20,9 +16,25 @@ lb.value("10 kΩ"), lb.value("4.7nF"), lb.value("1meg"), lb.value("300 K"), lb.v
 ```
 <!-- /out -->
 
+`m`, `M`, `K` and `T` straight after a number are refused because they mean different things to different people (milli or metres, mega or molar, kilo or kelvin, tera or tesla). The error says what to write instead. In a netlist they follow SPICE: `4.7K` is kilo and `10m` is milli.
+
+To get a value in a particular unit, and check it's the right kind of quantity, use `unit=`:
+
+```python
+lb.value("18000 N/m^3", unit="kN/m^3"), lb.in_units("300 K", "°C")
+```
+
+<!-- out -->
+```text
+(18, 537/20)
+```
+<!-- /out -->
+
+Parameters whose names carry a unit (`T_C`, `L_km`, `E_MeV`, `angle_deg`) convert what you pass: `T_C="300 K"` arrives as 26.85.
+
 ## Why does a result show a float when I passed integers?
 
-Results keep exact values when the problem allows (fractions, surds, π). Floats appear where the method is numeric (Newton iterations, load flow, ODE integration) or the input had decimals. `Result` prints floats rounded to 6 significant figures; the stored value is the full float.
+Results keep exact values when the problem allows (fractions, surds, π). Floats appear where the method is numeric (Newton iterations, load flow, ODE integration) or the input had decimals. Results print numbers as decimals to 6 significant figures, with the exact form beside them when it's short (`18.6667  (= 56/3)`); the stored value is never rounded. `lb.display(numbers="exact")`, `"decimal"` or `"both"` and `lb.display(digits=…)` change the printing.
 
 ## How are AC phasors and power defined?
 
@@ -51,11 +63,11 @@ type(fig).__name__
 
 ## Something isn't covered
 
-Topics that are descriptive (cell biology, manufacturing processes, operating systems, databases, VLSI layout, code-based design, steam tables, organic mechanisms) are deliberately left out: lovebomb only covers what symfn can compute.
+Topics that are descriptive (cell biology, manufacturing processes, operating systems, databases, VLSI layout, code-based design, steam tables, organic mechanisms) are deliberately left out: lovebomb only covers what it can compute.
 
 ## Errors
 
-Bad input raises a normal exception with a message:
+Bad input raises `lb.InputError` (a `ValueError`) whose message says what was wrong and what to write instead. Misspelt functions, methods, keywords, options and result keys come with a "did you mean":
 
 ```python raises
 lb.circuits.Circuit("X1 1 0 5")
@@ -63,13 +75,33 @@ lb.circuits.Circuit("X1 1 0 5")
 
 <!-- out -->
 ```text
-ValueError: unknown element type 'X1'
+InputError: unknown element 'X1': the first letter sets the type — R resistor, L inductor, C capacitor, V/I independent sources, E/G/F/H controlled sources, K coupling, U or OA op-amp
+```
+<!-- /out -->
+
+```python raises
+lb.mechanics.euler_buckling(200e9, 8e-6, 3, ends="fixd")
+```
+
+<!-- out -->
+```text
+InputError: lb.mechanics.euler_buckling(): ends='fixd' isn't an option. Did you mean 'fixed'? The options are 'cantilever', 'fixed', 'fixed_pinned', 'pinned'.
+```
+<!-- /out -->
+
+```python raises
+lb.circuits.Circut
+```
+
+<!-- out -->
+```text
+AttributeError: lb.circuits has no 'Circut'. Did you mean 'Circuit'? lb.find('Circut') searches every toolkit.
 ```
 <!-- /out -->
 
 ## Rebuilding the wiki
 
 ```text
-python wiki/build.py            # run every example in both wikis, refresh outputs and images
-python wiki/build.py --check    # fail if any example errors or its printed output changed
+python wiki/build.py            # run every example, refresh outputs and images
+python wiki/build.py --check    # fail if any example errors or its printed output changed (writes nothing)
 ```

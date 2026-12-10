@@ -1,6 +1,6 @@
 # 20 · Mathematical methods
 
-**Use it for** the special functions, Green's functions, coordinate systems, nonlinear ODE qualitative analysis, matrix canonical forms and series that physics courses use. (symfn itself covers transforms, PDEs, complex analysis and more.)
+**Use it for** the special functions, Green's functions, coordinate systems, nonlinear ODE qualitative analysis, matrix canonical forms and series that physics courses use. (The [maths pages](maths/Home.md) cover transforms, PDEs, complex analysis and more.)
 
 ## Special functions
 
@@ -18,9 +18,9 @@ f:
        3       
     8⋅x  - 12⋅x
 ode_residual: 0
-generating_function: 'e^{2xt − t²} = Σ Hₙ(x) tⁿ/n!'
+generating_function: e^{2xt − t²} = Σ Hₙ(x) tⁿ/n!
 orthogonal_to_next: True
-norm_squared: 48⋅√π
+norm_squared: 85.0778  (= 48⋅√π)
 recurrence_holds: True
 ```
 <!-- /out -->
@@ -37,7 +37,7 @@ f:
     ── - 3⋅x + 3
     2           
 ode_residual: 0
-generating_function: 'e^{−xt/(1−t)}/(1 − t)^{m+1} = Σ Lₙᵐ(x) tⁿ'
+generating_function: e^{−xt/(1−t)}/(1 − t)^{m+1} = Σ Lₙᵐ(x) tⁿ
 orthogonal_to_next: True
 norm_squared: 3
 recurrence_holds: True
@@ -128,11 +128,11 @@ lb.mathphys.picard("x + y", 0, 1, 3)
 <!-- out -->
 ```text
 iterates:
-    k                        y_k(x)
+    k  y_k(x)
     ─  ────────────────────────────
-    0                             1
-    1                 x^2/2 + x + 1
-    2           x^3/6 + x^2 + x + 1
+    0  1
+    1  x^2/2 + x + 1
+    2  x^3/6 + x^2 + x + 1
     3  x^4/24 + x^3/3 + x^2 + x + 1
 last:
      4    3             
@@ -155,12 +155,12 @@ jacobian:
     ⎢                            ⎥
     ⎣      -y        -x - 2⋅y + 2⎦
 equilibria:
-     point                   eigenvalues               type
+    point   eigenvalues                   type
     ──────  ────────────────────────────  ─────────────────
-    (0, 0)                        [3, 2]      unstable node
-    (0, 2)                      [-1, -2]        stable node
+    (0, 0)  [3, 2]                        unstable node
+    (0, 2)  [-1, -2]                      stable node
     (1, 1)  [-sqrt(2) - 1, -1 + sqrt(2)]  saddle (unstable)
-    (3, 0)                      [-1, -3]        stable node
+    (3, 0)  [-1, -3]                      stable node
 ```
 
 ![plot](images/20-Mathematical-methods-1.png)
@@ -177,10 +177,10 @@ jacobian:
     ⎢          ⎥
     ⎣-cos(x)  0⎦
 equilibria:
-      point  eigenvalues                               type
+    point    eigenvalues  type
     ───────  ───────────  ─────────────────────────────────
-     (0, 0)      [-I, I]  centre (linear: neutrally stable)
-    (pi, 0)      [-1, 1]                  saddle (unstable)
+    (0, 0)   [-I, I]      centre (linear: neutrally stable)
+    (pi, 0)  [-1, 1]      saddle (unstable)
 ```
 <!-- /out -->
 
@@ -241,11 +241,7 @@ nth_term_limit: 0
 ratio_limit: 1
 root_limit: 1
 convergent: True
-sum:
-     2
-    π 
-    ──
-    6 , exp(-1), R: ∞)
+sum: 1.64493  (= pi^2/6), exp(-1), R: inf  (= ∞))
 ```
 <!-- /out -->
 
@@ -257,7 +253,7 @@ lb.mathphys.levi_civita_identity(), lb.mathphys.rotation("x")
 
 <!-- out -->
 ```text
-(identity: 'ε_ijk ε_imn = δ_jm δ_kn − δ_jn δ_km'
+(identity: ε_ijk ε_imn = δ_jm δ_kn − δ_jn δ_km
 verified: True, R:
     ⎡1    0        0   ⎤
     ⎢                  ⎥

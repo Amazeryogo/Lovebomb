@@ -12,11 +12,11 @@ lb.signals.energy_power("e^(-2t) u(t)"), lb.signals.energy_power("5 cos(3 t)")
 
 <!-- out -->
 ```text
-(energy: 1/4
+(energy: 0.25  (= 1/4)
 power: 0
-kind: 'energy signal', energy: ∞
-power: 25/2
-kind: 'power signal')
+kind: energy signal, energy: inf  (= ∞)
+power: 12.5  (= 25/2)
+kind: power signal)
 ```
 <!-- /out -->
 
@@ -28,12 +28,12 @@ lb.signals.system_properties("y(t) = t x(t)")
 
 <!-- out -->
 ```text
-system: 'y(t) = t x(t)'
+system: y(t) = t x(t)
 linear: True
 time_invariant: False
 causal: True
 memoryless: True
-note: 'stability needs the impulse response: use stability(h)'
+note: stability needs the impulse response: use stability(h)
 ```
 <!-- /out -->
 
@@ -43,12 +43,12 @@ lb.signals.system_properties("y[n] = x[n] + x[n-1]")
 
 <!-- out -->
 ```text
-system: 'y[n] = x[n] + x[n-1]'
+system: y[n] = x[n] + x[n-1]
 linear: True
 time_invariant: True
 causal: True
 memoryless: False
-note: 'stability needs the impulse response: use stability(h)'
+note: stability needs the impulse response: use stability(h)
 ```
 <!-- /out -->
 
@@ -58,14 +58,14 @@ lb.signals.stability("e^(-2t) u(t)")
 
 <!-- out -->
 ```text
-absolute_sum: 1/2
+absolute_sum: 0.5  (= 1/2)
 BIBO_stable: True
 ```
 <!-- /out -->
 
 ## Convolution
 
-Continuous signals written with steps (any start time) go through symfn's Laplace pair:
+Continuous signals written with steps (any start time) go through lovebomb's Laplace pair:
 
 ```python
 lb.signals.convolve("u(t+1) - u(t-1)", "u(t+1) - u(t-1)")
@@ -75,7 +75,7 @@ lb.signals.convolve("u(t+1) - u(t-1)", "u(t+1) - u(t-1)")
 ```text
 y: (-2⋅t⋅θ(t) + t + (t - 2)⋅θ(t - 2) + 2)⋅θ(t + 2)
 starts_at: -2
-method: 'Laplace: Y(s) = X(s)H(s) (signals shifted to start at 0)'
+method: Laplace: Y(s) = X(s)H(s) (signals shifted to start at 0)
 ```
 <!-- /out -->
 
@@ -88,12 +88,12 @@ lb.signals.convolve_discrete([1, 2, 3], [1, 1])
 y: [1, 3, 5, 3]
 starts_at: 0
 table:
-    n  y[n]                terms
+    n  y[n]  terms
     ─  ────  ───────────────────
-    0     1             x[0]h[0]
+    0     1  x[0]h[0]
     1     3  x[0]h[1] + x[1]h[0]
     2     5  x[1]h[1] + x[2]h[0]
-    3     3             x[2]h[1]
+    3     3  x[2]h[1]
 ```
 <!-- /out -->
 
@@ -127,9 +127,9 @@ f_max: 300
 nyquist_rate: 600
 nyquist_interval: 0.00166667
 at_fs:
-      f  appears at         
+      f  appears at
     ───  ──────────  ───────
-    100         100       ok
+    100         100  ok
     300         100  aliased
 adequate: False
 ```
@@ -149,9 +149,9 @@ H:
     ───────────────────
     (2⋅z - 1)⋅(4⋅z - 1)
 zeros: [0, 0]
-poles: [1/2, 1/4]
+poles: [0.5, 0.25]
 stable: True
-ROC: '|z| > 0.5 (causal)'
+ROC: |z| > 0.5 (causal)
 impulse_response:
      -n ⎛ n + 1    ⎞
     4  ⋅⎝2      - 1⎠
@@ -179,12 +179,12 @@ lb.signals.dft([1, 2, 3, 4]).table
 
 <!-- out -->
 ```text
-k      X[k]      |·|  angle (°)
-─  ────────  ───────  ─────────
-0        10       10          0
-1  -2 + 2*I  2.82843        135
-2        -2        2        180
-3  -2 - 2*I  2.82843       -135
+k     X[k]      |·|  angle (°)
+─  ───────  ───────  ─────────
+0       10       10          0
+1  -2 + 2j  2.82843        135
+2       -2        2        180
+3  -2 - 2j  2.82843       -135
 ```
 <!-- /out -->
 
@@ -197,13 +197,13 @@ lb.signals.fft([1, 2, 3, 4, 4, 3, 2, 1])
 X: [20.0, (-5.82843-2.41421j), 0.0, (-0.171573-0.414214j), 0.0, (-0.171573+0.414214j), 0.0, (-5.82843+2.41421j)]
 bit_reversed_order: [0, 4, 2, 6, 1, 5, 3, 7]
 stages:
-                   stage                                                                                                 values
+    stage                 values
     ────────────────────  ─────────────────────────────────────────────────────────────────────────────────────────────────────
-    input (bit-reversed)                                                               [1.0, 4.0, 3.0, 2.0, 2.0, 3.0, 4.0, 1.0]
-           stage 1 (N=2)                                                             [5.0, -3.0, 5.0, 1.0, 5.0, -1.0, 5.0, 3.0]
-           stage 2 (N=4)                                             [10.0, (-3-1j), 0.0, (-3+1j), 10.0, (-1-3j), 0.0, (-1+3j)]
-           stage 3 (N=8)  [20.0, (-5.8284-2.4142j), 0.0, (-0.17157-0.41421j), 0.0, (-0.17157+0.41421j), 0.0, (-5.8284+2.4142j)]
-multiplications: '12 complex (vs 64 for the direct DFT)'
+    input (bit-reversed)  [1.0, 4.0, 3.0, 2.0, 2.0, 3.0, 4.0, 1.0]
+    stage 1 (N=2)         [5.0, -3.0, 5.0, 1.0, 5.0, -1.0, 5.0, 3.0]
+    stage 2 (N=4)         [10.0, (-3-1j), 0.0, (-3+1j), 10.0, (-1-3j), 0.0, (-1+3j)]
+    stage 3 (N=8)         [20.0, (-5.8284-2.4142j), 0.0, (-0.17157-0.41421j), 0.0, (-0.17157+0.41421j), 0.0, (-5.8284+2.4142j)]
+multiplications: 12 complex (vs 64 for the direct DFT)
 ```
 <!-- /out -->
 
@@ -245,6 +245,7 @@ N: 3
 omega_c: 1000.79
 N_exact: 2.8628
 poles: [(-500.396+866.711j), -1000.79, (-500.396-866.711j)]
+H: G(s) = 1.2656182327132e+36/(1.26261662304396e+27*re(s)^3 + 3.78784986913188e+27*I*re(s)^2*im(s) + 2.52723273557934e+30*re(s)^2 - 3.78784986913188e+27*re(s)*im(s)^2 + 5.05446547115868e+30*I*re(s)*im(s) + 2.52923380827431e+33*re(s) - 1.26261662304396e+27*I*im(s)^3 - 2.52723273557934e+30*im(s)^2 + 2.52923380827431e+33*I*im(s) + 1.2656182327132e+36)
 ```
 <!-- /out -->
 
@@ -259,7 +260,7 @@ lb.signals.bilinear("2/((s+1)(s+2))", 1), lb.signals.impulse_invariance("2/((s+1
       (z + 1)    
     ─────────────
     2⋅z⋅(3⋅z - 1)
-mapping: 's = 2(z − 1)/(z + 1)', H_z:
+mapping: s = 2(z − 1)/(z + 1), H_z:
       2⋅z       2⋅z  
     ─────── - ───────
          -1        -2
@@ -275,7 +276,7 @@ combined:
 ## Modulation
 
 ```python
-lb.signals.am(0.5, fc="1M", fm="5k", Pc=100)
+lb.signals.am(0.5, fc="1 MHz", fm="5k", Pc=100)
 ```
 
 <!-- out -->
@@ -342,13 +343,13 @@ lb.signals.ber("bpsk", 9.6), lb.signals.ber("qam", 12, M=16)
 
 <!-- out -->
 ```text
-(scheme: 'bpsk'
+(scheme: bpsk
 EbN0: 9.12011
-BER: 9.736e-06
-formula: 'Q(√(2E_b/N₀))', scheme: 'qam'
+BER: 9.736e-6
+formula: Q(√(2E_b/N₀)), scheme: qam
 EbN0: 15.8489
 BER: 0.0001387
-formula: '(4/k)(1 − 1/√M) Q(√(3kE_b/((M−1)N₀)))')
+formula: (4/k)(1 − 1/√M) Q(√(3kE_b/((M−1)N₀))))
 ```
 <!-- /out -->
 
@@ -368,7 +369,7 @@ lb.signals.entropy(["1/2", "1/4", "1/8", "1/8"])
 
 <!-- out -->
 ```text
-H: 7/4
+H: 1.75  (= 7/4)
 H_value: 1.75
 H_max: 2
 efficiency: 0.875
@@ -385,11 +386,11 @@ lb.signals.huffman([0.4, 0.2, 0.2, 0.1, 0.1])
 codes:
     symbol    p  code  length
     ──────  ───  ────  ──────
-        s1  0.4    00       2
-        s2  0.2    11       2
-        s3  0.2    10       2
-        s4  0.1   011       3
-        s5  0.1   010       3
+    s1      0.4    00       2
+    s2      0.2    11       2
+    s3      0.2    10       2
+    s4      0.1   011       3
+    s5      0.1   010       3
 L_avg: 2.2
 H: 2.12193
 efficiency_percent: 96.4513
@@ -441,9 +442,9 @@ codewords:
 d_min: 3
 detects: 2
 corrects: 1
-syndrome: '011'
+syndrome: 011
 error_bit: 2
-corrected: '100110'
+corrected: 100110
 ```
 <!-- /out -->
 
@@ -453,8 +454,8 @@ lb.signals.crc("1101011011", "10011")
 
 <!-- out -->
 ```text
-remainder: '1110'
-frame: '11010110111110'
+remainder: 1110
+frame: 11010110111110
 ```
 <!-- /out -->
 
@@ -470,7 +471,7 @@ lb.signals.friis_noise(["2dB", "6dB"], ["10dB"]), lb.signals.friis(1, 10, 10, f=
 NF_dB: 2.7485
 T_e: 256.07, wavelength: 0.124914
 FSPL_dB: 100.052
-P_r: 9.88096e-09
+P_r: 9.88096e-9
 P_r_dBm: -50.052)
 ```
 <!-- /out -->
@@ -496,16 +497,13 @@ lb.signals.directivity("sin(theta)^2"), lb.signals.dipole(kind="half")
 
 <!-- out -->
 ```text
-(P_rad:
-    8⋅π
-    ───
-     3 
+(P_rad: 8.37758  (= 8·pi/3)
 U_max: 1
-D: 3/2
+D: 1.5  (= 3/2)
 D_dBi: 1.76091, R_rad: 73.1296
 D: 1.64
 D_dBi: 2.15
-pattern: 'cos(π/2 cos θ)/sin θ'
+pattern: cos(π/2 cos θ)/sin θ
 HPBW_deg: 78)
 ```
 <!-- /out -->

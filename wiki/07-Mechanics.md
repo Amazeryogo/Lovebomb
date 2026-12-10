@@ -43,13 +43,13 @@ lb.mechanics.truss({"A": (0, 0), "B": (4, 0), "C": (2, 3)}, [("A", "B"), ("A", "
 
 <!-- out -->
 ```text
-check: 'm + r = 6, 2j = 6: determinate'
+check: m + r = 6, 2j = 6: determinate
 members:
-    member     force       nature
+    member     force  nature
     ──────  ────────  ───────────
-        AB   3.33333      tension
-        AC  -6.00925  compression
-        BC  -6.00925  compression
+    AB       3.33333  tension
+    AC      -6.00925  compression
+    BC      -6.00925  compression
 reactions: {'R_Ax': 0.0, 'R_Ay': 5.0, 'R_By': 5.0}
 ```
 
@@ -78,11 +78,11 @@ K:
     ⎢                                                                ⎥
     ⎣   0      -20000000/3  1920000   -1440000  -1920000  24320000/3 ⎦
 displacements:
-    node             u          v
-    ────  ────────────  ─────────
-       1             0          0
-       2  -2.66667e-06  -1.05e-05
-       3             0          0
+    node            u         v
+    ────  ───────────  ────────
+       1            0         0
+       2  -2.66667e-6  -1.05e-5
+       3            0         0
 member_forces:
     member  axial force
     ──────  ───────────
@@ -113,7 +113,7 @@ power: 11570)
 <!-- /out -->
 
 ```python
-lb.mechanics.screw_jack("50m", "10m", 0.1, "20k")
+lb.mechanics.screw_jack("50 mm", "10 mm", 0.1, "20 kN")
 ```
 
 <!-- out -->
@@ -143,8 +143,8 @@ parts:
 A: 4000
 x_bar: 50
 y_bar: 80
-Ixx: 5333330
-Iyy: 1733330
+Ixx: 5.33333e6
+Iyy: 1.73333e6
 exact: {'A': 4000, 'x_bar': 50, 'y_bar': 80, 'Ixx': 16000000/3}
 r_xx: 36.5148
 ```
@@ -182,7 +182,7 @@ lb.mechanics.mohr(80, -40, 30, plot=True)
 
 <!-- out -->
 ```text
-principal: [20 + 30*sqrt(5), 20 - 30*sqrt(5)]
+principal: [87.082, -47.082]
 principal_values: [87.082, -47.082]
 tau_max: 67.082
 theta_p_deg: 13.2825
@@ -190,12 +190,12 @@ eigen:
     characteristic_equation:
          2                  
         λ  - 40⋅λ - 4100 = 0
-    eigenvalues: [20 - 30*sqrt(5), 20 + 30*sqrt(5)]
+    eigenvalues: [-47.082, 87.082]
     table:
-             eigenvalue  algebraic mult.  geometric mult.    eigenvector(s)
-        ───────────────  ───────────────  ───────────────  ────────────────
-        20 - 30*sqrt(5)                1                1  [2 - sqrt(5), 1]
-        20 + 30*sqrt(5)                1                1  [2 + sqrt(5), 1]
+        eigenvalue  algebraic mult.  geometric mult.  eigenvector(s)
+        ──────────  ───────────────  ───────────────  ────────────────
+           -47.082                1                1  [2 - sqrt(5), 1]
+            87.082                1                1  [2 + sqrt(5), 1]
     eigenvectors: {20 - 30*sqrt(5): [[2 - sqrt(5), 1]], 20 + 30*sqrt(5): [[2 + sqrt(5), 1]]}
     trace: 40
     determinant: -4100
@@ -215,8 +215,8 @@ ey: -0.0001
 gxy: 0.0002
 e1: 0.000323607
 e2: -0.000123607
-s1: 62972500
-s2: -5829620
+s1: 6.29725e7
+s2: -5.82962e6
 ```
 <!-- /out -->
 
@@ -232,52 +232,29 @@ b.solve()
 
 <!-- out -->
 ```text
-R_a: 56/3
-R_b: 46/3
+R_a: 18.6667  (= 56/3)
+R_b: 15.3333  (= 46/3)
 V:
-         2        56⋅x⋅δ(x)                          2            46⋅(x - 6)⋅δ(x - ↪
-    - 2⋅x ⋅δ(x) + ───────── - 4⋅x⋅θ(x, 1) + 2⋅(x - 6) ⋅δ(x - 6) + ──────────────── ↪
-                      3                                                    3       ↪
-    
-    ↪  6)                                                    56⋅θ(x, 1)   46⋅θ(x - ↪
-    ↪ ─── - 10⋅(x - 2)⋅δ(x - 2) + 2⋅(2⋅x - 12)⋅θ(x - 6, 1) + ────────── + ──────── ↪
-    ↪                                                            3              3  ↪
-    
-    ↪  6, 1)                 
-    ↪ ────── - 10⋅θ(x - 2, 1)
-    ↪                        
+    V(x), shear force:
+        0 < x < 2:  18.6667 - 4·x
+        2 < x < 6:  8.66667 - 4·x
 M:
-         2           56⋅x⋅θ(x, 1)            2               46⋅(x - 6)⋅θ(x - 6, 1 ↪
-    - 2⋅x ⋅θ(x, 1) + ──────────── + 2⋅(x - 6) ⋅θ(x - 6, 1) + ───────────────────── ↪
-                          3                                            3           ↪
-    
-    ↪ )                         
-    ↪ ─ - 10⋅(x - 2)⋅θ(x - 2, 1)
-    ↪                           
+    M(x), bending moment:
+        0 < x < 2:  18.6667·x - 2·x^2
+        2 < x < 6:  20 + 8.66667·x - 2·x^2
 M_max: 29.3889
 at: 2.166
 slope:
-         3               2                    3                         2          ↪
-      2⋅x ⋅θ(x, 1)   28⋅x ⋅θ(x, 1)   2⋅(x - 6) ⋅θ(x - 6, 1)   23⋅(x - 6) ⋅θ(x - 6, ↪
-    - ──────────── + ───────────── + ────────────────────── + ──────────────────── ↪
-           3               3                   3                         3         ↪
-    ────────────────────────────────────────────────────────────────────────────── ↪
-                                                           EI                      ↪
-    
-    ↪                                   
-    ↪  1)            2               524
-    ↪ ─── - 5⋅(x - 2) ⋅θ(x - 2, 1) - ───
-    ↪                                 9 
-    ↪ ──────────────────────────────────
-    ↪                                   
+    EI·θ(x), slope:
+        0 < x < 2:  -58.2222 + 9.33333·x^2 - 0.666667·x^3
+        2 < x < 6:  -78.2222 + 20·x + 4.33333·x^2 - 0.666667·x^3
 deflection:
-       4               3                          4                         3      ↪
-      x ⋅θ(x, 1)   28⋅x ⋅θ(x, 1)   524⋅x   (x - 6) ⋅θ(x - 6, 1)   23⋅(x - 6) ⋅θ(x  ↪
-    - ────────── + ───────────── - ───── + ──────────────────── + ──────────────── ↪
-          6              9           9              6                        9     ↪
-    ────────────────────────────────────────────────────────────────────────────── ↪
-                                                          EI                       ↪
-… (10 more lines)
+    EI·y(x), deflection:
+        0 < x < 2:  -58.2222·x + 3.11111·x^3 - 0.166667·x^4
+        2 < x < 6:  13.3333 - 78.2222·x + 10·x^2 + 1.44444·x^3 - 0.166667·x^4
+EI_y_max: -105.971
+y_max_at: 2.901
+contraflexure: None
 ```
 <!-- /out -->
 
@@ -299,70 +276,47 @@ cant.solve()
 R: 9
 M_fixed: -18
 V:
-       3                                       3                                   ↪
-      x ⋅δ(x)    2                      (x - 3) ⋅δ(x - 3)            2             ↪
-    - ─────── - x ⋅θ(x, 1) + 9⋅x⋅δ(x) + ───────────────── + 3⋅(x - 3) ⋅δ(x - 3) +  ↪
-         3                                      3                                  ↪
-    
-    ↪                                                                     
-    ↪        2                                                            
-    ↪ (x - 3) ⋅θ(x - 3, 1) + 3⋅(2⋅x - 6)⋅θ(x - 3, 1) - 18⋅δ(x) + 9⋅θ(x, 1)
-    ↪                                                                     
+    V(x), shear force:
+        0 < x < 3:  9 - x^2
+        3 < x < 6:  0
 M:
-       3                                3                                          ↪
-      x ⋅θ(x, 1)                 (x - 3) ⋅θ(x - 3, 1)            2                 ↪
-    - ────────── + 9⋅x⋅θ(x, 1) + ──────────────────── + 3⋅(x - 3) ⋅θ(x - 3, 1) - 1 ↪
-          3                               3                                        ↪
-    
-    ↪          
-    ↪          
-    ↪ 8⋅θ(x, 1)
-    ↪          
+    M(x), bending moment:
+        0 < x < 3:  -18 + 9·x - 0.333333·x^3
+        3 < x < 6:  0
 M_max: -18
 at: 0
 slope:
-       4              2                                 4                          ↪
-      x ⋅θ(x, 1)   9⋅x ⋅θ(x, 1)                  (x - 3) ⋅θ(x - 3, 1)          3   ↪
-    - ────────── + ──────────── - 18⋅x⋅θ(x, 1) + ──────────────────── + (x - 3) ⋅θ ↪
-          12            2                                 12                       ↪
-    ────────────────────────────────────────────────────────────────────────────── ↪
-                                               EI                                  ↪
-    
-    ↪           
-    ↪           
-    ↪ (x - 3, 1)
-    ↪           
-    ↪ ──────────
-    ↪           
+    EI·θ(x), slope:
+        0 < x < 3:  -18·x + 4.5·x^2 - 0.0833333·x^4
+        3 < x < 6:  -20.2500
 deflection:
-       5              3                                 5                      4   ↪
-      x ⋅θ(x, 1)   3⋅x ⋅θ(x, 1)      2           (x - 3) ⋅θ(x - 3, 1)   (x - 3) ⋅θ ↪
-    - ────────── + ──────────── - 9⋅x ⋅θ(x, 1) + ──────────────────── + ────────── ↪
-          60            2                                 60                     4 ↪
-    ────────────────────────────────────────────────────────────────────────────── ↪
-                                               EI                                  ↪
-… (10 more lines)
+    EI·y(x), deflection:
+        0 < x < 3:  -9·x^2 + 1.5·x^3 - 0.0166667·x^5
+        3 < x < 6:  16.2 - 20.25·x
+EI_y_max: -44.55
+y_max_at: 3
+contraflexure: None
 ```
 <!-- /out -->
 
 ## Torsion, columns, cylinders, springs
 
 ```python
-lb.mechanics.torsion(P="20k", N=300, tau_allow="60M"), lb.mechanics.euler_buckling(200e9, 8e-6, 3, "fixed", A=4e-3)
+lb.mechanics.torsion(P="20k", N=300, tau_allow="60 MPa"), lb.mechanics.euler_buckling(200e9, 8e-6, 3, "fixed", A=4e-3)
 ```
 
 <!-- out -->
 ```text
 (T: 636.62
 d_required: 0.0378065, effective_length: 1.5
-P_cr: 7018390
+P_cr: 7.01839e6
 slenderness: 33.541
-sigma_cr: 1754600000)
+sigma_cr: 1.7546e9)
 ```
 <!-- /out -->
 
 ```python
-lb.mechanics.cylinder(2, 1, t="10m", E=200e3, nu=0.3), lb.mechanics.spring("10m", "80m", 10, "80G", F=500)
+lb.mechanics.cylinder(2, 1, t="10 mm", E=200e3, nu=0.3), lb.mechanics.spring("10 mm", "80 mm", 10, "80 GPa", F=500)
 ```
 
 <!-- out -->
@@ -373,13 +327,13 @@ volumetric_strain: 0.00095, stiffness: 19531.2
 index: 8
 wahl: 1.18402
 deflection: 0.0256
-tau: 120603000)
+tau: 1.20603e8)
 ```
 <!-- /out -->
 
 ## Vibrations
 
-`sdof` solves m x″ + c x′ + k x = F₀ cos ωt with symfn's ODE solver:
+`sdof` solves m x″ + c x′ + k x = F₀ cos ωt with lovebomb's ODE solver:
 
 ```python
 lb.mechanics.sdof(1, 100, 4, x0=0.1)
@@ -389,9 +343,9 @@ lb.mechanics.sdof(1, 100, 4, x0=0.1)
 ```text
 omega_n: 10
 f_n: 1.59155
-zeta: 1/5
-damping: 'underdamped'
-omega_d: 4⋅√6
+zeta: 0.2  (= 1/5)
+damping: underdamped
+omega_d: 9.79796  (= 4⋅√6)
 log_decrement: 1.28255
 x_t:
     ⎛√6⋅sin(4⋅√6⋅t)   cos(4⋅√6⋅t)⎞  -2⋅t
@@ -412,7 +366,7 @@ amplitude: 0.0406138
 phase_deg: 156.038
 transmissibility: 1.67455
 force_transmitted: 167.455
-isolation: 'no (r < √2)'
+isolation: no (r < √2)
 ```
 <!-- /out -->
 
@@ -432,10 +386,10 @@ V:
     ⎣-1  2 ⎦
 characteristic: (ω² - 3)⋅(ω² - 1) = 0
 modes:
-          ω    shape
+          ω  shape
     ───────  ───────
-          1   [1, 1]
-    sqrt(3)  [1, -1], delta: 0.321888
+          1  [1, 1]
+    1.73205  [1, -1], delta: 0.321888
 zeta: 0.0511629)
 ```
 <!-- /out -->
@@ -448,10 +402,10 @@ lb.mechanics.four_bar(2, 7, 9, 6, 60), lb.mechanics.slider_crank(0.1, 0.4, 30, o
 
 <!-- out -->
 ```text
-(type: 'Grashof: crank–rocker'
+(type: Grashof: crank–rocker
 theta3_deg: 73.9886
 theta4_deg: 109.939
-freudenstein: 'K₁cosθ₄ − K₂cosθ₂ + K₃ = cos(θ₂ − θ₄)', x: 0.0165348
+freudenstein: K₁cosθ₄ − K₂cosθ₂ + K₃ = cos(θ₂ − θ₄), x: 0.0165348
 x_expr:
          ______________             
         ╱    2                      
@@ -528,7 +482,7 @@ balancing_angle_deg: 275.601
 ## Design
 
 ```python
-lb.mechanics.shaft_design(T=1500, M=1000, tau_allow="50M", Km=1.5, Kt=1)
+lb.mechanics.shaft_design(T=1500, M=1000, tau_allow="50 MPa", Km=1.5, Kt=1)
 ```
 
 <!-- out -->
@@ -589,16 +543,16 @@ stiffness:
     ⎢0   0   -4  8   -4⎥
     ⎢                  ⎥
     ⎣0   0   0   -4  4 ⎦
-load: [1/8, 1/4, 1/4, 1/4, 1/8]
+load: [0.125, 0.25, 0.25, 0.25, 0.125]
 table:
-    node    x  u (FEM)  u (exact)
-    ────  ───  ───────  ─────────
-       0    0        0          0
-       1  1/4     3/32       3/32
-       2  1/2      1/8        1/8
-       3  3/4     3/32       3/32
-       4    1        0          0
-nodal_values: [0, 3/32, 1/8, 3/32, 0]
+    node     x  u (FEM)  u (exact)
+    ────  ────  ───────  ─────────
+       0     0        0          0
+       1  0.25  0.09375    0.09375
+       2   0.5    0.125      0.125
+       3  0.75  0.09375    0.09375
+       4     1        0          0
+nodal_values: [0, 0.09375, 0.125, 0.09375, 0]
 exact:
     x⋅(1 - x)
     ─────────

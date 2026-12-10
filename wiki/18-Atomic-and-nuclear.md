@@ -14,13 +14,13 @@ lb.atomic.bohr(2), lb.atomic.spectral_line(2, 3)
 ```text
 (r: 2.11671e-10
 E_eV: -3.40142
-v: 1093850
+v: 1.09385e6
 period: 1.21586e-15
-ionisation_eV: 3.40142, series: 'Balmer'
-wavenumber: 1524130
-wavelength: 6.56112e-07
+ionisation_eV: 3.40142, series: Balmer
+wavenumber: 1.52413e6
+wavelength: 6.56112e-7
 energy_eV: 1.88968
-series_limit: 3.64507e-07)
+series_limit: 3.64507e-7)
 ```
 <!-- /out -->
 
@@ -33,10 +33,10 @@ lb.atomic.series_table(1, 4)
 Lyman series
 transition   λ (nm)
 ──────────  ───────
-       2→1  121.502
-       3→1  102.518
-       4→1  97.2018
-       5→1  94.9237
+2→1         121.502
+3→1         102.518
+4→1         97.2018
+5→1         94.9237
 ```
 <!-- /out -->
 
@@ -48,7 +48,7 @@ lb.atomic.fine_structure(2, 1), lb.atomic.lande_g(1, "1/2", "3/2")
 
 <!-- out -->
 ```text
-(splitting_eV: 4.52826e-05, 4/3)
+(splitting_eV: 4.52826e-5, 4/3)
 ```
 <!-- /out -->
 
@@ -58,12 +58,12 @@ lb.atomic.zeeman((1, "1/2", "3/2"), (0, "1/2", "1/2"), B=1)
 
 <!-- out -->
 ```text
-g_upper: 4/3
+g_upper: 1.33333  (= 4/3)
 g_lower: 2
-components_muB: [-5/3, -1, -1/3, 1/3, 1, 5/3]
+components_muB: [-1.66667, -1, -0.333333, 0.333333, 1, 1.66667]
 count: 6
 normal: False
-unit_shift_eV: 5.78838e-05
+unit_shift_eV: 5.78838e-5
 ```
 <!-- /out -->
 
@@ -80,10 +80,10 @@ lb.atomic.term_symbols("p2")
 terms:
     term  J values
     ────  ────────
-      1D         2
-      3P   0, 1, 2
-      1S         0
-ground: '3P0'
+    1D    2
+    3P    0, 1, 2
+    1S    0
+ground: 3P0
 microstates: 15
 ```
 <!-- /out -->
@@ -161,7 +161,7 @@ fraction_left: 0.25, age: 11460)
 ```
 <!-- /out -->
 
-Decay chains are solved as ODE systems by symfn (Bateman):
+Decay chains are solved as ODE systems by lovebomb (Bateman):
 
 ```python
 lb.atomic.bateman([1, "1/10"], plot=True)
@@ -171,10 +171,7 @@ lb.atomic.bateman([1, "1/10"], plot=True)
 ```text
 equations: ["A' = - 1 A", "B' = - 1/10 B + 1 A", "C' = + 1/10 B"]
 solution: {'A': exp(-t), 'B': -10*exp(-t)/9 + 10*exp(-t/10)/9, 'C': 1 + exp(-t)/9 - 10*exp(-t/10)/9}
-t_max_daughter:
-    10⋅log(10)
-    ──────────
-        9     
+t_max_daughter: 2.55843  (= 10·log(10)/9)
 t_max_value: 2.55843
 ```
 
@@ -206,8 +203,8 @@ lb.atomic.q_value(["H2", "H3"], ["He4", "n"]), lb.atomic.q_value(["Ra226"], ["Rn
 <!-- out -->
 ```text
 (Q_MeV: 17.5893
-kind: 'exothermic', Q_MeV: 4.87064
-kind: 'exothermic'
+kind: exothermic, Q_MeV: 4.87064
+kind: exothermic
 KE_light: 4.78438
 KE_heavy: 0.0862544)
 ```
@@ -220,8 +217,8 @@ lb.atomic.q_value(["He4", "N14"], ["O17", "H1"]), lb.atomic.nuclear_radius(208)
 <!-- out -->
 ```text
 (Q_MeV: -1.19187
-kind: 'endothermic'
+kind: endothermic
 threshold_MeV: 1.53256, R: 7.10999e-15
-density: 2.29412e+17)
+density: 2.29412e17)
 ```
 <!-- /out -->

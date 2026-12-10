@@ -7,7 +7,7 @@
 ```python
 import lovebomb as lb
 
-lb.power.dc_emf(4, "21m", 728, 1800, 2), lb.power.dc_machine(220, 0.5, "shunt_motor", IL=20, Rsh=110, N=1000)
+lb.power.dc_emf(4, "21 mWb", 728, 1800, 2), lb.power.dc_machine(220, 0.5, "shunt_motor", IL=20, Rsh=110, N=1000)
 ```
 
 <!-- out -->
@@ -78,7 +78,7 @@ lb.power.induction_motor(400, 50, 4, 0.5, 1, 0.4, 1, 40, 0.04, plot=True)
 ```text
 n_sync: 1500
 speed: 1440
-I1: '22.29∠-23.72°'
+I1: 22.29∠-23.72°
 I1_mag: 22.2943
 pf: 0.915531
 P_airgap: 13395.7
@@ -114,7 +114,7 @@ lb.power.alternator_regulation(2000, 100, 0.8, 8, 0.8), lb.power.salient_pole(1,
 
 <!-- out -->
 ```text
-(E: '2612∠13.1°'
+(E: 2612∠13.1°
 E_mag: 2611.97
 load_angle_deg: 13.0998
 regulation_percent: 30.5986, delta_deg: 19.44
@@ -143,10 +143,7 @@ lb.power.controlled_rectifier(325, 30, "1ph_full", "R", R=10)
 
 <!-- out -->
 ```text
-V_dc:
-    325⋅(√3 + 2)
-    ────────────
-        2⋅π     
+V_dc: 193.042
 V_dc_value: 193.042
 V_rms: 226.472
 form_factor: 1.17318
@@ -162,10 +159,7 @@ lb.power.controlled_rectifier(325, 30, "3ph_full", "RL")
 
 <!-- out -->
 ```text
-V_dc:
-    2925
-    ────
-    2⋅π 
+V_dc: 465.528  (= 2925/(2·pi))
 V_dc_value: 465.528
 V_rms: 473.234
 form_factor: 1.01655
@@ -183,8 +177,8 @@ V_out: 24
 I_out: 4.8
 I_in: 2.4
 delta_I_L: 6
-L_critical: 6.25e-05
-mode: 'CCM'
+L_critical: 6.25e-5
+mode: CCM
 delta_V_out: 0.375
 ```
 <!-- /out -->
@@ -204,12 +198,12 @@ b_n:
     ───────────────────────────
                 π⋅n            
 harmonics:
-     n                  b_n      peak       rms
-    ──  ───────────────────  ────────  ────────
-     1       200*sqrt(3)/pi   110.266   77.9697
-     5       -40*sqrt(3)/pi  -22.0532  -15.5939
-     7  -200*sqrt(3)/(7*pi)  -15.7523  -11.1385
-    11  200*sqrt(3)/(11*pi)   10.0242   7.08815
+     n       b_n      peak       rms
+    ──  ────────  ────────  ────────
+     1   110.266   110.266   77.9697
+     5  -22.0532  -22.0532  -15.5939
+     7  -15.7523  -15.7523  -11.1385
+    11   10.0242   10.0242   7.08815
 V1_rms: 77.9697
 THD_percent: 31.0842
 ```
@@ -240,7 +234,7 @@ lb.power.per_unit(100, 132, Z="20+50j")
 ```text
 Z_base: 174.24
 I_base: 437.387
-Z_pu: (0.114784+0.286961j)
+Z_pu: 0.114784 + 0.286961j
 ```
 <!-- /out -->
 
@@ -251,10 +245,10 @@ lb.power.line_constants(lb.power.gmd_gmr([(0, 0), (4, 0), (8, 0)], radius=0.01).
 <!-- out -->
 ```text
 L_per_km: 0.0012945
-C_per_km: 8.94052e-09
+C_per_km: 8.94052e-9
 X_L_per_km: 0.40668
 L_total: 0.0012945
-C_total: 8.94052e-09
+C_total: 8.94052e-9
 charging_X_C: 356031
 ```
 <!-- /out -->
@@ -266,13 +260,13 @@ line, lb.power.line_performance(line, 220, 100, 0.8)
 
 <!-- out -->
 ```text
-(A: (0.97+0.006j)
-B: (20+100j)
-C: (-1.8e-06+0.000591j)
-D: (0.97+0.006j)
+(A: 0.97 + 0.006j
+B: 20 + 100j
+C: -1.8e-6 + 0.000591j
+D: 0.97 + 0.006j
 check_AD_minus_BC: 1, V_S_line_kV: 259.674
 V_S_angle_deg: 8.85133
-I_S: '279.9∠-24.1°'
+I_S: 279.9∠-24.1°
 pf_S: 0.839165
 regulation_percent: 21.682
 efficiency_percent: 94.6578
@@ -308,9 +302,9 @@ lb.power.load_flow(Y, [{"type": "slack", "V": 1.05},
 <!-- out -->
 ```text
 iterations:
-    iter               V1                V2                V3  max mismatch
+    iter  V1               V2                V3                max mismatch
     ────  ───────────────  ────────────────  ────────────────  ────────────
-       1  1.05000∠0.0000°   1.00000∠0.0000°   1.00000∠0.0000°      2.07e+00
+       1  1.05000∠0.0000°  1.00000∠0.0000°   1.00000∠0.0000°       2.07e+00
        2  1.05000∠0.0000°  0.98420∠-3.4602°  1.00319∠-2.8446°      5.22e-02
        3  1.05000∠0.0000°  0.98184∠-3.5034°  1.00125∠-2.8624°      1.71e-04
        4  1.05000∠0.0000°  0.98184∠-3.5035°  1.00125∠-2.8624°      1.49e-09
@@ -332,10 +326,10 @@ lb.power.symmetrical_components("10", "0", "0")
 
 <!-- out -->
 ```text
-V0: '3.333∠0°'
-V1: '3.333∠0°'
-V2: '3.333∠0°'
-exact: [10/3, 10/3, 10/3]
+V0: 3.333∠0°
+V1: 3.333∠0°
+V2: 3.333∠0°
+exact: [3.33333, 3.33333, 3.33333]
 ```
 <!-- /out -->
 
@@ -345,21 +339,21 @@ lb.power.fault("LG", "0.25j", "0.35j", "0.1j"), lb.power.fault("LLG", "0.25j", "
 
 <!-- out -->
 ```text
-(I0: '1.429∠-90°'
-I1: '1.429∠-90°'
-I2: '1.429∠-90°'
-Ia: '4.286∠-90°'
+(I0: 1.429∠-90°
+I1: 1.429∠-90°
+I2: 1.429∠-90°
+Ia: 4.286∠-90°
 Ib: 0
 Ic: 0
 I_fault_mag: 4.28571
-ground_current: '4.286∠-90°', I0: '2.373∠90°'
-I1: '3.051∠-90°'
-I2: '0.678∠90°'
+ground_current: 4.286∠-90°, I0: 2.373∠90°
+I1: 3.051∠-90°
+I2: 0.678∠90°
 Ia: 0
-Ib: '4.806∠132.2°'
-Ic: '4.806∠47.78°'
+Ib: 4.806∠132.2°
+Ic: 4.806∠47.78°
 I_fault_mag: 4.80591
-ground_current: '7.119∠90°')
+ground_current: 7.119∠90°)
 ```
 <!-- /out -->
 
@@ -400,11 +394,11 @@ lb.power.economic_dispatch(["0.004P^2 + 5.3P + 500", "0.006P^2 + 5.5P + 400", "0
 ```text
 lambda_: 8.5
 dispatch:
-    unit    P  dC/dP  
+    unit    P  dC/dP
     ────  ───  ─────  
-       1  400    8.5  
-       2  250    8.5  
-       3  150    8.5  
+       1  400    8.5
+       2  250    8.5
+       3  150    8.5
 total_cost: 6682.5
 ```
 <!-- /out -->
@@ -420,7 +414,7 @@ lb.power.drive_dynamics(2, "100 - 0.5 omega", "0.5 omega")
 equilibria:
       ω  steady state
     ───  ────────────
-    100        stable
+    100  stable
 omega_t:
                    -0.5⋅t
     100.0 - 100.0⋅ℯ      
@@ -428,16 +422,16 @@ omega_t:
 <!-- /out -->
 
 ```python
-lb.power.restriking_voltage(9000, "6m", "0.01u"), lb.power.travelling_wave(100, 400, 40)
+lb.power.restriking_voltage(9000, "6 mH", "0.01 uF"), lb.power.travelling_wave(100, 400, 40)
 ```
 
 <!-- out -->
 ```text
 (f_n: 20546.8
 peak: 18000
-t_peak: 2.43347e-05
-max_RRRV: 1161900000
-average_RRRV: 739685000, transmitted_V: 18.1818
+t_peak: 2.43347e-5
+max_RRRV: 1.1619e9
+average_RRRV: 7.39685e8, transmitted_V: 18.1818
 reflected_V: -81.8182
 transmitted_I: 0.454545
 reflected_I: 0.204545
@@ -447,7 +441,7 @@ reflection_coeff: -0.818182)
 <!-- /out -->
 
 ```python
-lb.power.meter_extension(5, "1m", I=1), lb.power.error_propagation("V^2/R", {"V": 100, "R": 50}, {"V": 1, "R": 0.5})
+lb.power.meter_extension(5, "1 mA", I=1), lb.power.error_propagation("V^2/R", {"V": 100, "R": 50}, {"V": 1, "R": 0.5})
 ```
 
 <!-- out -->
@@ -455,10 +449,10 @@ lb.power.meter_extension(5, "1m", I=1), lb.power.error_propagation("V^2/R", {"V"
 (R_shunt: 0.00500501
 multiplying_power: 1000, value: 200
 terms:
-    variable     ∂f/∂x  contribution
+    variable  ∂f/∂x     contribution
     ────────  ────────  ────────────
-           V     2*V/R             4
-           R  -V^2/R^2             2
+    V         2*V/R                4
+    R         -V^2/R^2             2
 limiting_error: 6
 relative_percent: 3)
 ```

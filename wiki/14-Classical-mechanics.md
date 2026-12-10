@@ -105,6 +105,7 @@ beltrami_first_integral:
        ╱  ⎛d       ⎞          
       ╱   ⎜──(y(x))⎟  + 1     
     ╲╱    ⎝dx      ⎠          
+extremal: y(x) = x
 ```
 <!-- /out -->
 
@@ -130,7 +131,7 @@ radial_frequency:
     ────
       3 
      l  
-binet: "u'' + u = k*m/l**2"
+binet: u'' + u = k*m/l**2
 ```
 <!-- /out -->
 
@@ -140,16 +141,13 @@ lb.classical.kepler(a="1.496e11", M="1.989e30", e=0.0167), lb.classical.orbit_fr
 
 <!-- out -->
 ```text
-(T: 31554200
-r_peri: 1.47102e+11
-r_apo: 1.52098e+11
+(T: 3.15542e7
+r_peri: 1.47102e11
+r_apo: 1.52098e11
 v_peri: 30290.6
-v_apo: 29295.5, e:
-    √2
-    ──
-    2 
+v_apo: 29295.5, e: 0.707107  (= √(2)/2)
 p: 1
-orbit: 'ellipse')
+orbit: ellipse)
 ```
 <!-- /out -->
 
@@ -173,9 +171,9 @@ V:
     ⎣-k   2⋅k⎦
 characteristic: (k - m⋅ω²)⋅(3⋅k - m⋅ω²) = 0
 modes:
-                          ω    shape
+    ω                        shape
     ───────────────────────  ───────
-            sqrt(k)/sqrt(m)   [1, 1]
+    sqrt(k)/sqrt(m)          [1, 1]
     sqrt(3)*sqrt(k)/sqrt(m)  [1, -1]
 ```
 <!-- /out -->
@@ -202,9 +200,9 @@ characteristic:
      2                                        
     l ⋅m⋅(g - l⋅ω²)⋅(g⋅m + 2⋅k⋅l - l⋅m⋅ω²) = 0
 modes:
-                    ω    shape
+    ω                  shape
     ─────────────────  ───────
-      sqrt(g)/sqrt(l)   [1, 1]
+    sqrt(g)/sqrt(l)    [1, 1]
     sqrt(g/l + 2*k/m)  [1, -1]
 ```
 <!-- /out -->
@@ -224,11 +222,11 @@ I:
     ⎢         ⎥
     ⎣0   0   6⎦
 principal:
-    moment        axis
+    moment  axis
     ──────  ──────────
-         1   [1, 1, 0]
+         1  [1, 1, 0]
          5  [-1, 1, 0]
-         6   [0, 0, 1]
+         6  [0, 0, 1]
 ```
 <!-- /out -->
 
@@ -239,7 +237,7 @@ lb.classical.rotating_frame((0, 0, "Omega"), ("x", "y", 0), ("v_x", "v_y", 0), "
 <!-- out -->
 ```text
 (coriolis: [2*Omega*m*v_y, -2*Omega*m*v_x, 0]
-centrifugal: [Omega**2*m*x, Omega**2*m*y, 0], rate_rad_s: 5.1563e-05
+centrifugal: [Omega**2*m*x, Omega**2*m*y, 0], rate_rad_s: 5.1563e-5
 period_hours: 33.8485)
 ```
 <!-- /out -->

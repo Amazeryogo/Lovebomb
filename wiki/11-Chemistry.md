@@ -15,7 +15,7 @@ lb.chemistry.cell(0.34, -0.76, 2, Q=0.1), lb.chemistry.nernst(0.34, 2, ox=0.01, 
 (E0: 1.1
 E: 1.12958
 dG0: -212268
-K: 1.54063e+37
+K: 1.54063e37
 spontaneous: True, E: 0.280841
 slope_V_per_decade: 0.0295797)
 ```
@@ -29,7 +29,7 @@ lb.chemistry.kohlrausch(lambdas={"HCl": 426.2, "CH3COONa": 91.0, "NaCl": 126.5},
 <!-- out -->
 ```text
 (Lambda0: 390.7, alpha: 0.04172
-Ka: 1.81634e-05)
+Ka: 1.81634e-5)
 ```
 <!-- /out -->
 
@@ -194,13 +194,13 @@ secular_determinant:
     ⎛ 2        ⎞ ⎛ 2        ⎞    
     ⎝x  - x - 1⎠⋅⎝x  + x - 1⎠ = 0
 levels:
-                          E          k  occupancy                        coefficients
+    E                                k  occupancy  coefficients
     ───────────────────────  ─────────  ─────────  ──────────────────────────────────
-     α + (1/2 + sqrt(5)/2)β    1.61803          2    [0.3717, 0.6015, 0.6015, 0.3717]
+    α + (1/2 + sqrt(5)/2)β     1.61803          2  [0.3717, 0.6015, 0.6015, 0.3717]
     α + (-1/2 + sqrt(5)/2)β   0.618034          2  [-0.6015, -0.3717, 0.3717, 0.6015]
-     α + (1/2 - sqrt(5)/2)β  -0.618034          0  [0.6015, -0.3717, -0.3717, 0.6015]
+    α + (1/2 - sqrt(5)/2)β   -0.618034          0  [0.6015, -0.3717, -0.3717, 0.6015]
     α + (-sqrt(5)/2 - 1/2)β   -1.61803          0  [-0.3717, 0.6015, -0.6015, 0.3717]
-E_pi: '4α + (2*sqrt(5))β'
+E_pi: 4α + (2*sqrt(5))β
 E_pi_beta: 4.47214
 delocalisation_beta: 0.472136
 HOMO_LUMO_gap_beta: 1.23607
@@ -228,11 +228,11 @@ lb.chemistry.cfse(metal="Fe", oxidation=2, spin="low"), lb.chemistry.cfse(metal=
 <!-- out -->
 ```text
 (d_electrons: 6
-configuration: 't2g^6 eg^0'
+configuration: t2g^6 eg^0
 unpaired: 0
 CFSE_Delta: -2.4
 mu_spin_only: 0, d_electrons: 7
-configuration: 'e^4 t2^3'
+configuration: e^4 t2^3
 unpaired: 3
 CFSE_Delta: -1.2
 mu_spin_only: 3.87298)
@@ -248,11 +248,11 @@ lb.chemistry.character_table("C3v")
 <!-- out -->
 ```text
 C3v (order 6)
- Γ  E  2C3  3σv                                    basis
+Γ   E  2C3  3σv  basis
 ──  ─  ───  ───  ───────────────────────────────────────
-A1  1    1    1                             z; x²+y², z²
-A2  1    1   -1                                       Rz
- E  2   -1    0  (x, y), (Rx, Ry); (x²−y², xy), (xz, yz)
+A1  1    1    1  z; x²+y², z²
+A2  1    1   -1  Rz
+E   2   -1    0  (x, y), (Rx, Ry); (x²−y², xy), (xz, yz)
 ```
 <!-- /out -->
 
@@ -265,9 +265,9 @@ lb.chemistry.reduce_representation("C2v", None, atoms_unmoved=[3, 1, 3, 1])
 <!-- out -->
 ```text
 Gamma: [9, -1, 3, 1]
-decomposition: '3A1 + A2 + 3B1 + 2B2'
+decomposition: 3A1 + A2 + 3B1 + 2B2
 vibrations:
-     Γ  count  IR  Raman
+    Γ   count  IR  Raman
     ──  ─────  ──  ─────
     A1      2  IR  Raman
     B1      1  IR  Raman
@@ -282,12 +282,12 @@ lb.chemistry.reduce_representation("Td", None, atoms_unmoved=[5, 2, 1, 1, 3])
 <!-- out -->
 ```text
 Gamma: [15, 0, -1, -1, 3]
-decomposition: 'A1 + E + T1 + 3T2'
+decomposition: A1 + E + T1 + 3T2
 vibrations:
-     Γ  count  IR  Raman
+    Γ   count  IR  Raman
     ──  ─────  ──  ─────
     A1      1      Raman
-     E      1      Raman
+    E       1      Raman
     T2      2  IR  Raman
 total_vibrational_modes: 9
 ```
@@ -328,9 +328,9 @@ lb.chemistry.mass_spec_isotopes(n_Cl=2)
 ```text
 peak  relative
 ────  ────────
-   M         1
- M+2    0.6396
- M+4    0.1023
+M            1
+M+2     0.6396
+M+4     0.1023
 ```
 <!-- /out -->
 
@@ -343,11 +343,11 @@ lb.chemistry.hardness({"Ca(HCO3)2": 162, "MgSO4": 120, "CaCl2": 111})
 <!-- out -->
 ```text
 table:
-         salt  mg/L  as CaCO₃       type
+    salt       mg/L  as CaCO₃  type
     ─────────  ────  ────────  ─────────
     Ca(HCO3)2   162       100  temporary
-        MgSO4   120   99.6678  permanent
-        CaCl2   111       100  permanent
+    MgSO4       120   99.6678  permanent
+    CaCl2       111       100  permanent
 temporary: 100
 permanent: 199.668
 total: 299.668

@@ -7,7 +7,7 @@
 ```python
 import lovebomb as lb
 
-lb.optics.young("0.5m", 1, "600n", n=3, plot=True)
+lb.optics.young("0.5 mm", 1, "600n", n=3, plot=True)
 ```
 
 <!-- out -->
@@ -31,26 +31,26 @@ lb.optics.thin_film(1.38, "550n", n_below=1.5), lb.optics.antireflection(1.5, "5
 relative_half_wave: False
 t_constructive: [1.99275e-07, 3.98551e-07]
 t_destructive: [9.96377e-08, 2.98913e-07], n_coating: 1.22474
-thickness: 1.12268e-07)
+thickness: 1.12268e-7)
 ```
 <!-- /out -->
 
 ```python
-lb.optics.newton_rings(R=1, D_n="4.2m", D_np="6.0m", p=10), lb.optics.michelson(N=1000, d="0.2945m")
+lb.optics.newton_rings(R=1, D_n="4.2 mm", D_np="6.0 mm", p=10), lb.optics.michelson(N=1000, d="0.2945 mm")
 ```
 
 <!-- out -->
 ```text
-(wavelength: 4.59e-07, wavelength: 5.89e-07)
+(wavelength: 4.59e-7, wavelength: 5.89e-7)
 ```
 <!-- /out -->
 
 ## Diffraction
 
-Secondary maxima from tan β = β (solved with symfn's Newton–Raphson):
+Secondary maxima from tan β = β (solved with lovebomb's Newton–Raphson):
 
 ```python
-lb.optics.single_slit("0.1m", "600n", D=1)
+lb.optics.single_slit("0.1 mm", "600n", D=1)
 ```
 
 <!-- out -->
@@ -63,7 +63,7 @@ central_width: 0.012
 <!-- /out -->
 
 ```python
-lb.optics.double_slit("0.1m", "0.4m", "600n", plot=True)
+lb.optics.double_slit("0.1 mm", "0.4 mm", "600n", plot=True)
 ```
 
 <!-- out -->
@@ -82,12 +82,12 @@ lb.optics.grating(lines_per_m="6e5", wavelength="589n", order=1, N=12000), lb.op
 
 <!-- out -->
 ```text
-(d: 1.66667e-06
+(d: 1.66667e-6
 theta_deg: 20.6954
 max_order: 2
 dispersion_rad_per_m: 641387
 resolving_power: 12000
-min_dlambda: 4.90833e-11, theta_min_rad: 6.71e-06)
+min_dlambda: 4.90833e-11, theta_min_rad: 6.71e-6)
 ```
 <!-- /out -->
 
@@ -100,7 +100,7 @@ lb.optics.malus(100, None, polarizers=[0, 45, 90]), lb.optics.brewster(1, 1.5), 
 <!-- out -->
 ```text
 (I: 12.5, theta_B_deg: 56.3099
-refraction_deg: 33.6901, thickness: 1.63611e-05)
+refraction_deg: 33.6901, thickness: 1.63611e-5)
 ```
 <!-- /out -->
 
@@ -114,8 +114,8 @@ lb.optics.thin_lens(f=20, u=-30, h=2), lb.optics.mirror(f=-15, u=-25), lb.optics
 ```text
 (v: 60
 magnification: -2
-image: 'real'
-orientation: 'inverted'
+image: real
+orientation: inverted
 image_height: -4, v: -37.5
 magnification: -1.5, f: 20
 power_dioptre: 0.05)
@@ -146,7 +146,7 @@ lb.optics.einstein_coefficients("694.3n", A21="3.3e2"), lb.optics.population(wav
 <!-- out -->
 ```text
 (A_over_B: 4.9757e-14
-B21: 6.63223e+15
+B21: 6.63223e15
 lifetime: 0.0030303, ratio: 1.217e-33)
 ```
 <!-- /out -->
@@ -157,20 +157,20 @@ lb.optics.laser_threshold(0.3, 0.99, 0.95, alpha=0.01), lb.optics.cavity_modes(0
 
 <!-- out -->
 ```text
-(gain_threshold: 0.112239, mode_spacing: 499654000
+(gain_threshold: 0.112239, mode_spacing: 4.99654e8
 mode_number: 948167
 modes_in_linewidth: 4)
 ```
 <!-- /out -->
 
 ```python
-lb.optics.coherence("632.8n", dlambda="0.01p"), lb.optics.gaussian_beam("0.5m", "632.8n", z=10)
+lb.optics.coherence("632.8n", dlambda="0.01p"), lb.optics.gaussian_beam("0.5 mm", "632.8n", z=10)
 ```
 
 <!-- out -->
 ```text
 (coherence_length: 40.0436
-coherence_time: 1.33571e-07, z_R: 1.24115
+coherence_time: 1.33571e-7, z_R: 1.24115
 divergence_rad: 0.000402853
 w_z: 0.00405944
 R_z: 10.154)
@@ -192,13 +192,13 @@ critical_deg: 80.57
 V: 29.2998
 modes: 429
 single_mode: False
-cutoff_wavelength: 1.58377e-05
-intermodal_delay: 6.62621e-08
+cutoff_wavelength: 1.58377e-5
+intermodal_delay: 6.62621e-8
 ```
 <!-- /out -->
 
 ```python
-lb.optics.attenuation(P_in="1m", P_out="0.5m", L_km=10), lb.optics.link_budget(0, -30, 40, 0.35, connectors=2, splices=8)
+lb.optics.attenuation(P_in="1 mW", P_out="0.5 mW", L_km=10), lb.optics.link_budget(0, -30, 40, 0.35, connectors=2, splices=8)
 ```
 
 <!-- out -->

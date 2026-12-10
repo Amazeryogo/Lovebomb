@@ -91,7 +91,7 @@ satisfies_laplace: True
 ```
 <!-- /out -->
 
-`maxwell_check` substitutes the fields into the curl equations (symfn's `curl`) and solves for what makes them hold:
+`maxwell_check` substitutes the fields into the curl equations (lovebomb's `curl`) and solves for what makes them hold:
 
 ```python
 lb.em.maxwell_check(E="[0, E0 cos(w t - k z), 0]", H="[-H0 cos(w t - k z), 0, 0]")
@@ -121,7 +121,7 @@ S: [0, 0, E0*H0*cos(k*z - t*w)**2]
 ## Capacitance, inductance, Biot–Savart, Faraday
 
 ```python
-lb.em.capacitance("coaxial", eps_r=2.25, a="0.5m", b="1.75m", L=1), lb.em.inductance("solenoid", N=500, A="1e-4", l=0.2)
+lb.em.capacitance("coaxial", eps_r=2.25, a="0.5 mm", b="1.75 mm", L=1), lb.em.inductance("solenoid", N=500, A="1e-4", l=0.2)
 ```
 
 <!-- out -->
@@ -154,7 +154,7 @@ emf: -5000.0⋅π⋅cos(100⋅π⋅t)
 <!-- /out -->
 
 ```python
-lb.em.magnetic_circuit([("iron", 0.5, "4e-4", 2000), ("gap", "1m", "4e-4", 1)], N=500, I=2)
+lb.em.magnetic_circuit([("iron", 0.5, "4e-4", 2000), ("gap", "1 mm", "4e-4", 1)], N=500, I=2)
 ```
 
 <!-- out -->
@@ -162,9 +162,9 @@ lb.em.magnetic_circuit([("iron", 0.5, "4e-4", 2000), ("gap", "1m", "4e-4", 1)], 
 reluctances:
     segment  R (A-t/Wb)
     ───────  ──────────
-       iron      497359
-        gap     1989440
-R_total: 2486800
+    iron         497359
+    gap       1.98944e6
+R_total: 2.4868e6
 MMF: 1000
 flux: 0.000402124
 ```
@@ -173,20 +173,20 @@ flux: 0.000402124
 ## Plane waves and reflection
 
 ```python
-lb.em.plane_wave("1M", sigma=5.8e7)
+lb.em.plane_wave("1 MHz", sigma=5.8e7)
 ```
 
 <!-- out -->
 ```text
 alpha: 15131.9
 beta: 15131.9
-eta: (0.000260895+0.000260895j)
-eta_polar: '0.000369∠45°'
+eta: 0.000260895 + 0.000260895j
+eta_polar: 0.000369∠45°
 v_p: 415.227
 wavelength: 0.000415227
-loss_tangent: 1.04256e+12
-medium: 'good conductor'
-skin_depth: 6.60855e-05
+loss_tangent: 1.04256e12
+medium: good conductor
+skin_depth: 6.60855e-5
 attenuation_dB_per_m: 131436
 ```
 <!-- /out -->
@@ -211,16 +211,16 @@ T: 0.888889)
 ## Transmission lines
 
 ```python
-lb.em.line_parameters(R=0.1, L="0.25u", G=0, C="100p", f="10M")
+lb.em.line_parameters(R=0.1, L="0.25u", G=0, C="100p", f="10 MHz")
 ```
 
 <!-- out -->
 ```text
-Z0: (50.0003-0.159154j)
-Z0_polar: '50∠-0.1824°'
+Z0: 50.0003 - 0.159154j
+Z0_polar: 50∠-0.1824°
 alpha: 0.000999995
 beta: 0.314161
-v_p: 199999000
+v_p: 1.99999e8
 wavelength: 19.9999
 distortionless: False
 ```
@@ -232,15 +232,15 @@ lb.em.transmission_line(50, "100+50j", length="0.125λ", wavelength=1)
 
 <!-- out -->
 ```text
-Gamma_L: (0.4+0.2j)
-Gamma_polar: '0.4472∠26.57°'
+Gamma_L: 0.4 + 0.2j
+Gamma_polar: 0.4472∠26.57°
 VSWR: 2.61803
 return_loss_dB: 6.9897
 mismatch_loss_dB: 0.9691
 d_Vmax: 0.0368959
 d_Vmin: 0.286896
-Z_in: (50-50j)
-Z_in_polar: '70.71∠-45°'
+Z_in: 50 - 50j
+Z_in_polar: 70.71∠-45°
 ```
 <!-- /out -->
 
@@ -250,13 +250,13 @@ lb.em.single_stub(50, "100+50j")
 
 <!-- out -->
 ```text
-y_L: (0.4-0.2j)
+y_L: 0.4 - 0.2j
 solutions:
-        d/λ    y(d)  stub b    ℓ/λ
+        d/λ  y(d)    stub b    ℓ/λ
     ───────  ──────  ──────  ─────
     0.19879  (1+1j)      -1  0.125
       0.375  (1-1j)       1  0.375
-stub: 'short-circuited'
+stub: short-circuited
 ```
 <!-- /out -->
 
@@ -277,15 +277,15 @@ lb.em.waveguide(0.02286, 0.01016, f="10G")
 <!-- out -->
 ```text
 modes:
-    mode          f_c           propagates        β        λ_g          v_p          v_g      Z_w
-    ────  ───────────  ───────────────────  ───────  ─────────  ───────────  ───────────  ───────
-    TE10  6.55714e+09                  yes  158.238  0.0397071  3.97071e+08  2.26346e+08  498.974
-    TE20  1.31143e+10  no (α = 177.8 Np/m)                                                       
-    TE01  1.47536e+10  no (α = 227.3 Np/m)                                                       
-    TE11  1.61451e+10  no (α = 265.7 Np/m)                                                       
-    TM11  1.61451e+10  no (α = 265.7 Np/m)                                                       
-    TE30  1.96714e+10    no (α = 355 Np/m)                                                       
-dominant: 'TE10'
+    mode         f_c  propagates                 β        λ_g        v_p        v_g      Z_w
+    ────  ──────────  ───────────────────  ───────  ─────────  ─────────  ─────────  ───────
+    TE10   6.55714e9  yes                  158.238  0.0397071  3.97071e8  2.26346e8  498.974
+    TE20  1.31143e10  no (α = 177.8 Np/m)
+    TE01  1.47536e10  no (α = 227.3 Np/m)
+    TE11  1.61451e10  no (α = 265.7 Np/m)
+    TM11  1.61451e10  no (α = 265.7 Np/m)
+    TE30  1.96714e10  no (α = 355 Np/m)
+dominant: TE10
 single_mode_band: (6557140000.0, 13114300000.0)
 ```
 <!-- /out -->
@@ -296,8 +296,8 @@ lb.em.cavity(0.02286, 0.01016, 0.03), lb.em.circular_waveguide("1c")
 
 <!-- out -->
 ```text
-(f: 8243880000, fc_TE11: 8785000000
-fc_TM01: 1.14746e+10)
+(f: 8.24388e9, fc_TE11: 8.785e9
+fc_TM01: 1.14746e10)
 ```
 <!-- /out -->
 
@@ -311,7 +311,7 @@ lb.em.image_charge("1n", 0.1, "sphere", R=0.05)
 ```text
 image_charge: -5e-10
 image_position: 0.025
-force: -7.98893e-07
+force: -7.98893e-7
 induced_charge: -5e-10
 ```
 <!-- /out -->
@@ -330,7 +330,7 @@ quadrupole:
     ⎢0  0  0⎥
     ⎢       ⎥
     ⎣0  0  0⎦
-far_potential: 'V ≈ kQ/r + k p·r̂/r² + (k/2) Σ Qᵢⱼ r̂ᵢ r̂ⱼ / r³'
+far_potential: V ≈ kQ/r + k p·r̂/r² + (k/2) Σ Qᵢⱼ r̂ᵢ r̂ⱼ / r³
 ```
 <!-- /out -->
 

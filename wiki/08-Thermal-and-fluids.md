@@ -43,15 +43,15 @@ lb.thermal.otto_states(8, 300, 1e5, 1800e3, plot=True)
 <!-- out -->
 ```text
 states:
-    state        p         v        T
-    ─────  ───────  ────────  ───────
-        1   100000     0.861      300
-        2  1837920  0.107625  689.219
-        3  8523150  0.107625  3196.18
-        4   463740     0.861  1391.22
-net_work: 1016500
+    state          p         v        T
+    ─────  ─────────  ────────  ───────
+        1     100000     0.861      300
+        2  1.83792e6  0.107625  689.219
+        3  8.52315e6  0.107625  3196.18
+        4     463740     0.861  1391.22
+net_work: 1.0165e6
 efficiency: 0.564725
-MEP: 1349270
+MEP: 1.34927e6
 ```
 
 ![plot](images/08-Thermal-and-fluids-1.png)
@@ -102,10 +102,10 @@ U: 1.14943
 profile:
     resistance  R (K/W)  T after
     ──────────  ───────  ───────
-       film in     0.02  977.701
-       layer 1     0.25  698.966
-       layer 2      0.5  141.494
-      film out      0.1       30
+    film in        0.02  977.701
+    layer 1        0.25  698.966
+    layer 2         0.5  141.494
+    film out        0.1       30
 ```
 <!-- /out -->
 
@@ -121,15 +121,15 @@ U: None
 profile:
     resistance      R (K/W)  T after
     ──────────  ───────────  ───────
-       layer 1  0.000580348  199.959
-       layer 2      2.20636  43.7769
-      film out     0.265258       25, r_critical: 0.017)
+    layer 1     0.000580348  199.959
+    layer 2         2.20636  43.7769
+    film out       0.265258       25, r_critical: 0.017)
 ```
 <!-- /out -->
 
 ## Fins
 
-The fin equation θ″ − m²θ = 0 is solved by symfn, then the tip condition is applied:
+The fin equation θ″ − m²θ = 0 is solved by lovebomb, then the tip condition is applied:
 
 ```python
 lb.thermal.fin(25, 200, d=0.005, L=0.1, T_base=100, T_inf=25)
@@ -159,7 +159,7 @@ lb.thermal.lumped(10, d=0.01, rho=8900, c=385, k=400, T0=300, T_inf=25, T=50)
 <!-- out -->
 ```text
 time_constant: 571.083
-Bi: 4.16667e-05
+Bi: 4.16667e-5
 lumped_valid: True
 time: 1369.4
 ```
@@ -206,7 +206,7 @@ lb.thermal.radiation(800, 300, 0.8, 1, 0.6, kind="plates"), lb.thermal.convectio
 <!-- out -->
 ```text
 (E: 18580.7
-lambda_max: 3.62221e-06
+lambda_max: 3.62221e-6
 q_net_per_area: 11878.2, Nu: 114.536
 h: 59.5589)
 ```
@@ -245,14 +245,14 @@ lb.thermal.reynolds(2, 0.05, nu="1e-6"), lb.thermal.friction_factor(1e5, 0.0002)
 <!-- out -->
 ```text
 (Re: 100000
-regime: 'turbulent', f: 0.0190054
+regime: turbulent, f: 0.0190054
 haaland: 0.0187355
-method: 'Colebrook')
+method: Colebrook)
 ```
 <!-- /out -->
 
 ```python
-lb.thermal.pipe_flow(Q=0.01, D=0.1, L=100, rough="0.045m", minor_K=2)
+lb.thermal.pipe_flow(Q=0.01, D=0.1, L=100, rough="0.045 mm", minor_K=2)
 ```
 
 <!-- out -->
@@ -317,7 +317,7 @@ lb.thermal.pelton(300, Q=0.5, D=1.5), lb.thermal.impulse_stage(600, 20, 250)
 (V_jet: 75.173
 u: 34.5796
 hydraulic_efficiency: 0.976672
-power: 1436680
+power: 1.43668e6
 N_rpm: 440.281, beta1_deg: 33.1817
 work_per_kg: 156908
 blade_efficiency: 0.87171

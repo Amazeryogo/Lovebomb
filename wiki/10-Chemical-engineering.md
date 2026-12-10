@@ -4,7 +4,7 @@
 
 ## Balances and stoichiometry
 
-Balance equations are solved by Gaussian elimination with the steps (symfn.linalg):
+Balance equations are solved by Gaussian elimination with the steps (lb.linalg):
 
 ```python
 import lovebomb as lb
@@ -24,7 +24,7 @@ lb.chemical.reaction_extent({"N2": 10, "H2": 25}, {"N2": -1, "H2": -3, "NH3": 2}
 
 <!-- out -->
 ```text
-limiting: 'H2'
+limiting: H2
 extent: 5
 outlet: {'N2': 5.0, 'H2': 10.0, 'NH3': 10.0}
 excess_percent: {'N2': 20.0}
@@ -151,7 +151,7 @@ lb.chemical.reactor("cstr", k=0.5, order=1, X=0.8), lb.chemical.reactor("pfr", k
 <!-- out -->
 ```text
 (tau: 8
-tau_value: 8, tau: log(25)
+tau_value: 8, tau: 3.21888  (= log(25))
 tau_value: 3.21888)
 ```
 <!-- /out -->
@@ -162,14 +162,14 @@ lb.chemical.reactor("cstr", k=1, order=2, tau=2, CA0=1), lb.chemical.reactors_in
 
 <!-- out -->
 ```text
-(X: 1/2
+(X: 0.5  (= 1/2)
 X_value: 0.5, X_series: 0.784
 X_single_cstr: 0.666667
 X_pfr: 0.864665)
 ```
 <!-- /out -->
 
-Series reactions solved as an ODE system by symfn:
+Series reactions solved as an ODE system by lovebomb:
 
 ```python
 lb.chemical.series_reactions(1, "1/2", plot=True)
@@ -190,7 +190,7 @@ C_C:
                  ───
          -t       2 
     1 + ℯ   - 2⋅ℯ   
-t_max: log(4)
+t_max: 1.38629  (= log(4))
 t_max_value: 1.38629
 C_B_max: 0.5
 ```
@@ -221,7 +221,7 @@ lb.chemical.arrhenius(data=[(300, 1e-3), (310, 2.6e-3), (320, 6.4e-3), (330, 1.5
 <!-- out -->
 ```text
 Ea: 74296.4
-A: 8605390000
+A: 8.60539e9
 r2: 0.999993
 ```
 <!-- /out -->
@@ -308,13 +308,15 @@ lb.chemical.first_order_process(2, 5), lb.chemical.second_order_process(1, 2, "0
 
 <!-- out -->
 ```text
-(y:
+(G: G(s) = 2/(5*s + 1)
+y:
            -t 
            ───
             5 
     2 - 2⋅ℯ   
 t_63: 5
-t_95: 15, y_step:
+t_95: 15, G: G(s) = 1/(4*s^2 + 2*s + 1)
+y_step:
             -t                            
             ───                           
              4     ⎛√3⋅t⎞    -t           
@@ -337,8 +339,8 @@ lb.chemical.cohen_coon(1.5, 10, 2)
 Cohen–Coon settings
 controller      K_c      τ_I       τ_D
 ──────────  ───────  ───────  ────────
-         P  3.55556                   
-        PI  3.05556  4.70769          
-       PID  4.61111  4.54795  0.701754
+P           3.55556
+PI          3.05556  4.70769
+PID         4.61111  4.54795  0.701754
 ```
 <!-- /out -->

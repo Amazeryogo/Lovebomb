@@ -1,6 +1,6 @@
-"""Turn both wikis into one HTML page: python wiki/build_html.py  →  wiki.html in the repo root.
+"""Turn the wiki into one HTML page: python wiki/build_html.py  →  wiki.html in the repo root.
 
-Pictures stay as separate files (wiki/images/, wiki/symfn/images/); the page links to them, so keep
+Pictures stay as separate files (wiki/images/, wiki/maths/images/); the page links to them, so keep
 wiki.html next to the wiki/ folder. Needs the `markdown` and `pygments` packages (pip install markdown pygments).
 """
 from __future__ import annotations
@@ -21,8 +21,8 @@ ROOT = HERE.parent
 OUT = ROOT / "wiki.html"
 
 BOOKS = [  # (prefix, title, folder, image prefix as seen from wiki.html)
-    ("lb", "lovebomb", HERE, "wiki/images/"),
-    ("sf", "symfn", HERE / "symfn", "wiki/symfn/images/"),
+    ("lb", "Science and engineering", HERE, "wiki/images/"),
+    ("mx", "Maths", HERE / "maths", "wiki/maths/images/"),
 ]
 
 FENCE = re.compile(r"^```([^\n]*)\n(.*?)^```[ \t]*$", re.S | re.M)
@@ -101,7 +101,7 @@ def convert_page(prefix, path, img_prefix, all_ids):
         if not target.endswith(".md"):
             return m.group(0)
         tpath = (path.parent / target).resolve()
-        tprefix = "sf" if tpath.parent == (HERE / "symfn").resolve() else "lb"
+        tprefix = "mx" if tpath.parent == (HERE / "maths").resolve() else "lb"
         tid = page_id(tprefix, tpath)
         return f'href="#{tid}-{slug(frag)}"' if frag else f'href="#{tid}"'
 
@@ -254,15 +254,15 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lovebomb + symfn — wiki</title>
-<meta name="description" content="Every lovebomb and symfn wiki page, with runnable examples and their real output.">
+<title>lovebomb wiki</title>
+<meta name="description" content="Every lovebomb wiki page, with runnable examples and their real output.">
 <style>{CSS}
 {pyg}</style>
 </head>
 <body>
 <button id="menu" type="button">☰ Contents</button>
 <aside id="side">
-  <div class="brand">lovebomb + symfn<small>wiki · {n_examples} examples with real output</small></div>
+  <div class="brand">lovebomb<small>wiki · {n_examples} examples with real output</small></div>
   <input id="search" type="search" placeholder="Search pages…  ( / )" aria-label="Search the wiki">
   <div id="hits" aria-live="polite"></div>
   <nav aria-label="Contents">{''.join(nav_html)}</nav>

@@ -1,14 +1,16 @@
 """Run every ```python block in the wiki and write its real output underneath.
 
-    python wiki/build.py                 # rebuild both wikis (lovebomb pages here, symfn pages in symfn/)
-    python wiki/build.py 05-*.md         # just some lovebomb pages
-    python wiki/build.py "symfn/0*.md"   # just some symfn pages
-    python wiki/build.py --check         # fail if any example errors or its output changed
+    python wiki/build.py                 # rebuild the whole wiki (science pages here, maths pages in maths/)
+    python wiki/build.py 05-*.md         # just some pages
+    python wiki/build.py "maths/0*.md"   # just some maths pages
+    python wiki/build.py --check         # fail if any example errors or its output changed (writes nothing)
 
 Output goes between <!-- out --> and <!-- /out --> markers, so re-running replaces it.
 A block fenced as ```python raises is expected to fail; its error message is shown.
-Each page runs in a fresh namespace (symfn registry emptied) inside a temporary folder.
-lovebomb and symfn are imported from the repo root (the folder above this one), so nothing needs installing.
+Each page runs in a fresh namespace (registry of named functions emptied) inside a temporary folder.
+lovebomb is imported from the repo root (the folder above this one), so nothing needs installing.
+--check compares numbers with a small tolerance, so last-digit floating-point noise between machines
+or library versions doesn't count as a change.
 """
 from __future__ import annotations
 
@@ -30,11 +32,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))          # use the lovebomb and symfn in this repo, installed or not
-import symfn  # noqa: E402
-import lovebomb  # noqa: E402,F401
+sys.path.insert(0, str(HERE.parent))          # use the lovebomb in this repo, installed or not
+import lovebomb  # noqa: E402
 
-WIKIS = ["*.md", "symfn/*.md"]                # lovebomb pages here, symfn pages in wiki/symfn/
+WIKIS = ["*.md", "maths/*.md"]                # science pages here, maths pages in wiki/maths/
 
 BLOCK = re.compile(r"```python( raises)?\n(.*?)```\n(\n?<!-- out -->.*?<!-- /out -->\n)?", re.S)
 MAX_LINES = 45
@@ -71,11 +72,29 @@ def _is_plot_return(r):
     return isinstance(r, tuple) and any(isinstance(v, matplotlib.figure.Figure) for v in r)
 
 
+_NUMBER = re.compile(r"[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?")
+
+
+def _same(a, b, rel=1e-6, abs_=1e-9):
+    """Equal text, except that numbers only have to agree to a tolerance (floating-point noise)."""
+    if a == b:
+        return True
+    if _NUMBER.sub("#", a) != _NUMBER.sub("#", b):
+        return False
+    for x, y in zip(_NUMBER.findall(a), _NUMBER.findall(b)):
+        if x == y:
+            continue
+        fx, fy = float(x), float(y)
+        if abs(fx - fy) > max(abs_, rel * max(abs(fx), abs(fy))):
+            return False
+    return True
+
+
 def build_page(path, check=False):
     src = path.read_text()
     stem = path.stem
     ns = {"__name__": "__wiki__"}
-    symfn.forget()
+    lovebomb.forget()
     plt.close("all")
     counter = [0]
     out_parts, pos = [], 0
@@ -95,7 +114,8 @@ def build_page(path, check=False):
                 for num in plt.get_fignums():
                     counter[0] += 1
                     name = f"{stem}-{counter[0]}.png"
-                    plt.figure(num).savefig(path.parent / "images" / name, dpi=80, bbox_inches="tight")
+                    if not check:                     # --check never writes anything
+                        plt.figure(num).savefig(path.parent / "images" / name, dpi=80, bbox_inches="tight")
                     pieces.append(f"![plot](images/{name})")
                 plt.close("all")
                 out_parts.append(src[pos:m.end(2)] + "```\n")
@@ -107,7 +127,7 @@ def build_page(path, check=False):
     out_parts.append(src[pos:])
     new = "".join(out_parts)
     if check:
-        return new == src
+        return _same(new, src)
     path.write_text(new)
     return True
 

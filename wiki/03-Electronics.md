@@ -4,7 +4,7 @@
 
 ## Diodes
 
-Operating point with the exponential model, solved by symfn's Newton–Raphson (iterations shown):
+Operating point with the exponential model, solved by lovebomb's Newton–Raphson (iterations shown):
 
 ```python
 import lovebomb as lb
@@ -17,12 +17,12 @@ lb.electronics.diode_circuit(5, "1k", plot=True)
 V_D: 0.692544
 I: 0.00430746
 iterations:
-    n          xₙ           f(xₙ)      f'(xₙ)        xₙ₊₁
-    ─  ──────────  ──────────────  ──────────  ──────────
-    0  0.69639792     -0.69639792  -194.40863  0.69281578
-    1  0.69281578    -0.045857107  -169.38316  0.69254505
-    2  0.69254505  -0.00023786617    -167.629  0.69254363
-    3  0.69254363  -6.4891275e-09  -167.61985  0.69254363
+    n        xₙ         f(xₙ)    f'(xₙ)      xₙ₊₁
+    ─  ────────  ────────────  ────────  ────────
+    0  0.696398     -0.696398  -194.409  0.692816
+    1  0.692816    -0.0458571  -169.383  0.692545
+    2  0.692545  -0.000237866  -167.629  0.692544
+    3  0.692544   -6.48913e-9   -167.62  0.692544
 ```
 
 ![plot](images/03-Electronics-1.png)
@@ -73,7 +73,7 @@ filter:
 <!-- /out -->
 
 ```python
-lb.electronics.zener_regulator((15, 20), 10, Iz_min="5m", Pz_max=1, IL=("10m", "50m"))
+lb.electronics.zener_regulator((15, 20), 10, Iz_min="5 mA", Pz_max=1, IL=("10 mA", "50 mA"))
 ```
 
 <!-- out -->
@@ -101,16 +101,16 @@ Q1 c b e beta=100
 <!-- out -->
 ```text
 transistors:
-     Q          I_B         I_C         I_E    V_CE  region
-    ──  ───────────  ──────────  ──────────  ──────  ──────
-    Q1  1.55963e-05  0.00155963  0.00157523  7.3055  active
+    Q          I_B         I_C         I_E    V_CE  region
+    ──  ──────────  ──────────  ──────────  ──────  ──────
+    Q1  1.55963e-5  0.00155963  0.00157523  7.3055  active
 nodes:
-    node        V
+    node    V [V]
     ────  ───────
-     vcc       12
-       b  2.27523
-       c  8.88073
-       e  1.57523
+    vcc        12
+    b     2.27523
+    c     8.88073
+    e     1.57523
 ```
 <!-- /out -->
 
@@ -120,17 +120,17 @@ lb.electronics.bjt_bias("divider", 12, RC="2k", RE="1k", R1="40k", R2="10k", bet
 
 <!-- out -->
 ```text
-I_B: 1.55963e-05
+I_B: 1.55963e-5
 I_C: 0.00155963
 I_E: 0.00157523
 V_CE: 7.3055
-region: 'active'
+region: active
 stability_S: 8.33945
 ```
 <!-- /out -->
 
 ```python
-lb.electronics.mosfet_bias(15, "3k", "1k", VG=5, Kn="0.5m", Vt=2)
+lb.electronics.mosfet_bias(15, "3k", "1k", VG=5, Kn="0.5 mA/V^2", Vt=2)
 ```
 
 <!-- out -->
@@ -140,14 +140,14 @@ V_GS: 3.64575
 I_D: 0.00135425
 V_DS: 9.58301
 gm: 0.00164575
-region: 'saturation'
+region: saturation
 ```
 <!-- /out -->
 
 ## Small signal
 
 ```python
-lb.electronics.hybrid_pi("1m", 100, VA=100)
+lb.electronics.hybrid_pi("1 mA", 100, VA=100)
 ```
 
 <!-- out -->
@@ -168,7 +168,7 @@ lb.electronics.h_amplifier("1.1k", 50, "10k", hre="2.5e-4", hoe="25u", Rs="1k")
 A_I: -40
 R_i: 1000
 A_V: -400
-Y_o: 1.90476e-05
+Y_o: 1.90476e-5
 R_o: 52500
 A_VS: -200
 ```
@@ -182,7 +182,8 @@ lb.electronics.opamp("integrator", R="10k", C="1u", vin="2 sin(100 t)")
 
 <!-- out -->
 ```text
-Vout: '−(1/RC)∫ v_in dt'
+H: G(s) = -100/s
+Vout: −(1/RC)∫ v_in dt
 vout: 2⋅cos(100⋅t) - 2
 ```
 <!-- /out -->
@@ -194,7 +195,7 @@ lb.electronics.opamp("difference", R1="10k", R2="50k")
 <!-- out -->
 ```text
 Vout: -5⋅V₁ + 5⋅V₂
-CMRR: '∞ when R2/R1 = R4/R3'
+CMRR: ∞ when R2/R1 = R4/R3
 ```
 <!-- /out -->
 
@@ -222,7 +223,7 @@ f0:
        √6   
     ────────
     12⋅π⋅C⋅R
-beta_at_f0: -1/29
+beta_at_f0: -0.0344828  (= -1/29)
 required_gain: 29
 ```
 <!-- /out -->
@@ -239,11 +240,8 @@ beta:
      2                      
     s  + 30000⋅s + 100000000
 omega0: 10000
-f0:
-    5000
-    ────
-     π  
-beta_at_f0: 1/3
+f0: 1591.55  (= 5000/pi)
+beta_at_f0: 0.333333  (= 1/3)
 required_gain: 3
 ```
 <!-- /out -->
@@ -254,7 +252,7 @@ lb.electronics.lc_oscillator("colpitts", L="10u", C1="1n", C2="10n")
 
 <!-- out -->
 ```text
-f0: 1669230
+f0: 1.66923e6
 C_eq: 9.09091e-10
 min_gain: 10
 ```
@@ -283,8 +281,8 @@ lb.electronics.timer555("astable", "1k", "10k", "10n")
 
 <!-- out -->
 ```text
-t_high: 7.62462e-05
-t_low: 6.93147e-05
+t_high: 7.62462e-5
+t_low: 6.93147e-5
 period: 0.000145561
 f: 6869.98
 duty_percent: 52.381
@@ -301,9 +299,9 @@ A_f: 19.6078
 desensitivity: 51
 loop_gain: 50
 D_dB: 34.1514
-f_H_feedback: 1020000
-R_in: 'R_i × D'
-R_out: 'R_o / D'
+f_H_feedback: 1.02e6
+R_in: R_i × D
+R_out: R_o / D
 ```
 <!-- /out -->
 
@@ -318,46 +316,46 @@ lb.electronics.quine_mccluskey([0, 1, 2, 5, 6, 7, 8, 9, 10, 14], 4)
 <!-- out -->
 ```text
 rounds:
-    round  ones  implicant     covers
+    round  ones  implicant  covers
     ─────  ────  ─────────  ─────────
-        1     0       0000          0
-        1     1       0001          1
-        1     1       0010          2
-        1     1       1000          8
-        1     2       0101          5
-        1     2       0110          6
-        1     2       1001          9
-        1     2       1010         10
-        1     3       0111          7
-        1     3       1110         14
-        2     0       -000        0,8
-        2     0       00-0        0,2
-        2     0       000-        0,1
-        2     1       -001        1,9
-        2     1       -010       2,10
-        2     1       0-01        1,5
-        2     1       0-10        2,6
-        2     1       10-0       8,10
-        2     1       100-        8,9
-        2     2       -110       6,14
-        2     2       01-1        5,7
-        2     2       011-        6,7
-        2     2       1-10      10,14
-        3     0       -0-0   0,2,8,10
-        3     0       -00-    0,1,8,9
-        3     1       --10  2,6,10,14
+        1     0  0000       0
+        1     1  0001       1
+        1     1  0010       2
+        1     1  1000       8
+        1     2  0101       5
+        1     2  0110       6
+        1     2  1001       9
+        1     2  1010       10
+        1     3  0111       7
+        1     3  1110       14
+        2     0  -000       0,8
+        2     0  00-0       0,2
+        2     0  000-       0,1
+        2     1  -001       1,9
+        2     1  -010       2,10
+        2     1  0-01       1,5
+        2     1  0-10       2,6
+        2     1  10-0       8,10
+        2     1  100-       8,9
+        2     2  -110       6,14
+        2     2  01-1       5,7
+        2     2  011-       6,7
+        2     2  1-10       10,14
+        3     0  -0-0       0,2,8,10
+        3     0  -00-       0,1,8,9
+        3     1  --10       2,6,10,14
 prime_implicants: ["A'C'D", "A'BD", "A'BC", "B'C'", "B'D'", "CD'"]
 chart:
-      PI   term  0  1  2  5  6  7  8  9  10  14
+    PI    term   0  1  2  5  6  7  8  9  10  14
     ────  ─────  ─  ─  ─  ─  ─  ─  ─  ─  ──  ──
-    0-01  A'C'D     ×     ×                    
-    01-1   A'BD           ×     ×              
-    011-   A'BC              ×  ×              
-    -00-   B'C'  ×  ×              ×  ×        
-    -0-0   B'D'  ×     ×           ×      ×    
-    --10    CD'        ×     ×            ×   ×
+    0-01  A'C'D     ×     ×
+    01-1  A'BD            ×     ×
+    011-  A'BC               ×  ×
+    -00-  B'C'   ×  ×              ×  ×
+    -0-0  B'D'   ×     ×           ×     ×
+    --10  CD'          ×     ×           ×   ×
 essential: ["B'C'", "CD'"]
-minimal_SOP: "B'C' + CD' + A'BD"
+minimal_SOP: B'C' + CD' + A'BD
 ```
 <!-- /out -->
 
@@ -367,7 +365,7 @@ lb.electronics.kmap([1, 3, 7, 11, 15], 4, dont_cares=[0, 2, 5], pos=True, plot=T
 
 <!-- out -->
 ```text
-minimal_POS: "(D)(A' + C)"
+minimal_POS: (D)(A' + C)
 ```
 
 ![plot](images/03-Electronics-2.png)
@@ -384,19 +382,19 @@ lb.electronics.counter_design([0, 1, 3, 7, 6, 4], "JK")
 excitation:
     present  next  J2  K2  J1  K1  J0  K0
     ───────  ────  ──  ──  ──  ──  ──  ──
-        000   001   0   X   0   X   1   X
-        001   011   0   X   1   X   X   0
-        011   111   1   X   X   0   X   0
-        100   000   X   1   0   X   0   X
-        110   100   X   0   X   1   0   X
-        111   110   X   0   X   0   X   1
+        000   001  0   X   0   X   1   X
+        001   011  0   X   1   X   X   0
+        011   111  1   X   X   0   X   0
+        100   000  X   1   0   X   0   X
+        110   100  X   0   X   1   0   X
+        111   110  X   0   X   0   X   1
 inputs:
-    J2: 'Q1'
-    K2: "Q1'"
-    J1: 'Q0'
-    K1: "Q0'"
-    J0: "Q2'"
-    K0: 'Q2'
+    J2: Q1
+    K2: Q1'
+    J1: Q0
+    K1: Q0'
+    J0: Q2'
+    K0: Q2
 unused_states: [2, 5]
 ```
 <!-- /out -->
@@ -419,11 +417,11 @@ lb.electronics.hamming("1011"), lb.electronics.hamming(received="0111011")
 
 <!-- out -->
 ```text
-(codeword: '0110011'
+(codeword: 0110011
 parity_bits: 3
-positions: 'parity at 1, 2, 4', syndrome: 4
+positions: parity at 1, 2, 4, syndrome: 4
 error_position: 4
-corrected: '0110011')
+corrected: 0110011)
 ```
 <!-- /out -->
 
@@ -441,6 +439,6 @@ resolution_percent: 0.392157
 max_quantisation_error: 0.00976562
 SNR_dB: 49.92
 V_out: 2.5
-code: '10101000'
+code: 10101000
 ```
 <!-- /out -->

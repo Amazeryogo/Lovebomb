@@ -1,4 +1,4 @@
-"""Textbook checks for lovebomb. Run: pytest -q (symfn must be importable)."""
+"""Textbook checks for lovebomb. Run: pytest -q."""
 import math
 
 import pytest
@@ -15,8 +15,22 @@ def close(a, b, rel=1e-3):
 def test_engineering_values():
     assert lb.value("4.7k") == 4700
     assert lb.value("2.2u") == sp.Rational(11, 5000000)
-    assert lb.value("1M") == 10 ** 6 and lb.value("5m") == sp.Rational(1, 200)
+    assert lb.value("1 meg") == 10 ** 6 and lb.value("5 mA") == sp.Rational(1, 200)
     assert lb.value("2 K") == 2                      # kelvin, not kilo
+    assert lb.value("4.7 kΩ") == 4700 and lb.value("100nF") == sp.Rational(1, 10 ** 7)
+    assert lb.value("5 m") == 5 and lb.value("2 mm") == sp.Rational(1, 500)
+    assert lb.value("18 kN/m^3") == 18000 and lb.value("10 W/(m K)") == 10
+    assert lb.value("3 ft") == sp.Rational("0.9144") and lb.value("25 °C") == sp.Rational("298.15")
+    assert lb.value("30°") == 30 and lb.value("1 AU") == 149597870700
+    assert lb.value("18000 N/m^3", unit="kN/m^3") == 18 and lb.value("300 K", unit="°C") == sp.Rational("26.85")
+    assert str(lb.value("2a")) == "2*a"                   # still maths when it isn't a unit
+    for ambiguous in ("5m", "4.7K", "1M", "10T"):
+        with pytest.raises(lb.InputError, match="ambiguous"):
+            lb.value(ambiguous)
+    with pytest.raises(lb.InputError, match="MPa"):
+        lb.value("1 Mpa")                                # typo → suggestion
+    with pytest.raises(lb.InputError, match="force"):
+        lb.value("5 m", unit="kN")                       # wrong kind of quantity
     assert close(abs(complex(lb.phasor("10∠-36.87"))), 10)
 
 
@@ -144,7 +158,7 @@ def test_em():
     k = next(v for key, v in cond.items() if key.name == "k")
     names = {q.name: q for q in k.free_symbols}
     assert sp.simplify(k ** 2 - names["epsilon"] * names["mu"] * names["w"] ** 2) == 0
-    assert close(lb.em.plane_wave("1M", sigma=5.8e7).skin_depth, 6.6086e-5)
+    assert close(lb.em.plane_wave("1 MHz", sigma=5.8e7).skin_depth, 6.6086e-5)
     tl = lb.em.transmission_line(50, "100+50j", length="0.125λ", wavelength=1)
     assert close(tl.VSWR, 2.618) and abs(complex(tl.Z_in) - (50 - 50j)) < 1e-6
     assert lb.em.waveguide(0.02286, 0.01016, f="10G").dominant == "TE10"
@@ -167,7 +181,7 @@ def test_power_systems():
 
 
 def test_machines():
-    assert close(lb.power.dc_emf(4, "21m", 728, 1800, 2).E, 917.28)
+    assert close(lb.power.dc_emf(4, "21 mWb", 728, 1800, 2).E, 917.28)
     sp_ = lb.power.salient_pole(1, 1, 0.8, 1.0, 0.6)
     assert close(sp_.delta_deg, 19.44) and close(sp_.E0, 1.775)
     assert close(lb.power.inverter_harmonics("square", 100, 11).THD_percent, 48.34)
@@ -236,7 +250,7 @@ def test_biology():
     lk = lb.biology.linkage(None, three_point={"ABC": 390, "abc": 380, "ABc": 60, "abC": 55, "Abc": 40, "aBC": 45,
                                                "AbC": 15, "aBc": 15})
     assert lk.middle_gene_index == 1 and close(lk.distance_1, 11.5)
-    assert lb.biology.growth("logistic", r="1/2", K=1000, N0=10).matches_symfn_solution
+    assert lb.biology.growth("logistic", r="1/2", K=1000, N0=10).matches_ode_solution
 
 
 # ----------------------------------------------------------------------------- physics

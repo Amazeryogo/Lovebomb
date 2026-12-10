@@ -30,8 +30,8 @@ lb.civil.permeability("layers", layers=[("1e-5", 2), ("1e-7", 1)]), lb.civil.flo
 
 <!-- out -->
 ```text
-(k_horizontal: 6.7e-06
-k_vertical: 2.94118e-07, q: 2e-05)
+(k_horizontal: 6.7e-6
+k_vertical: 2.94118e-7, q: 2e-5)
 ```
 <!-- /out -->
 
@@ -61,7 +61,7 @@ lb.civil.consolidation(cv="2e-8", H_dr=2, t=3.15e7, U=0.9, plot=True)
 
 <!-- out -->
 ```text
-U_of_Tv: '1 − Σ 2/M² e^{−M²T_v}'
+U_of_Tv: 1 − Σ 2/M² e^{−M²T_v}
 u_over_u0_first_terms:
          2                       2                          2               
        -π ⋅Tᵥ                -9⋅π ⋅Tᵥ                  -25⋅π ⋅Tᵥ            
@@ -71,11 +71,11 @@ u_over_u0_first_terms:
                   ⎝ 2 ⎠                   ⎝  2  ⎠                    ⎝  2  ⎠
     ─────────────────── + ─────────────────────── + ────────────────────────
              π                      3⋅π                       5⋅π           
-approx: 'T_v = (π/4)U² (U < 60%), T_v = 1.781 − 0.933 log₁₀(100 − U%) (U > 60%)'
+approx: T_v = (π/4)U² (U < 60%), T_v = 1.781 − 0.933 log₁₀(100 − U%) (U > 60%)
 T_v: 0.1575
 U: 0.44771
 T_v_required: 0.848085
-time: 169617000
+time: 1.69617e8
 ```
 
 ![plot](images/09-Civil-1.png)
@@ -165,7 +165,7 @@ y_critical: 0.741533
 E_min: 1.1123
 E: 1.31549
 Froude: 1.80609
-flow: 'supercritical'
+flow: supercritical
 alternate_depth: 1.16538
 ```
 
@@ -250,7 +250,7 @@ lb.civil.traverse([(100, 0), (100, 90), (100, 180), (100.1, 270)])
 <!-- out -->
 ```text
 closing_error: 0.1
-precision: '1 in 4001'
+precision: 1 in 4001
 legs:
     leg  latitude  departure  corr. lat  corr. dep
     ───  ────────  ─────────  ─────────  ─────────
@@ -271,15 +271,15 @@ lb.civil.cpm(acts, plot=True)
 <!-- out -->
 ```text
 project_duration: 12
-critical_path: 'A → C → D → E'
+critical_path: A → C → D → E
 table:
     act  t  ES  EF  LS  LF  total float  free float  critical
     ───  ─  ──  ──  ──  ──  ───────────  ──────────  ────────
-      A  3   0   3   0   3            0           0         ★
-      B  5   3   8   4   9            1           1          
-      C  2   3   5   3   5            0           0         ★
-      D  4   5   9   5   9            0           0         ★
-      E  3   9  12   9  12            0           0         ★
+    A    3   0   3   0   3            0           0  ★
+    B    5   3   8   4   9            1           1
+    C    2   3   5   3   5            0           0  ★
+    D    4   5   9   5   9            0           0  ★
+    E    3   9  12   9  12            0           0  ★
 ```
 
 ![plot](images/09-Civil-3.png)
@@ -295,14 +295,14 @@ lb.civil.cpm(pert, target=17)
 <!-- out -->
 ```text
 project_duration: 15.3333
-critical_path: 'A → B → D'
+critical_path: A → B → D
 table:
     act        t       ES       EF       LS       LF  total float  free float  critical
     ───  ───────  ───────  ───────  ───────  ───────  ───────────  ──────────  ────────
-      A        4        0        4        0        4            0           0         ★
-      B  5.33333        4  9.33333        4  9.33333            0           0         ★
-      C        2        4        6  7.33333  9.33333      3.33333     3.33333          
-      D        6  9.33333  15.3333  9.33333  15.3333            0           0         ★
+    A          4        0        4        0        4            0           0  ★
+    B    5.33333        4  9.33333        4  9.33333            0           0  ★
+    C          2        4        6  7.33333  9.33333      3.33333     3.33333
+    D          6  9.33333  15.3333  9.33333  15.3333            0           0  ★
 variance: 1.88889
 std_dev: 1.37437
 z: 1.21268
@@ -319,9 +319,9 @@ lb.civil.crashing(acts, {"B": (3, 200), "D": (2, 150), "E": (2, 300)}, indirect_
 steps:
     crashed  new duration  direct cost added  net change
     ───────  ────────────  ─────────────────  ──────────
-          D            11                150         150
-          D            11                150         200
-          B            10                200         300
+    D                  11                150         150
+    D                  11                150         200
+    B                  10                200         300
 final_duration: 10
 ```
 <!-- /out -->
