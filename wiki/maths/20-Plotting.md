@@ -64,9 +64,35 @@ lb.parse("d(t) = A e^(-b t) cos(w t)").plot([0, 10], A=1, b=0.3, w=4)
 ![plot](images/20-Plotting-5.png)
 <!-- /out -->
 
-## Putting several plots on one figure
+## Several functions on one plot
 
-Pass `ax=` and set `show=False`:
+`lb.plot` draws any number of one-variable functions on the same axes, each in its own colour, with a legend. Pass parsed functions, strings or Python functions; give the range by the variable's name:
+
+```python
+lb.parse("f(x) = x^2 + 1")
+lb.parse("g(x) = f(x)^3")
+lb.plot(lb.defined["f"], lb.defined["g"], "sin x", x=[-1.5, 1.5], show=False)
+```
+
+<!-- out -->
+![plot](images/20-Plotting-6.png)
+<!-- /out -->
+
+A list of values for one parameter draws one curve per value:
+
+```python
+lb.plot("A exp(-k t)", t=[0, 5], A=2, k=[0.5, 1, 2], show=False)
+```
+
+<!-- out -->
+![plot](images/20-Plotting-7.png)
+<!-- /out -->
+
+`labels=[...]` replaces the legend text; `title=`, `xlabel=`, `ylabel=`, `save=` and `ax=` work as elsewhere.
+
+## Putting several plots side by side
+
+For separate panels, pass `ax=` and set `show=False`:
 
 ```python
 import matplotlib.pyplot as plt
@@ -78,7 +104,7 @@ fig.tight_layout()
 ```
 
 <!-- out -->
-![plot](images/20-Plotting-6.png)
+![plot](images/20-Plotting-8.png)
 <!-- /out -->
 
 ## Customising afterwards
@@ -95,7 +121,7 @@ fig
 <Figure size 700x440 with 1 Axes>
 ```
 
-![plot](images/20-Plotting-7.png)
+![plot](images/20-Plotting-9.png)
 <!-- /out -->
 
 ## Saving to files (and headless machines)
@@ -112,7 +138,7 @@ import os; os.path.getsize("cubic.png") > 0
 True
 ```
 
-![plot](images/20-Plotting-8.png)
+![plot](images/20-Plotting-10.png)
 <!-- /out -->
 
 When you save many plots in a loop, close each one so they don't pile up in memory:

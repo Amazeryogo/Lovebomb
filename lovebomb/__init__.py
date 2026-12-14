@@ -35,10 +35,12 @@ import sys as _sys
 
 from . import _engineering, _maths
 from ._maths import (ODE, PDE, Fn, InputError, display, ODESystem, ParseError, Relation, Result, Table, define, defined,
-                     forget, load, loads, orthogonal_trajectories, parse, save, system)
+                     forget, load, loads, orthogonal_trajectories, parse, plot, save, system)
 from ._engineering import (Formula, FormulaSet, Quantity, UnitError, const, formula, formula_constants,
                            load_formulas, in_units, j, phasor, polar, s, t, w)
 from ._engineering import _public_value as value
+from ._latex import from_latex
+from ._ocr import Equation, Equations, read_equations
 
 MATHS_TOOLKITS = ['linalg', 'calculus', 'transforms', 'vector', 'complex_analysis', 'pde_tools', 'numerical',
                   'probability', 'stats', 'markov', 'discrete', 'graphs', 'algebra', 'numbertheory',
@@ -96,7 +98,7 @@ def find(query, limit=15):
     return Table(["function", "what it does"], [[h[1], h[2]] for h in hits[:limit]])
 
 
-__all__ = ["parse", "define", "defined", "forget", "load", "loads", "save", "system",
+__all__ = ["parse", "plot", "from_latex", "read_equations", "Equation", "Equations", "define", "defined", "forget", "load", "loads", "save", "system",
            "orthogonal_trajectories", "Fn", "Relation", "ODE", "PDE", "ODESystem", "InputError", "ParseError", "UnitError",
            "Result", "Table", "value", "in_units", "phasor", "polar", "const", "s", "t", "w", "j", "find",
            "display", "formula", "load_formulas", "formula_constants", "Formula", "Quantity", "TOOLKITS"] + TOOLKITS

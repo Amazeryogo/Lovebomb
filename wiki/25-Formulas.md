@@ -225,3 +225,84 @@ ParseError: in formula 'E = h c / (lambda': this '(' is never closed — add a '
           ^
 ```
 <!-- /out -->
+
+## From LaTeX
+
+Paste LaTeX straight in: `lb.parse`, `lb.formula` and `lb.load_formulas` convert it. `lb.from_latex` shows what it becomes:
+
+```python
+lb.from_latex(r"T_{\mathrm{eff}} = \left(\frac{L}{4\pi R^2 \sigma}\right)^{1/4}")
+```
+
+<!-- out -->
+```text
+'T_eff = (L/(4 pi R^2 sigma))^(1/4)'
+```
+<!-- /out -->
+
+```python
+lb.formula(r"E = \frac{hc}{\lambda}")(lambda_="500 nm")
+```
+
+<!-- out -->
+```text
+E: 3.97289e-19 J
+formula: E = c·h/λ
+constants: h, c
+```
+<!-- /out -->
+
+Derivatives become the notation `lb.parse` uses for ODEs and PDEs:
+
+```python
+lb.from_latex(r"\frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2}"), lb.from_latex(r"\ddot{x} + \omega^2 x = 0")
+```
+
+<!-- out -->
+```text
+('u_t = alpha u_xx', "x'' + omega^2 x = 0")
+```
+<!-- /out -->
+
+An `align` block gives one string per line. Integrals, sums, inequalities and ± are refused with the reason:
+
+```python raises
+lb.from_latex(r"\int_0^1 x^2\,dx = \frac{1}{3}")
+```
+
+<!-- out -->
+```text
+InputError: \int: integrals can't be turned into an equation to solve (lb.calculus does integrals)
+    in: \int_0^1 x^2\,dx = \frac{1}{3}
+```
+<!-- /out -->
+
+## From PDFs and pictures
+
+`lb.read_equations` finds and reads the equations in a PDF or a picture (PNG, JPEG, …), all on your own computer:
+
+```py
+eqs = lb.read_equations("chapter2.pdf", pages="3-5")
+eqs                                    # label, page, equation
+eqs["2.14"].latex                      # as read
+eqs["2.14"].show()                     # the picture it came from
+eqs["2.14"].formula()(lambda_="500 nm")
+eqs[0].parse()                         # Fn, ODE, PDE or Relation
+eqs.formulas()                         # all of them as a FormulaSet that chains
+eqs.save("chapter2.txt")               # 'eq_2_14: E = (h c)/lambda' lines
+lb.read_equations("board.jpg", layout="lines")    # photo of a board: one equation per line
+lb.read_equations("eq.png", layout="single")      # a cropped picture of one equation
+```
+
+How it works:
+
+1. PDF pages are rendered to pictures with pypdfium2 (`dpi=200` by default; raise it for small type).
+2. lovebomb finds the equations. It groups lines of ink into blocks and keeps the ones that are centred and set apart, unlike paragraphs. A number at the right margin, like `(2.14)`, is cut off and kept as the label. With `layout="lines"` every line counts. `layout="auto"` guesses which.
+3. Each equation picture is read into LaTeX by [pix2tex](https://github.com/lukas-blecher/LaTeX-OCR) (LaTeX-OCR, MIT licence).
+4. The LaTeX is converted with `lb.from_latex`. Lines without `=` are dropped unless `keep_all=True`.
+
+```bash
+pip install "lovebomb[ocr]"      # pix2tex and pypdfium2
+```
+
+The first use downloads pix2tex's model weights (about 100 MB); after that it works offline. On a clean typeset page the numbers and nearly every symbol come out right; pix2tex sometimes swaps a letter's case (`v` for `V`, `c` for `C`), and photos and handwriting are harder, so compare `.latex` with `.show()` before relying on a reading. A reading with unbalanced brackets is retried at other sizes automatically. To use another reader, pass a function from picture to LaTeX: `recognizer=my_reader`. Equations that can't be turned into text (integrals, sums, matrices) stay in the list with their LaTeX and the reason, and `save` writes them as comments.

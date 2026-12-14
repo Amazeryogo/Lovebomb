@@ -76,6 +76,29 @@ fs = lb.load_formulas("physics.txt")    # one formula per line, 'label: E = h f'
 fs(lambda_="500 nm")                    # chains them: E from λ, then f from E, …
 ```
 
+## Equations from LaTeX, PDFs and images
+
+LaTeX works anywhere an equation goes, and `lb.from_latex` shows the text it becomes:
+
+```python
+lb.formula(r"E = \frac{hc}{\lambda}")(lambda_="500 nm")                  # E = 3.97289e-19 J
+lb.parse(r"\frac{d^2 y}{dx^2} + 3\frac{dy}{dx} + 2y = \sin x").solution()
+lb.from_latex(r"\frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2}")   # 'u_t = alpha u_xx'
+```
+
+`lb.read_equations` finds and reads the equations in a PDF or a picture, on your own computer:
+
+```python
+eqs = lb.read_equations("paper.pdf")          # numbered display equations: label, page, equation
+eqs["2.14"].formula()(lambda_="500 nm")       # use one as a formula
+eqs[0].parse().solution()                     # or as an ODE, PDE or function
+eqs["2.14"].show()                            # the picture it was read from, to check
+eqs.save("paper_equations.txt")               # lb.load / lb.load_formulas read it back
+lb.read_equations("board.jpg", layout="lines")   # a photo: every line is an equation
+```
+
+Pages are rendered with pypdfium2, and lovebomb finds the equations itself: centred blocks set apart from paragraphs, with numbers like `(2.14)` at the margin kept as labels. Each one is read into LaTeX by [pix2tex](https://github.com/lukas-blecher/LaTeX-OCR), an open-source model. Install with `pip install "lovebomb[ocr]"`; the first use downloads pix2tex's weights (about 100 MB), and after that nothing leaves your machine. Pass `recognizer=` to use a different reader. Check what was read against `.show()`: on clean typeset pages nearly every symbol comes out right, but pix2tex sometimes swaps a letter's case (`v` for `V`), and handwriting is harder. Integrals, sums, inequalities and matrices are listed but can't be converted into something to solve.
+
 ## Errors that tell you what to do
 
 Bad input raises `lb.InputError` with a plain-language message, and suggests a fix when you've misspelt something:
@@ -178,6 +201,8 @@ Named functions are remembered, so later strings can use them:
 g  = lb.parse("g(x) = x^3 sin x")
 lb.parse("g'")                          # derivative by name; f_x, df/dz, d^2f/dxdz for partials
 lb.parse("h(x) = g'(x) + 2 g(x)")       # build new functions from old ones
+lb.parse("k(x) = g(x)^3")               # powers, products, g(sin x): composition works too
+lb.plot(g, "x^2", "cos x", x=[0, 3])    # several functions on one plot, with a legend
 lb.defined; lb.forget()                 # what's registered; clear it
 lb.save([g], "mine.txt"); lb.load("mine.txt")
 ```

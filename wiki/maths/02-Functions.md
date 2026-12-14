@@ -170,6 +170,7 @@ lb.parse("h(x) = g'(x) + 2 g(x)")
 ```text
           3           3             2       
 h(x) = 2⋅x ⋅sin(x) + x ⋅cos(x) + 3⋅x ⋅sin(x)
+  [from g'(x) + 2 g(x), with g(x) = x^3*sin(x)]
 ```
 <!-- /out -->
 
@@ -181,6 +182,7 @@ lb.parse("k = g' + g")                 # bare name: variables come from g
 ```text
         3           3             2       
 k(x) = x ⋅sin(x) + x ⋅cos(x) + 3⋅x ⋅sin(x)
+  [from g' + g, with g(x) = x^3*sin(x)]
 ```
 <!-- /out -->
 
@@ -192,8 +194,42 @@ lb.parse("q(t) = f(t, t^2, 1)")        # composition
 ```text
           3      
 q(t) = 2⋅t  + 6⋅t
+  [from f(t, t^2, 1), with f(x, y, z) = 2*x*y + 6*x*z]
 ```
 <!-- /out -->
+
+Powers, products and nested calls of named functions work the same way. The result notes what it was built from:
+
+```python
+lb.parse("p(x) = x^2 + 1")
+lb.parse("r(x) = p(x)^3")
+```
+
+<!-- out -->
+```text
+               3
+       ⎛ 2    ⎞ 
+r(x) = ⎝x  + 1⎠ 
+  [from p(x)^3, with p(x) = x^2 + 1]
+```
+<!-- /out -->
+
+```python
+lb.parse("w(x) = p(sin x) / p(x)")
+```
+
+<!-- out -->
+```text
+          2       
+       sin (x) + 1
+w(x) = ───────────
+          2       
+         x  + 1   
+  [from p(sin x) / p(x), with p(x) = x^2 + 1]
+```
+<!-- /out -->
+
+The new function holds the formula as it was when you wrote it. If you later redefine `p`, `r` keeps the old one and lovebomb warns you, naming every function that needs parsing again. Writing `P(x)` when only `p` exists also gets a warning, because an undefined name is kept as an unknown function.
 
 ```python
 lb.parse("g'(pi)")                     # a value
@@ -216,8 +252,8 @@ lb.defined
 ```text
 f(x, y, z) = 2*x*y + 6*x*z
 g(x) = x^3*sin(x)
-p(x) = a*x^2 + b
-r(x) = (x^2 - 1)/(x - 1)
+p(x) = x^2 + 1
+r(x) = (x^2 + 1)^3
 s(x) = (x + 1)^3
 g_x(x) = x^3*cos(x) + 3*x^2*sin(x)
 g_xx(x) = x*(-x^2*sin(x) + 6*x*cos(x) + 6*sin(x))
@@ -227,6 +263,7 @@ f_xz(x, y, z) = 6
 h(x) = 2*x^3*sin(x) + x^3*cos(x) + 3*x^2*sin(x)
 k(x) = x^3*sin(x) + x^3*cos(x) + 3*x^2*sin(x)
 q(t) = 2*t^3 + 6*t
+w(x) = (sin(x)^2 + 1)/(x^2 + 1)
 ```
 <!-- /out -->
 
@@ -384,6 +421,7 @@ lb.load("chain.txt")[-1]
 ```text
              2
 upp(x) = 12⋅x 
+  [from u'', with u(x) = x^4]
 ```
 <!-- /out -->
 

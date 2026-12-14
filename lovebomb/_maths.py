@@ -42,6 +42,7 @@ import inspect
 import itertools
 import math
 import os
+import difflib
 import re
 import signal
 import sys
@@ -1507,6 +1508,7 @@ class Fn(MathObject):
         self.note = note
         self._ctx = ctx or Ctx(vars={v.name: v for v in self.vars})
         self._compiled = {}   # param names → compiled NumPy function (expr never changes)
+        self.uses = ()        # defined functions this one was built from (names)
 
     # ------------------------------------------------------------------ structure
     @property
@@ -1992,6 +1994,125 @@ def plot_fn(fn, *, n, kind, show, ax, save, **kw):
 
     raise ValueError(f"{len(free)} free variables is too many to draw; fix some, e.g. "
                      f".plot({free[-1].name}=0)")
+
+
+PALETTE = [ACCENT, "#eb6834", "#3a9e4f", "#8b5cf6", "#d63384", "#0fa3b1", "#b8860b", "#191919"]
+
+
+def plot(*functions, labels=None, n=800, title=None, xlabel=None, ylabel=None, show=True, ax=None,
+         save=None, **kw):
+    """Several functions of one variable on one set of axes, each in its own colour, with a legend.
+
+        lb.plot(f, g, x=[-2, 2])                        # functions you've parsed
+        lb.plot("sin x", "cos x", "x - x^3/6", x=[0, 2*pi])   # or strings
+        lb.plot(f, f.diff("x"), f.integrate("x"), labels=["f", "f'", "∫f"])
+        lb.plot("A exp(-k t)", t=[0, 5], A=2, k=[0.5, 1, 2])  # a list of parameter values: one curve each
+
+    Each argument is an Fn, a string ("x^2", "g(x) = f(x)^3"), a SymPy expression or a Python callable.
+    The range is given by the variable's name (default −5…5); other keywords set parameters.
+    Returns (fig, ax); pass ax= to draw onto an existing plot.
+    """
+    plt = _plt()
+    if len(functions) == 1 and isinstance(functions[0], (list, tuple, FnList)):
+        functions = tuple(functions[0])
+    if not functions:
+        raise InputError("give at least one function: lb.plot(f, g, x=[-2, 2])")
+    curves = []                                       # (label, Fn or callable)
+    for i, f in enumerate(functions):
+        typed = f.strip() if isinstance(f, str) else None
+        if isinstance(f, str):
+            f = parse(f, env=dict(defined)) if "=" in f else Fn("y", (), ex(f))
+        elif isinstance(f, sp.Basic):
+            f = Fn("y", (), f)
+        if isinstance(f, Fn) and not f.vars:          # a bare expression: its variable is its free symbol
+            free = sorted(f.expr.free_symbols, key=lambda v: v.name)
+            names = [v.name for v in free]
+            var = next((v for v in free if v.name in kw and isinstance(kw[v.name], (list, tuple))
+                        and len(kw[v.name]) == 2 and not isinstance(kw[v.name][0], (list, tuple))), None)
+            var = var or next((v for v in free if v.name in ("x", "t", "r", "theta", "s", "z")), None)
+            var = var or (free[0] if len(free) == 1 else None)
+            if var is None and free:
+                raise InputError(f"can't tell which of {', '.join(names)} is the variable in {f.expr}; "
+                                 f"give its range, e.g. {names[0]}=[0, 1]")
+            f = Fn("y", (var,) if var else (sp.Symbol("x"),), f.expr)
+            f.source = typed or sp.sstr(f.expr).replace("**", "^")
+        if not (isinstance(f, Fn) or callable(f)):
+            raise InputError(f"can't plot {f!r}: give a function, a string like 'x^2', or a Python function")
+        curves.append(f)
+
+    # the shared horizontal variable and its range
+    fns = [f for f in curves if isinstance(f, Fn)]
+    var_names = [f.vars[0].name for f in fns if len(f.vars) >= 1]
+    xname = next((k for k, v in kw.items() if k in var_names and isinstance(v, (list, tuple))), None)
+    xname = xname or (var_names[0] if var_names else "x")
+    rng = kw.pop(xname, (-5, 5))
+    if not (isinstance(rng, (list, tuple)) and len(rng) == 2):
+        raise InputError(f"{xname} should be a range like {xname}=[0, 10]")
+    a, b = (float(to_value(v, Ctx())) for v in rng)
+    xs = np.linspace(a, b, n)
+
+    # a list of parameter values sweeps one curve per value
+    sweep = {k: v for k, v in kw.items() if isinstance(v, (list, tuple))}
+    if len(sweep) > 1:
+        raise InputError(f"only one parameter can take a list of values at a time (got {', '.join(sweep)})")
+    fixed = {k: v for k, v in kw.items() if k not in sweep}
+
+    fig, ax = (ax.figure, ax) if ax is not None else plt.subplots(figsize=(7.4, 4.6))
+    lines, lows, highs = [], [], []
+    k = 0
+    for i, f in enumerate(curves):
+        values = [None]
+        if sweep and isinstance(f, Fn) and next(iter(sweep)) in {p.name for p in f.params}:
+            values = list(next(iter(sweep.values())))
+        for val in values:
+            if isinstance(f, Fn):
+                if len(f.vars) != 1 and not (len(f.vars) > 1 and all(v.name in fixed for v in f.vars[1:])):
+                    others = [v.name for v in f.vars if v.name != f.vars[0].name]
+                    raise InputError(f"{f.name}({', '.join(v.name for v in f.vars)}) has more than one variable: "
+                                     f"fix the others, e.g. lb.plot({f.name}, {others[0]}=1), or use {f.name}.plot()")
+                who = f"'{f.source}'" if f.name == "y" and f.source else f.name
+                params = {p.name: (val if val is not None and p.name in sweep else fixed.get(p.name))
+                          for p in f.params}
+                missing = [p for p, v in params.items() if v is None]
+                if missing:
+                    raise InputError(f"{who} has parameter{'s' if len(missing) > 1 else ''} "
+                                     f"{', '.join(missing)} — give {'them' if len(missing) > 1 else 'it'} a value: "
+                                     f"lb.plot(..., {', '.join(m + '=1' for m in missing)})")
+                subs = {p: to_value(params[p.name], f._ctx) for p in f.params}
+                subs.update({v: to_value(fixed[v.name], f._ctx) for v in f.vars[1:]})
+                if f.undefined_functions:
+                    raise InputError(f"{who} uses {', '.join(map(str, f.undefined_functions))}, which "
+                                     "isn't defined, so it can't be drawn")
+                ys = _evaluate(f.expr.subs(subs), [f.vars[0]], [xs])
+                head = f"{f.name}({', '.join(v.name for v in f.vars)})"
+                body = sp.sstr(f.expr).replace("**", "^")
+                text = f.source if f.name == "y" and f.source else \
+                    (f"{head} = {body}" if len(body) <= 32 else head)
+                label = text if val is None else f"{text}, {next(iter(sweep))} = {_short(to_value(val, f._ctx))}"
+            else:
+                with np.errstate(all="ignore"):
+                    try:
+                        ys = np.asarray(f(xs), dtype=float)
+                    except Exception:
+                        ys = np.array([f(x) for x in xs], dtype=float)
+                label = getattr(f, "__name__", f"curve {i + 1}")
+            if labels is not None:
+                label = labels[k] if k < len(labels) else label
+            ys, ylim = _tame(xs, np.broadcast_to(ys, xs.shape).astype(float))
+            if ylim:
+                lows.append(ylim[0]); highs.append(ylim[1])
+            ax.plot(xs, ys, color=PALETTE[k % len(PALETTE)], linewidth=2, label=label)
+            k += 1
+    if lows:
+        ax.set_ylim(min(lows), max(highs))
+    ax.axhline(0, color=GRID, linewidth=1, zorder=0)
+    ax.set_xlabel(xlabel or xname)
+    if ylabel:
+        ax.set_ylabel(ylabel)
+    ax.legend(frameon=False, fontsize=9)
+    _style(ax)
+    sub = ", ".join(f"{k_}={_short(to_value(v, Ctx()))}" for k_, v in fixed.items())
+    return _finish(fig, ax, title or "", sub, show, save)
 
 
 # --------------------------------------------------------------------------- Relation
@@ -2967,18 +3088,54 @@ def parse(text: str, *, func: str | None = None, vars=None, assume: str | None =
     ``parse("f(x) = x^3")`` then ``parse("f'")``, ``parse("g(x) = f''(x) + f(2x)")``,
     ``parse("f_x")``/``parse("df/dx")`` for partials of several-variable functions.
     """
+    from ._latex import from_latex, looks_like_latex
+    if looks_like_latex(text):                      # r"\frac{dy}{dx} = -k y" and friends
+        label = re.match(r"^\s*([A-Za-z]\w*)\s*:\s*(?=\S)(?![^\\]*=\s*$)", text)
+        body = text[label.end():] if label and not re.match(r"^\s*\w+\s*\(", text) else text
+        conv = from_latex(body)
+        if isinstance(conv, list):
+            raise ParseError(f"that LaTeX holds {len(conv)} equations; parse them one at a time or use "
+                             f"lb.loads(lb.from_latex(text, split=True))")
+        text = (f"{label.group(1)}: " if body is not text else "") + conv
     reg = defined if env is None else env
     view = {n: (f.vars, f.expr) for n, f in reg.items()}
     p = parse_text(text, func=func, vars=vars, assume=assume, env=view)
     if p.kind == "function":
         fn = Fn(p.name, p.vars, p.rhs, source=text, ctx=p.ctx)
+        rhs = text.split("=", 1)[1].strip() if "=" in text else ""
+        fn.uses = tuple(n for n in reg if n != fn.name and
+                        re.search(rf"(?<![\w]){re.escape(n)}\s*(?:'|\()", rhs))
+        if fn.uses:
+            parts = ", ".join(f"{reg[n].name}({', '.join(v.name for v in reg[n].vars)}) = "
+                              f"{sp.sstr(reg[n].expr).replace('**', '^')}" for n in fn.uses)
+            fn.note = f"from {rhs}, with {parts}"
+        _hint_undefined(fn, reg)
         if p.named:
+            old_fn = reg.get(fn.name)
             reg[fn.name] = fn
+            if old_fn is not None and sp.simplify(old_fn.expr - fn.expr) != 0:
+                stale = [g.name for g in reg.values() if fn.name in getattr(g, "uses", ())]
+                if stale:
+                    warnings.warn(
+                        f"{', '.join(stale)} {'was' if len(stale) == 1 else 'were'} built from the old "
+                        f"{fn.name} and still use{'s' if len(stale) == 1 else ''} it. To update, parse "
+                        f"{'it' if len(stale) == 1 else 'them'} again, e.g. lb.parse({reg[stale[0]].source!r})",
+                        stacklevel=2)
         return fn
     if p.kind == "relation":
         return Relation(p.lhs, p.rhs, p.vars, name=p.name, source=text, ctx=p.ctx)
     cls = ODE if p.kind == "ode" else PDE
     return cls(p.lhs, p.rhs, p.func, p.vars, name=p.name, source=text, ctx=p.ctx)
+
+
+def _hint_undefined(fn, reg):
+    """F(x) with no F defined is a valid unknown function, but usually a typo for f: say so."""
+    known = list(reg) + list(FUNCTIONS)
+    for f in fn.undefined_functions:
+        close = [n for n in known if n.lower() == str(f).lower()] or difflib.get_close_matches(str(f), list(reg), 1, 0.75)
+        if close:
+            warnings.warn(f"{f}(…) in {fn.name} isn't defined, so it's kept as an unknown function. "
+                          f"Did you mean {close[0]}?", stacklevel=3)
 
 
 def system(*equations, funcs=None, var=None, assume="positive", name="system"):
@@ -3008,7 +3165,7 @@ def loads(text: str, *, strict: bool = True, **kwargs) -> list:
     instead of raising.
     """
     out, buf, start = [], "", 0
-    lines = text.splitlines()
+    lines = list(text) if isinstance(text, (list, tuple)) else text.splitlines()
     for i, raw in enumerate(lines, 1):
         line = raw.split("#", 1)[0].rstrip()
         if not buf:

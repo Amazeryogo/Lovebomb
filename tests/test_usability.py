@@ -187,3 +187,159 @@ def test_toolkits_and_formulas_accept_quantities():
     assert isinstance(E, lb.Quantity) and close(E.value_in("eV"), 2.47968)
     with pytest.raises(lb.UnitError, match="an energy"):
         E + v("1 m")
+
+
+# ---------------------------------------------------------------- composing and plotting several functions
+def test_functions_built_from_other_functions():
+    lb.forget()
+    lb.parse("f(x) = x^2 + 1")
+    g = lb.parse("g(x) = f(x)^3")
+    assert g(2) == 125 and g.uses == ("f",) and "from f(x)^3, with f(x) = x^2 + 1" in repr(g)
+    assert str(lb.parse("k(x) = f(sin x)").expr) == "sin(x)**2 + 1"
+    assert str(lb.parse("q(x) = f'(x)^2").expr) == "4*x**2"
+    with pytest.warns(UserWarning, match="g, k, q were built from the old f"):
+        lb.parse("f(x) = x + 1")
+    with pytest.warns(UserWarning, match="Did you mean f"):
+        lb.parse("u(x) = F(x)^2")
+    lb.forget()
+
+
+def test_plot_several_functions(tmp_path):
+    lb.forget()
+    f = lb.parse("f(x) = x^2 + 1")
+    g = lb.parse("g(x) = f(x)^3")
+    fig, ax = lb.plot(f, g, "sin x", lambda x: 3 * x, x=[-1, 1], show=False)
+    assert [l.get_label() for l in ax.get_lines() if not l.get_label().startswith("_")] == ["f(x) = x^2 + 1", "g(x) = (x^2 + 1)^3", "sin x", "<lambda>"]
+    fig, ax = lb.plot("A exp(-k t)", t=[0, 5], A=2, k=[0.5, 1, 2], show=False, save=str(tmp_path / "p.png"))
+    assert len(ax.get_legend().get_texts()) == 3 and (tmp_path / "p.png").exists()
+    with pytest.raises(lb.InputError, match="parameter a"):
+        lb.plot("a x^2", x=[0, 1], show=False)
+    with pytest.raises(lb.InputError, match="more than one variable"):
+        lb.plot(lb.parse("h(x, y) = x + y"), show=False)
+    lb.forget()
+
+
+# ---------------------------------------------------------------- LaTeX and reading documents
+@pytest.mark.parametrize("tex, text", [
+    (r"E = \frac{hc}{\lambda}", "E = (h c)/lambda"),
+    (r"$E = mc^2$", "E = m c^2"),
+    (r"\frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2}", "u_t = alpha u_xx"),
+    (r"\ddot{x} + \omega^2 x = 0", "x'' + omega^2 x = 0"),
+    (r"\frac{d^2 y}{dx^2} + 3\frac{dy}{dx} + 2y = \sin x", "d^2y/dx^2 + 3 dy/dx + 2 y = sin(x)"),
+    (r"\frac{\mathrm{d}N}{\mathrm{d}t} = -\lambda N", "dN/dt = - lambda N"),
+    (r"T_{\mathrm{eff}} = \left(\frac{L}{4\pi R^2 \sigma}\right)^{1/4}", "T_eff = (L/(4 pi R^2 sigma))^(1/4)"),
+    (r"\lambda_{\max} T = b", "lambda_max T = b"),
+    (r"y = \sin^2 x + \cos^2(x)", "y = sin(x)^2 + cos(x)^2"),
+    (r"x = \sqrt[3]{a b}", "x = (a b)^(1/3)"),
+    (r"P V = n R T \label{eq:gas}", "P V = n R T"),
+])
+def test_from_latex(tex, text):
+    assert lb.from_latex(tex) == text
+
+
+def test_latex_goes_straight_into_parse_and_formula():
+    lb.forget()
+    assert lb.from_latex(r"\begin{align} E &= h f \\ p &= \frac{h}{\lambda} \end{align}") == ["E = h f", "p = h/lambda"]
+    sol = lb.parse(r"\frac{d^2 y}{dx^2} + 3\frac{dy}{dx} + 2y = \sin x").solution()
+    assert "sin(x)/10" in str(sol)
+    assert lb.parse(r"heat: \frac{\partial u}{\partial t} = k \frac{\partial^2 u}{\partial x^2}").name == "heat"
+    assert close(lb.formula(r"E = \frac{hc}{\lambda}")(lambda_="500 nm")["E"], 3.97289e-19)
+    for bad, why in [(r"\int_0^1 x\,dx", "integrals"), (r"a \leq b", "inequalities"), (r"x = \pm 1", "±")]:
+        with pytest.raises(lb.InputError, match=why):
+            lb.from_latex(bad)
+    lb.forget()
+
+
+def _page(path, equations, dpi=120):
+    """Draw a textbook-like page: paragraphs, then centred numbered equations between them."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig = plt.figure(figsize=(8.27, 11.69))
+    line = "The energy of a photon is proportional to its frequency, as Planck found for black-body light"
+    y = 0.93
+    for tex, num in equations:
+        for _ in range(3):
+            fig.text(0.1, y, line, fontsize=11)
+            y -= 0.022
+        y -= 0.02
+        fig.text(0.5, y, tex, fontsize=13, ha="center", va="center")
+        fig.text(0.9, y, f"({num})", fontsize=11, ha="right", va="center")
+        y -= 0.045
+    for _ in range(3):
+        fig.text(0.1, y, line, fontsize=11)
+        y -= 0.022
+    fig.savefig(path, dpi=dpi)
+    plt.close(fig)
+
+
+def _reader(answers):
+    """Stands in for pix2tex: returns the answers in the order pictures are read
+    (each equation, then its number if it has one)."""
+    it = iter(answers)
+    return lambda img: next(it)
+
+
+def test_find_equations_on_a_page(tmp_path):
+    from PIL import Image
+    from lovebomb._ocr import find_equations
+    path = tmp_path / "page.png"
+    _page(path, [(r"$E = h\nu$", "2.1"), (r"$E = \dfrac{hc}{\lambda}$", "2.2"),
+                 (r"$\dfrac{d^2 y}{dx^2} + \omega^2 y = 0$", "2.3")])
+    found = find_equations(Image.open(path), layout="page")
+    assert len(found) == 3 and all(num is not None for _, num in found)        # paragraphs skipped, numbers split off
+    assert found[1][0][3] - found[1][0][1] > 1.8 * (found[0][0][3] - found[0][0][1])   # the fraction stays whole
+
+
+def test_read_equations_from_a_page(tmp_path):
+    path = tmp_path / "page.png"
+    _page(path, [(r"$E = h\nu$", "2.1"), (r"$E = \dfrac{hc}{\lambda}$", "2.2"), (r"$x + y$", "2.3")])
+    eqs = lb.read_equations(str(path), layout="page",
+                            recognizer=_reader([r"E = h \nu", "(2.1)", r"E = \frac{h c}{\lambda} \, .", r"(2.2)", r"x + y", "(2.3)"]))
+    assert [e.label for e in eqs] == ["2.1", "2.2"]                 # 'x + y' isn't an equation: dropped
+    assert eqs["2.2"].text == "E = (h c)/lambda" and eqs["2.2"].show().width > 30
+    assert close(eqs["2.2"].formula()(lambda_="500 nm")["E"], 3.97289e-19)
+    fs = lb.load_formulas(eqs.save(str(tmp_path / "eqs.txt")))
+    assert [f.name for f in fs] == ["eq_2_1", "eq_2_2"]
+    with pytest.raises(KeyError, match="the labels are 2.1, 2.2"):
+        eqs["9"]
+
+
+def test_read_equations_lines_and_checks(tmp_path):
+    from PIL import Image
+    img = Image.new("RGB", (400, 200), "white")
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(img)
+    d.text((20, 30), "F = m a", fill="black")
+    d.text((20, 110), "p = m v", fill="black")
+    eqs = lb.read_equations(img, layout="lines", recognizer=_reader([r"F = m a \qquad (3)", r"\int f = 1"]))
+    assert eqs[0].label == "3" and eqs[0].text == "F = m a"
+    assert eqs[1].text is None and "integrals" in eqs[1].problem and "✗" in repr(eqs)
+    with pytest.raises(lb.InputError, match="no file"):
+        lb.read_equations(str(tmp_path / "missing.pdf"), recognizer=_reader([]))
+    (tmp_path / "a.docx").write_bytes(b"x")
+    with pytest.raises(lb.InputError, match="can read"):
+        lb.read_equations(str(tmp_path / "a.docx"), recognizer=_reader([]))
+
+
+def test_read_equations_with_pix2tex(tmp_path):
+    """The real reader end to end, on a PDF drawn here. Skipped unless lovebomb[ocr] is installed."""
+    pytest.importorskip("pix2tex")
+    pytest.importorskip("pypdfium2")
+    import warnings
+    eqs_in = [(r"$E = h\nu$", "2.1"), (r"$E = \dfrac{hc}{\lambda}$", "2.2"),
+              (r"$\dfrac{d^2 y}{dx^2} + \omega^2 y = 0$", "2.3"), (r"$F = G\,\dfrac{m_1 m_2}{r^2}$", "2.4"),
+              (r"$\dfrac{\partial u}{\partial t} = \alpha\,\dfrac{\partial^2 u}{\partial x^2}$", "2.5")]
+    pdf = tmp_path / "doc.pdf"
+    import matplotlib.pyplot as plt
+    _page(pdf, eqs_in)          # savefig picks PDF from the suffix
+    plt.close("all")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        eqs = lb.read_equations(str(pdf))
+    assert [e.label for e in eqs] == ["2.1", "2.2", "2.3", "2.4", "2.5"]
+    texts = [e.text for e in eqs]
+    # pix2tex sometimes misreads a letter's case, so require most, not all, to be exact
+    expected = ["E = h nu", "E = (h c)/lambda", "d^2y/dx^2 + omega^2 y = 0", "F = G (m_1 m_2)/(r^2)", "u_t = alpha u_xx"]
+    assert sum(t == e for t, e in zip(texts, expected)) >= 4, texts
+    assert type(eqs["2.3"].parse()).__name__ == "ODE"
