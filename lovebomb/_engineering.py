@@ -12835,6 +12835,12 @@ class Formula:
         m = re.match(r"^\s*([A-Za-z_][\w ]*?)\s*:\s*(.+)$", raw)
         if m and "=" in m.group(2):
             name, raw = name or m.group(1).strip(), m.group(2)
+        from ._latex import from_latex, looks_like_latex
+        if looks_like_latex(raw):                       # r"E = \frac{hc}{\lambda}" works as written
+            self.latex = raw
+            raw = from_latex(raw)
+            if isinstance(raw, list):
+                raise InputError(f"that LaTeX holds {len(raw)} formulas; give lb.load_formulas a list instead")
         if raw.count("=") != 1:
             raise InputError(f"{text!r}: a formula needs exactly one '=', like 'E = h c / lambda'")
         self.text, self.name = raw, name
@@ -13013,6 +13019,8 @@ def load_formulas(path_or_text, constants=True):
     """Read formulas, one per line, from a file (or a multi-line string). '#' starts a comment;
     'label: E = h c / lambda' names one."""
     import os
+    if isinstance(path_or_text, (list, tuple)):          # e.g. the result of lb.read_equations
+        path_or_text = "\n".join(getattr(x, "line", None) or str(x) for x in path_or_text)
     src = str(path_or_text)
     if "\n" not in src and os.path.exists(src):
         with open(src, encoding="utf-8") as fh:
@@ -13021,7 +13029,7 @@ def load_formulas(path_or_text, constants=True):
         raise InputError(f"no file {src!r} (and it isn't a formula either)")
     out = FormulaSet()
     for i, line in enumerate(src.splitlines(), 1):
-        line = line.split("#")[0].strip()
+        line = re.split(r"(?<!\\)#", line)[0].strip()
         if not line:
             continue
         try:
