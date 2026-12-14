@@ -306,3 +306,66 @@ def test_multi_letter_function_names_in_references():
     assert type(d).__name__ == "Fn" and d.name == "ans_x"
     assert sp.simplify(d.expr - d.vars[0] / sp.cos(d.vars[0]) ** 2) == 0
     assert type(lb.parse("xy' = y")).__name__ == "ODE"       # x·y' still an ODE in y
+
+
+# ---------------------------------------------------------------- safety, describe, mathml
+
+import pytest as _pytest
+
+
+@_pytest.mark.parametrize("text", [
+    "x.__class__",
+    "f(x) = x.__class__.__mro__",
+    "sin('x')",
+    'f(x) = sin("x")',
+    "f(x) = x[0]",
+    "f(x) = (x for x in x)",
+    "f(x) = {x}",
+    "f(x) = x; x",
+])
+def test_parse_refuses_python(text):
+    with _pytest.raises(lb.ParseError):
+        lb.parse(text)
+
+
+def test_parse_still_reads_decimals_and_lambda():
+    assert lb.parse("f(x) = 2.5x + .5")(2) == 5.5
+    assert "lamda" in str(lb.parse("f(x) = lambda x"))
+
+
+def test_describe_one_variable():
+    d = lb.parse("f(x) = x^3 - x").describe(x=[-2, 2])
+    assert d.free == ("x",) and d.ranges == {"x": (-2.0, 2.0)}
+    assert d.min == -6 and d.max == 6 and d.argmin == -2 and d.argmax == 2
+    assert d.zeros == _pytest.approx([-1, 0, 1], abs=1e-9)
+    assert d.poles == [] and d.undefined is False
+    assert d.integral == _pytest.approx(0, abs=1e-9)
+    assert str(d.derivative) == "3*x**2 - 1"
+
+
+def test_describe_holes_poles_and_domains():
+    sinc = lb.parse("f(x) = sin x / x").describe(x=[-10, 10])
+    assert sinc.poles == [] and sinc.undefined is False
+    assert sinc.integral == _pytest.approx(3.3166951884, rel=1e-6)
+    tan = lb.parse("f(x) = tan x").describe(x=[-3, 3])
+    assert len(tan.poles) == 2 and tan.integral is None and tan.max is None
+    root = lb.parse("f(x) = sqrt x").describe(x=[-1, 4])
+    assert root.undefined is True and root.max == 2 and root.poles == []
+
+
+def test_describe_parameters_and_two_variables():
+    d = lb.parse("y = a x^2 - 4").describe(x=[-3, 3], a=1)
+    assert d.fixed == {"a": 1} and d.zeros == _pytest.approx([-2, 2])
+    with _pytest.raises(ValueError):
+        lb.parse("y = a x^2").describe(x=[-3, 3])
+    d2 = lb.parse("f(x, y) = sin x cos y").describe(x=["-pi", "pi"], y=[-3, 3])
+    assert d2.min == _pytest.approx(-1, abs=1e-3) and d2.max == _pytest.approx(1, abs=1e-3)
+    with _pytest.raises(ValueError):
+        lb.parse("f(x) = x").describe(x=[2, 1])
+
+
+def test_mathml():
+    m = lb.parse("f(x) = sin x / x").mathml()
+    assert m.startswith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">')
+    assert "<mfrac>" in m and m.endswith("</math>")
+    assert 'display="block"' in lb.parse("x^2 + y^2 = 1").mathml("block")

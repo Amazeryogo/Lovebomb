@@ -39,6 +39,7 @@ from dataclasses import dataclass, field
 from numbers import Number
 import contextlib
 import inspect
+import keyword as _keyword
 import itertools
 import math
 import os
@@ -74,6 +75,8 @@ class _LazyModule:
 solve_ivp = _LazyModule("scipy.integrate").attr("solve_ivp")
 st = _LazyModule("scipy.stats")
 nx = _LazyModule("networkx")
+_integrate = _LazyModule("scipy.integrate")
+_optimize = _LazyModule("scipy.optimize")
 
 ###############################################################################
 # parser
@@ -322,6 +325,21 @@ def _application_spans(toks):
     return opens, closes
 
 
+# SymPy's parser ends in Python's eval(), so anything that isn't maths is refused before it gets
+# there: attribute access (x.__class__), indexing, strings (sympify parses string arguments
+# again), statements and Python keywords. Decimals like 2.5 and .5 are number tokens, not dots.
+_CODE_OPS = frozenset(".[]{};\\@`$#'\"")
+
+
+def _refuse_code(text, toks):
+    for m in toks:
+        kind, val = m.lastgroup, m.group()
+        if kind == "op" and val in _CODE_OPS:
+            raise ParseError(_caret(text, m.start(), f"{val!r} isn't maths here"))
+        if kind == "name" and _keyword.iskeyword(val):
+            raise ParseError(_caret(text, m.start(), f"{val!r} is a reserved word; pick another name"))
+
+
 def to_sympy(text: str, ctx: Ctx | None = None) -> sp.Expr:
     """Parse one side of an equation (already normalized) into a SymPy expression."""
     ctx = ctx or Ctx()
@@ -329,6 +347,7 @@ def to_sympy(text: str, ctx: Ctx | None = None) -> sp.Expr:
     if not text:
         raise ParseError("empty expression")
     toks = list(_TOKEN.finditer(text))
+    _refuse_code(text, toks)
     opens, closes = _application_spans(toks)
     out, local = [], {}
     prev = None
@@ -1461,6 +1480,17 @@ class MathObject:
     def latex(self) -> Pretty:
         return self.equation("latex")
 
+    def mathml(self, display="inline") -> str:
+        """The equation as presentation MathML, ready to drop into a web page.
+
+        Browsers draw ``<math>`` natively, so no JavaScript is needed:
+        ``lb.parse("f(x) = sin x / x").mathml()``. ``display="block"`` centres it on its own line.
+        """
+        if display not in ("inline", "block"):
+            raise ValueError("display must be 'inline' or 'block'")
+        body = sp.mathml(self._relation(), printer="presentation")
+        return f'<math xmlns="http://www.w3.org/1998/Math/MathML" display="{display}">{body}</math>'
+
     def _repr_latex_(self):
         return f"$${sp.latex(self._relation())}$$"
 
@@ -1655,6 +1685,60 @@ class Fn(MathObject):
         return rel.solution(var or self.vars[0], **params)
 
     roots = solution
+
+    # ------------------------------------------------------------------ summary
+    def describe(self, *ranges_by_position, n=None, **ranges):
+        """Numbers worth knowing about the function over a range, as a Result.
+
+        Ranges and fixed values work as in ``plot``: ``f.describe(x=[-2, 2], a=3)``.
+        Unset ranges default to (−5, 5). With one free variable you get the minimum and
+        maximum (and where), the zeros in the range, the derivative and the integral over
+        the range; with two, the minimum and maximum over a grid. Returns a Result with
+        equation, free, fixed, ranges and those numbers. Sampled, so a spike narrower than
+        the grid can be missed.
+        """
+        ranges = _positional(self.vars, ranges_by_position, ranges, self.name)
+        rng, fixed, pvals = _split(self.vars, self.params, ranges, self._ctx)
+        if self.undefined_functions:
+            raise ValueError(f"contains undefined function(s) {_joined_names(self.undefined_functions)}")
+        expr = self.expr.subs({**fixed, **pvals})
+        free = [v for v in self.vars if v not in fixed]
+        span = {v: rng.get(v, (-5.0, 5.0)) for v in free}
+        for v, (a, b) in span.items():
+            if not (math.isfinite(a) and math.isfinite(b)) or a >= b:
+                raise ValueError(f"the range for {v.name} must go from a smaller to a larger finite number")
+        out = Result(equation=self.equation("text"), free=tuple(v.name for v in free),
+                     fixed={k.name: v for k, v in {**fixed, **pvals}.items()},
+                     ranges={v.name: span[v] for v in free})
+        if len(free) == 1:
+            (v,) = free
+            a, b = span[v]
+            xs = np.linspace(a, b, n or 2001)
+            ys = _evaluate(expr, [v], [xs])
+            out.poles = _sampled_poles(xs, ys)
+            ok = np.isfinite(ys)
+            out.min = out.argmin = out.max = out.argmax = None
+            if ok.any() and not out.poles:
+                i_min, i_max = np.nanargmin(np.where(ok, ys, np.nan)), np.nanargmax(np.where(ok, ys, np.nan))
+                out.min, out.argmin = float(ys[i_min]), float(xs[i_min])
+                out.max, out.argmax = float(ys[i_max]), float(xs[i_max])
+            out.zeros = _sampled_zeros(expr, v, xs, ys)
+            nan = np.isnan(ys)
+            out.undefined = bool((nan[1:] & nan[:-1]).any())   # not real on part of the range (√x for x < 0)
+            out.derivative = sp.diff(expr, v)
+            out.integral = None if out.poles else _quad(expr, v, a, b)
+        elif len(free) == 2:
+            v1, v2 = free
+            m = n or 201
+            X, Y = np.meshgrid(np.linspace(*span[v1], m), np.linspace(*span[v2], m))
+            Z = _evaluate(expr, [v1, v2], [X, Y])
+            ok = np.isfinite(Z)
+            if ok.any():
+                Zm = np.where(ok, Z, np.nan)
+                i_min, i_max = np.unravel_index(np.nanargmin(Zm), Z.shape), np.unravel_index(np.nanargmax(Zm), Z.shape)
+                out.min, out.argmin = float(Z[i_min]), (float(X[i_min]), float(Y[i_min]))
+                out.max, out.argmax = float(Z[i_max]), (float(X[i_max]), float(Y[i_max]))
+        return out
 
     # ------------------------------------------------------------------ plotting
     def plot(self, *ranges_by_position, n=None, kind=None, show=True, ax=None, save=None, **ranges):
@@ -1854,6 +1938,87 @@ def _finish(fig, ax, title, subtitle, show, save):
     if show:
         _plt().show()
     return fig, ax
+
+
+def _sampled_zeros(expr, v, xs, ys, limit=20):
+    """Zeros of a 1-variable expression on a sampled grid: exact hits, plus sign changes
+    refined with brentq. Sign changes across a pole (tan, 1/x) are skipped."""
+    f = sp.lambdify([v], expr, "numpy")
+    found = []
+    with np.errstate(all="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for i in range(len(xs) - 1):
+            y0, y1 = ys[i], ys[i + 1]
+            if not (np.isfinite(y0) and np.isfinite(y1)):
+                continue
+            if y0 == 0:
+                found.append(float(xs[i]))
+            elif y0 * y1 < 0:
+                try:
+                    r = _optimize.brentq(lambda t: float(np.real(f(t))), xs[i], xs[i + 1])
+                except Exception:
+                    continue
+                if abs(f(r)) <= 1e-6 * max(1.0, abs(y0), abs(y1)):
+                    found.append(float(r))
+            if len(found) >= limit:
+                break
+        if np.isfinite(ys[-1]) and ys[-1] == 0:
+            found.append(float(xs[-1]))
+    out = []
+    for r in found:
+        if not out or abs(r - out[-1]) > 1e-9 * max(1.0, abs(r)):
+            out.append(r)
+    return out
+
+
+def _sampled_poles(xs, ys, limit=20):
+    """Where a sampled 1-variable curve blows up: infinite samples, NaNs that aren't a single
+    removable hole (sin x / x at 0), and big jumps across zero (tan x, 1/x between samples)."""
+    finite = ys[np.isfinite(ys)]
+    if finite.size < 5:
+        return []
+    q1, q99 = np.percentile(finite, [2, 98])
+    span = (q99 - q1) or 1.0
+    poles = []
+    n = len(ys)
+    for i in range(n):
+        y = ys[i]
+        if np.isinf(y):
+            poles.append(float(xs[i]))
+        elif np.isnan(y):
+            prev_, next_ = (ys[i - 1] if i else np.nan), (ys[i + 1] if i + 1 < n else np.nan)
+            hole = np.isfinite(prev_) and np.isfinite(next_) and abs(next_ - prev_) <= 0.5 * span
+            big = max(abs(q1), abs(q99)) + 2 * span     # an edge of the domain (√x at 0) isn't a pole
+            near = [abs(y_) for y_ in (prev_, next_) if np.isfinite(y_)]
+            if not hole and near and max(near) > big:
+                poles.append(float(xs[i]))
+        elif i + 1 < n and np.isfinite(ys[i + 1]) and y * ys[i + 1] < 0 and abs(ys[i + 1] - y) > 3 * span:
+            poles.append(float((xs[i] + xs[i + 1]) / 2))
+        if len(poles) >= limit:
+            break
+    return poles
+
+
+def _quad(expr, v, a, b):
+    """∫ₐᵇ expr dv numerically, stepping off removable holes; None if it doesn't settle."""
+    f = sp.lambdify([v], expr, "numpy")
+
+    def g(t):
+        y = f(t)
+        if not np.isfinite(y):
+            y = f(t + 1e-9 * max(1.0, abs(t)))
+        y = complex(y)
+        if abs(y.imag) > 1e-9 * max(1.0, abs(y.real)):
+            raise ValueError("complex value")
+        return y.real
+
+    with np.errstate(all="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("error", _integrate.IntegrationWarning)
+        try:
+            val, _err = _integrate.quad(g, a, b, limit=200)
+        except Exception:   # a pole, a complex value, an integral that won't converge
+            return None
+    return float(val) if math.isfinite(val) else None
 
 
 def _real_array(arr):
