@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "_macros.html" import examples as ex %}
+{% block title %}Circuits{% endblock %}
+{% block main %}
+<div class="split">
+  <form method="post" action="{{ url_for('circuit') }}" data-live>
+    <h1><label for="netlist">Circuit</label></h1>
+    <p class="lead">One part per line: name, the two nodes it joins, value. Node 0 is ground.</p>
+    <textarea id="netlist" name="netlist" rows="7" spellcheck="false" autocapitalize="off" maxlength="4000">{{ form.netlist }}</textarea>
+    <fieldset class="modes"><legend>Find</legend>
+      <label><input type="radio" name="mode" value="dc"{% if form.mode not in ("ac", "transient") %} checked{% endif %}> Steady voltages and currents (DC)</label>
+      <label><input type="radio" name="mode" value="ac"{% if form.mode == "ac" %} checked{% endif %}> Response at one frequency (AC)</label>
+      <label class="pair sub" data-for="ac"><span>frequency</span><input name="f" class="code" value="{{ form.f or '1 kHz' }}" autocomplete="off"></label>
+      <label><input type="radio" name="mode" value="transient"{% if form.mode == "transient" %} checked{% endif %}> Change over time</label>
+      <label class="pair sub" data-for="transient"><span>plot</span><input name="targets" class="code" value="{{ form.targets or 'V(2)' }}" autocomplete="off"></label>
+      <label class="pair sub" data-for="transient"><span>until</span><input name="end" class="code" value="{{ form.end or '10 ms' }}" autocomplete="off"></label>
+    </fieldset>
+    <div class="row"><button class="go">Solve circuit</button></div>
+    {{ ex("circuit", examples) }}
+  </form>
+  {% set hint = "Node voltages, currents and power appear here." %}{% include "_result.html" %}
+</div>
+{% endblock %}

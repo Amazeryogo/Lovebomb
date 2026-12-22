@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ tk|subject }}{% endblock %}
+{% block main %}
+<p class="crumb"><a href="{{ url_for('tools') }}">Toolkits</a></p>
+<h1 class="cap">{{ tk|subject }}</h1>
+<ul class="tools">{% for name, t in tools.items() %}<li><a href="{{ url_for('tool', tk=tk, name=name) }}">{{ name|words }}</a><p>{{ t.doc.split("\n\n")[0] }}</p></li>{% endfor %}</ul>
+{% endblock %}

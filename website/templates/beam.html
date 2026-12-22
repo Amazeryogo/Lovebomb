@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_macros.html" import examples as ex %}
+{% block title %}Beams{% endblock %}
+{% block main %}
+<div class="split">
+  <form method="post" action="{{ url_for('beam') }}" data-live>
+    <h1>Beam</h1>
+    <label class="pair"><span>length</span><input name="span" class="code" value="{{ form.span }}" autocomplete="off"></label>
+    <fieldset class="modes"><legend>Held by</legend>
+      <label><input type="radio" name="supports" value="simple"{% if form.supports != "cantilever" %} checked{% endif %}> A pin and a roller</label>
+      <label class="pair sub" data-for="simple"><span>pin at</span><input name="left" class="code" value="{{ form.left }}" placeholder="left end" autocomplete="off"></label>
+      <label class="pair sub" data-for="simple"><span>roller at</span><input name="right" class="code" value="{{ form.right }}" placeholder="right end" autocomplete="off"></label>
+      <label><input type="radio" name="supports" value="cantilever"{% if form.supports == "cantilever" %} checked{% endif %}> A wall at the left end (cantilever)</label>
+    </fieldset>
+    <label for="loads">Loads, one per line. Downward is positive.</label>
+    <textarea id="loads" name="loads" rows="5" spellcheck="false" autocapitalize="off" maxlength="4000">{{ form.loads }}</textarea>
+    <div class="row"><button class="go">Solve beam</button></div>
+    {{ ex("beam", examples) }}
+    <details class="help"><summary>Ways to write a load</summary><dl>
+      <dt><code>point 10 kN at 2 m</code></dt><dd>a force at one place</dd>
+      <dt><code>udl 4 kN/m from 0 m to 6 m</code></dt><dd>an even load (leave out “from … to …” for the whole beam)</dd>
+      <dt><code>uvl 0 -> 4 kN/m from 0 m to 6 m</code></dt><dd>a load that grows steadily</dd>
+      <dt><code>moment 5 kN m at 4 m</code></dt><dd>a couple, clockwise positive</dd></dl></details>
+  </form>
+  {% set hint = "Reactions, shear force, bending moment and deflection appear here." %}{% include "_result.html" %}
+</div>
+{% endblock %}

@@ -294,6 +294,7 @@ ParseError: this '(' is never closed — add a ')'
 | 21 | [Earth & climate](21-Earth-and-climate.md) | seismology, dating, gravity, atmosphere, radiative balance |
 | 22 | [Computing & data](22-Computing.md) | algorithm analysis, IEEE-754, regression, PCA, k-means, PageRank, queues |
 | 24 | [Astrophysics](24-Astrophysics.md) | Kepler, orbits, Hohmann transfers, stars, magnitudes, parallax, compact objects, Jeans mass, Lane–Emden, exoplanets, redshift |
+| 26 | [Finance](26-Finance.md) | present value, loans, bonds, yield curves, options, portfolios, CAPM, VaR, GARCH, Itô calculus, HJM, credit |
 | 25 | [Formulas](25-Formulas.md) | `E = h c / lambda` from text or a file: constants recognised, solve for any variable, units of the answer, chaining |
 | 23 | [FAQ](23-FAQ.md) | conventions, units, how results print, errors, building the wiki |
 

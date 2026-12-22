@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Finance{% endblock %}
+{% block main %}
+<h1>Finance</h1>
+<p class="lead">Write rates as <code>9%</code>, amounts as <code>₹20,00,000</code> or <code>2 crore</code>, and times as <code>5</code> years or <code>6 months</code>. These are textbook formulas, not advice.</p>
+{% for title, tools in groups %}
+<section class="topic"><h2>{{ title }}</h2>
+<ul>{% for name, line in tools.items() %}<li><a href="{{ url_for('tool', tk='finance', name=name) }}">{{ name|title_words }}</a><p>{{ line }}</p></li>{% endfor %}</ul></section>
+{% endfor %}
+{% endblock %}
