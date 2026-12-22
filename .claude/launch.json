@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "website", "runtimeExecutable": "website/.venv/bin/python", "runtimeArgs": ["website/app.py"], "port": 8000}
+  ]
+}

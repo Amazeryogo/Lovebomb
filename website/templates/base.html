@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Workspace{% endblock %} · lovebomb</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
+<script src="{{ url_for('static', filename='site.js') }}" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('workspace') }}">lovebomb</a>
+  <nav aria-label="Pages">
+    {% for ep, label in nav %}
+    <a href="{{ url_for(ep) }}"{% if ep == here %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>

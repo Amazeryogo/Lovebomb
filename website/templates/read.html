@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Read a document{% endblock %}
+{% block main %}
+<div class="split">
+  <form method="post" action="{{ url_for('read') }}" enctype="multipart/form-data" data-live data-wait="Reading the equations. A page can take a minute.">
+    <h1><label for="file">Read equations from a PDF or picture</label></h1>
+    <input id="file" type="file" name="file" accept="application/pdf,image/*" required>
+    <label class="pair"><span>pages</span><input name="pages" class="code" placeholder="all, or 3-5" autocomplete="off" maxlength="60"></label>
+    <fieldset class="modes"><legend>What it shows</legend>
+      <label><input type="radio" name="layout" value="auto" checked> Work it out</label>
+      <label><input type="radio" name="layout" value="page"> A page of text with equations</label>
+      <label><input type="radio" name="layout" value="lines"> Each line is an equation</label>
+      <label><input type="radio" name="layout" value="single"> One equation</label>
+    </fieldset>
+    <div class="row"><button class="go">Read equations</button></div>
+    <p class="note">The file is read on this server and not kept. Check each equation against its picture, because misreadings happen, especially with handwriting.</p>
+  </form>
+  {% set hint = "Each equation appears here beside its picture." %}{% include "_result.html" %}
+</div>
+{% endblock %}

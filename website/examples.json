@@ -1,0 +1,4717 @@
+{
+ "advanced.bessel": [
+  {
+   "n": "0",
+   "terms": "4"
+  },
+  {
+   "n": "1/2"
+  }
+ ],
+ "advanced.euler_lagrange": [
+  {
+   "F": "sqrt(1 + y'^2)",
+   "bcs": "y(0)=0, y(1)=1"
+  },
+  {
+   "F": "y'^2 - y^2 + 2 x y",
+   "bcs": "y(0)=0, y(pi/2)=0"
+  },
+  {
+   "F": "y sqrt(1 + y'^2)"
+  }
+ ],
+ "advanced.galerkin": [
+  {
+   "ode": "y'' + y + x = 0",
+   "basis": "['x(1 - x)', 'x^2 (1 - x)']"
+  }
+ ],
+ "advanced.legendre": [
+  {
+   "n": "3"
+  }
+ ],
+ "advanced.legendre_series": [
+  {
+   "f": "|x|",
+   "terms": "5"
+  }
+ ],
+ "advanced.metric_from_embedding": [
+  {
+   "embedding": "['a sin(theta) cos(phi)', 'a sin(theta) sin(phi)', 'a cos(theta)']",
+   "coords": "theta phi"
+  }
+ ],
+ "advanced.sturm_liouville": [
+  {
+   "interval": "(0, 'pi')",
+   "modes": "4"
+  }
+ ],
+ "astro.angular_size": [
+  {
+   "D": "3474 km",
+   "d": "384400 km"
+  }
+ ],
+ "astro.chandrasekhar_limit": [
+  {
+   "mu_e": "2"
+  }
+ ],
+ "astro.compact_object": [
+  {
+   "M": "10 M_sun"
+  }
+ ],
+ "astro.escape_velocity": [
+  {
+   "M": "1 M_earth",
+   "R": "1 R_earth"
+  }
+ ],
+ "astro.flux": [
+  {
+   "L": "1 L_sun",
+   "d": "1 AU"
+  }
+ ],
+ "astro.flux_ratio": [
+  {
+   "m1": "1",
+   "m2": "6"
+  }
+ ],
+ "astro.hill_sphere": [
+  {
+   "a": "1 AU",
+   "m": "1 M_earth"
+  }
+ ],
+ "astro.hohmann": [
+  {
+   "r1": "1 AU",
+   "r2": "1.524 AU"
+  }
+ ],
+ "astro.jeans": [
+  {
+   "T": "10 K",
+   "n": "1e10 m^-3"
+  }
+ ],
+ "astro.kepler": [
+  {
+   "a": "1 AU"
+  },
+  {
+   "P": "27.32 day",
+   "M": "1 M_earth"
+  }
+ ],
+ "astro.lane_emden": [
+  {
+   "n": "3",
+   "plot": true
+  }
+ ],
+ "astro.magnitude": [
+  {
+   "m": "0.03",
+   "M": "0.58"
+  }
+ ],
+ "astro.main_sequence": [
+  {
+   "M": "2 M_sun"
+  }
+ ],
+ "astro.orbit": [
+  {
+   "M": "1 M_sun",
+   "a": "1 AU",
+   "e": "0.0167"
+  }
+ ],
+ "astro.parallax": [
+  {
+   "p": "768.07 mas"
+  }
+ ],
+ "astro.radial_velocity": [
+  {
+   "m_p": "1 M_jup",
+   "P": "11.86 yr"
+  }
+ ],
+ "astro.redshift": [
+  {
+   "z": "0.1",
+   "H0": "70"
+  }
+ ],
+ "astro.star": [
+  {
+   "R": "1 R_sun",
+   "T": "5772 K"
+  },
+  {
+   "L": "25 L_sun",
+   "T": "9600 K"
+  }
+ ],
+ "astro.synodic_period": [
+  {
+   "P1": "1 yr",
+   "P2": "1.881 yr"
+  }
+ ],
+ "astro.transit": [
+  {
+   "R_p": "1 R_jup",
+   "R_star": "1 R_sun",
+   "P": "3.5 day"
+  }
+ ],
+ "atomic.bateman": [
+  {
+   "lams": "[1, '1/10']",
+   "plot": true
+  }
+ ],
+ "atomic.binding_energy": [
+  {
+   "Z": "26",
+   "A": "56",
+   "mass_u": "55.93493633"
+  }
+ ],
+ "atomic.bohr": [
+  {
+   "n": "2"
+  }
+ ],
+ "atomic.carbon_dating": [
+  {
+   "ratio": "0.25"
+  }
+ ],
+ "atomic.decay": [
+  {
+   "N0": "1000000.0",
+   "half_life": "5730",
+   "t_": "11460"
+  }
+ ],
+ "atomic.fine_structure": [
+  {
+   "n": "2",
+   "l": "1"
+  }
+ ],
+ "atomic.lande_g": [
+  {
+   "L": "1",
+   "S": "1/2",
+   "J": "3/2"
+  }
+ ],
+ "atomic.nuclear_radius": [
+  {
+   "A": "208"
+  }
+ ],
+ "atomic.q_value": [
+  {
+   "reactants": "['H2', 'H3']",
+   "products": "['He4', 'n']"
+  },
+  {
+   "reactants": "['Ra226']",
+   "products": "['Rn222', 'He4']"
+  },
+  {
+   "reactants": "['He4', 'N14']",
+   "products": "['O17', 'H1']"
+  }
+ ],
+ "atomic.semf": [
+  {
+   "A": "56",
+   "Z": "26"
+  }
+ ],
+ "atomic.series_table": [
+  {
+   "n1": "1",
+   "count": "4"
+  }
+ ],
+ "atomic.spectral_line": [
+  {
+   "n1": "2",
+   "n2": "3"
+  }
+ ],
+ "atomic.term_symbols": [
+  {
+   "config": "p2"
+  },
+  {
+   "config": "d3"
+  },
+  {
+   "config": "p3"
+  }
+ ],
+ "atomic.zeeman": [
+  {
+   "upper": "(1, '1/2', '3/2')",
+   "lower": "(0, '1/2', '1/2')",
+   "B": "1"
+  }
+ ],
+ "biology.anova": [
+  {
+   "groups": "[1, 2, 3]\n[2, 3, 4]\n[5, 6, 7]"
+  }
+ ],
+ "biology.chemostat": [
+  {
+   "D": "0.3",
+   "mu_max": "0.5",
+   "Ks": "0.2",
+   "S0": "10",
+   "Y": "0.5"
+  }
+ ],
+ "biology.chi_square": [
+  {
+   "observed": "[315, 108, 101, 32]",
+   "expected_ratio": "9:3:3:1"
+  }
+ ],
+ "biology.competition": [
+  {
+   "r1": "1",
+   "r2": "1",
+   "K1": "100",
+   "K2": "80",
+   "a12": "0.5",
+   "a21": "0.6"
+  }
+ ],
+ "biology.fitzhugh_nagumo": [
+  {
+   "plot": true
+  }
+ ],
+ "biology.genetic_drift": [
+  {
+   "Ne": "50",
+   "generations": "100",
+   "H0": "0.5",
+   "plot": true
+  }
+ ],
+ "biology.ghk": [
+  {
+   "P": "{'K': 1, 'Na': 0.04, 'Cl': 0.45}",
+   "c_out": "{'K': 5, 'Na': 145, 'Cl': 110}",
+   "c_in": "{'K': 140, 'Na': 15, 'Cl': 10}"
+  }
+ ],
+ "biology.growth": [
+  {
+   "kind": "logistic",
+   "r": "1/2",
+   "K": "1000",
+   "N0": "10",
+   "t_val": "10"
+  },
+  {
+   "kind": "monod",
+   "mu_max": "0.5",
+   "Ks": "0.2",
+   "S": "1"
+  }
+ ],
+ "biology.hardy_weinberg": [
+  {
+   "AA": "360",
+   "Aa": "480",
+   "aa": "160"
+  },
+  {
+   "q2": "0.0001"
+  }
+ ],
+ "biology.jukes_cantor": [
+  {
+   "p_distance": "0.2"
+  }
+ ],
+ "biology.leslie": [
+  {
+   "fecundity": "[0, 1.5, 1.2]",
+   "survival": "[0.5, 0.8]",
+   "n0": "[100, 50, 20]",
+   "steps": "3"
+  }
+ ],
+ "biology.linkage": [
+  {
+   "recombinant": "None",
+   "three_point": "{'ABC': 390, 'abc': 380, 'ABc': 60, 'abC': 55, 'Abc': 40, 'aBC': 45, 'AbC': 15, 'aBc': 15}"
+  }
+ ],
+ "biology.michaelis_menten": [
+  {
+   "Vmax": "10",
+   "Km": "2",
+   "S": "2",
+   "inhibitor": "competitive",
+   "I": "1",
+   "Ki": "1"
+  }
+ ],
+ "biology.nernst_potential": [
+  {
+   "c_out": "5",
+   "c_in": "140",
+   "z": "1"
+  }
+ ],
+ "biology.pharmacokinetics": [
+  {
+   "dose": "500",
+   "V": "50",
+   "half_life": "4",
+   "tau": "8",
+   "ka": "1",
+   "F": "0.8"
+  }
+ ],
+ "biology.punnett": [
+  {
+   "parent1": "AaBb",
+   "parent2": "AaBb"
+  }
+ ],
+ "biology.selection": [
+  {
+   "p0": "0.1",
+   "w_AA": "1",
+   "w_Aa": "1",
+   "w_aa": "0.8",
+   "generations": "30",
+   "plot": true
+  }
+ ],
+ "biology.sequence_stats": [
+  {
+   "seq": "ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG"
+  }
+ ],
+ "biology.sir": [
+  {
+   "beta": "0.3",
+   "gamma": "0.1",
+   "N": "1000",
+   "I0": "1",
+   "plot": true
+  }
+ ],
+ "biology.translate": [
+  {
+   "seq": "ATGGCCATTGTAATGGGCCGCTGA"
+  }
+ ],
+ "calculus.area": [
+  {
+   "lims": "('y', 'x^2', 'x')\n('x', 0, 1)"
+  },
+  {
+   "lims": "('r', 0, 'a(1 + cos theta)')\n('theta', 0, '2pi')"
+  }
+ ],
+ "calculus.beta": [
+  {
+   "m": "2",
+   "n": "3"
+  }
+ ],
+ "calculus.cauchy_mvt": [
+  {
+   "f": "e^x",
+   "g": "e^-x",
+   "a": "0",
+   "b": "1"
+  }
+ ],
+ "calculus.centroid": [
+  {
+   "lims": "('y', 0, 'sqrt(a^2 - x^2)')\n('x', '-a', 'a')"
+  }
+ ],
+ "calculus.change_order": [
+  {
+   "f": "x y",
+   "inner": "('y', 'x^2', '2 - x')",
+   "outer": "('x', 0, 1)"
+  },
+  {
+   "f": "x",
+   "inner": "('y', 0, '4 - x^2')",
+   "outer": "('x', -2, 2)"
+  }
+ ],
+ "calculus.change_variables": [
+  {
+   "f": "e^(-(x^2+y^2))",
+   "new_limits": "('r', 0, 'oo')\n('theta', 0, 'pi/2')",
+   "to": "polar"
+  }
+ ],
+ "calculus.curvature": [
+  {
+   "f": "x^2",
+   "at": "1"
+  },
+  {
+   "at": "0",
+   "parametric": "('a cos t', 'b sin t')"
+  },
+  {
+   "polar": "a(1 + cos theta)"
+  }
+ ],
+ "calculus.euler_homogeneous": [
+  {
+   "f": "x^3 + y^3 + 3x^2 y"
+  },
+  {
+   "f": "asin((x^2 + y^2)/(x + y))",
+   "through": "sin"
+  }
+ ],
+ "calculus.evolute": [
+  {
+   "parametric": "('a t^2', '2 a t')"
+  }
+ ],
+ "calculus.extrema": [
+  {
+   "f": "x^3 + y^3 - 3x - 12y + 20"
+  }
+ ],
+ "calculus.gamma": [
+  {
+   "n": "5/2"
+  }
+ ],
+ "calculus.implicit_derivative": [
+  {
+   "F": "x^3 + y^3 - 3x y",
+   "order": "2"
+  }
+ ],
+ "calculus.improper": [
+  {
+   "f": "1/(1 + x^2)",
+   "a": "-oo",
+   "b": "oo"
+  },
+  {
+   "f": "1/x",
+   "a": "1",
+   "b": "oo"
+  }
+ ],
+ "calculus.integral": [
+  {
+   "f": "x^2 e^x"
+  },
+  {
+   "f": "x y",
+   "lims": "('y', 0, 'x')\n('x', 0, 1)"
+  }
+ ],
+ "calculus.involute": [
+  {
+   "parametric": "('a cos t', 'a sin t')"
+  }
+ ],
+ "calculus.jacobian": [
+  {
+   "funcs": "['r cos theta', 'r sin theta']",
+   "vars": "r theta"
+  }
+ ],
+ "calculus.lagrange_multipliers": [
+  {
+   "f": "x^2 + y^2 + z^2",
+   "constraints": "x + y + z - 3"
+  },
+  {
+   "f": "x y z",
+   "constraints": "x + y + z - 12"
+  }
+ ],
+ "calculus.lagrange_mvt": [
+  {
+   "f": "x^3",
+   "a": "1",
+   "b": "2"
+  }
+ ],
+ "calculus.maclaurin": [
+  {
+   "f": "e^x sin x",
+   "n": "5"
+  }
+ ],
+ "calculus.moment_of_inertia": [
+  {
+   "lims": "('y', 0, 'b')\n('x', 0, 'a')",
+   "axis": "x",
+   "density": "rho"
+  }
+ ],
+ "calculus.rolle": [
+  {
+   "f": "x^2 - 5x + 6",
+   "a": "2",
+   "b": "3"
+  }
+ ],
+ "calculus.taylor": [
+  {
+   "f": "log(1 + x)",
+   "about": "0",
+   "n": "4"
+  },
+  {
+   "f": "sin x",
+   "about": "pi/4",
+   "n": "3"
+  },
+  {
+   "f": "e^x cos y",
+   "about": "(0, 'pi/2')",
+   "n": "2"
+  }
+ ],
+ "calculus.total_derivative": [
+  {
+   "f": "x^2 y",
+   "paths": "t = t\nx = e^t\ny = sin t"
+  }
+ ],
+ "calculus.volume": [
+  {
+   "lims": "('z', 0, '1 - x - y')\n('y', 0, '1 - x')\n('x', 0, 1)"
+  }
+ ],
+ "calculus.wallis": [
+  {
+   "p": "4",
+   "q": "2"
+  }
+ ],
+ "chemical.absorption_ntu": [
+  {
+   "y_in": "0.05",
+   "y_out": "0.005",
+   "m": "1.2",
+   "L_over_G": "1.8"
+  }
+ ],
+ "chemical.arrhenius": [
+  {
+   "data": "[(300, 0.001), (310, 0.0026), (320, 0.0064), (330, 0.015)]"
+  }
+ ],
+ "chemical.clausius_clapeyron": [
+  {
+   "P1": "101.325",
+   "T1": "373.15",
+   "T2": "393.15",
+   "dH": "40660"
+  }
+ ],
+ "chemical.cohen_coon": [
+  {
+   "K": "1.5",
+   "tau": "10",
+   "theta": "2"
+  }
+ ],
+ "chemical.combustion": [
+  {
+   "C": "1",
+   "H": "4",
+   "excess_percent": "20"
+  }
+ ],
+ "chemical.drying": [
+  {
+   "X1": "0.4",
+   "X2": "0.05",
+   "Xc": "0.2",
+   "Rc": "2",
+   "Ls_over_A": "20"
+  }
+ ],
+ "chemical.first_order_process": [
+  {
+   "K": "2",
+   "tau": "5"
+  }
+ ],
+ "chemical.flash": [
+  {
+   "z": "{'a': 0.5, 'b': 0.3, 'c': 0.2}",
+   "K": "{'a': 2.0, 'b': 0.8, 'c': 0.3}"
+  }
+ ],
+ "chemical.levenspiel": [
+  {
+   "rate_points": "[(0, 1), (0.2, 0.8), (0.4, 0.6), (0.6, 0.4), (0.8, 0.2)]",
+   "X_target": "0.8"
+  }
+ ],
+ "chemical.material_balance": [
+  {
+   "equations": "['F = D + W', '0.4 F = 0.95 D + 0.05 W', 'F = 100']",
+   "unknowns": "F D W"
+  }
+ ],
+ "chemical.mccabe_thiele": [
+  {
+   "alpha": "2.5",
+   "xF": "0.5",
+   "xD": "0.95",
+   "xW": "0.05",
+   "R_ratio": "2",
+   "plot": true
+  }
+ ],
+ "chemical.parallel_reactions": [
+  {
+   "k1": "2",
+   "k2": "1",
+   "n1": "2",
+   "n2": "1",
+   "CA0": "2",
+   "X": "0.8"
+  }
+ ],
+ "chemical.rate_law_integrated": [
+  {
+   "order": "2"
+  }
+ ],
+ "chemical.reaction_extent": [
+  {
+   "feed": "{'N2': 10, 'H2': 25}",
+   "stoich": "{'N2': -1, 'H2': -3, 'NH3': 2}",
+   "conversion": "0.6"
+  }
+ ],
+ "chemical.reactor": [
+  {
+   "kind": "cstr",
+   "k": "0.5",
+   "order": "1",
+   "X": "0.8"
+  },
+  {
+   "kind": "pfr",
+   "k": "0.5",
+   "order": "1",
+   "X": "0.8"
+  },
+  {
+   "kind": "cstr",
+   "k": "1",
+   "order": "2",
+   "tau": "2",
+   "CA0": "1"
+  }
+ ],
+ "chemical.reactors_in_series": [
+  {
+   "N": "3",
+   "k": "0.5",
+   "tau_total": "4"
+  }
+ ],
+ "chemical.rtd": [
+  {
+   "data": "[(0, 0), (1, 1), (2, 5), (3, 8), (4, 10), (5, 8), (6, 6), (7, 4), (8, 3), (9, 2.2), (10, 1.5), (12, 0.6), (14, 0)]",
+   "k": "0.3"
+  },
+  {
+   "tau": "4",
+   "N": "2",
+   "k": "1/4"
+  }
+ ],
+ "chemical.series_reactions": [
+  {
+   "k1": "1",
+   "k2": "1/2",
+   "plot": true
+  }
+ ],
+ "chemistry.adsorption": [
+  {
+   "kind": "langmuir",
+   "data": "[(1, 0.5), (2, 0.8), (4, 1.14), (8, 1.45)]"
+  }
+ ],
+ "chemistry.battery": [
+  {
+   "capacity_Ah": "3",
+   "V": "3.7",
+   "mass_kg": "0.045"
+  }
+ ],
+ "chemistry.calibration": [
+  {
+   "data": "[(1, 0.11), (2, 0.2), (3, 0.31), (4, 0.4)]",
+   "A_unknown": "0.25"
+  }
+ ],
+ "chemistry.carothers": [
+  {
+   "p": "0.99",
+   "f_avg": "2.2"
+  }
+ ],
+ "chemistry.cell": [
+  {
+   "E_cathode": "0.34",
+   "E_anode": "-0.76",
+   "n": "2",
+   "Q": "0.1"
+  }
+ ],
+ "chemistry.cfse": [
+  {
+   "metal": "Fe",
+   "oxidation": "2",
+   "spin": "low"
+  },
+  {
+   "metal": "Co",
+   "oxidation": "2",
+   "geometry": "tetrahedral"
+  }
+ ],
+ "chemistry.character_table": [
+  {
+   "group": "C3v"
+  }
+ ],
+ "chemistry.degree_of_dissociation": [
+  {
+   "Lambda": "16.3",
+   "Lambda0": "390.7",
+   "c": "0.01"
+  }
+ ],
+ "chemistry.equilibrium": [
+  {
+   "dG0": "-10000",
+   "dH": "-50000",
+   "T2": "350"
+  }
+ ],
+ "chemistry.eyring": [
+  {
+   "data": "[(300, 0.001), (310, 0.0026), (320, 0.0064)]"
+  }
+ ],
+ "chemistry.faraday": [
+  {
+   "I": "2",
+   "t": "3600",
+   "M": "63.5",
+   "n": "2"
+  }
+ ],
+ "chemistry.fuel_cell": [
+  {
+   "dH": "-285800.0",
+   "dG": "-237100.0",
+   "n": "2",
+   "actual_V": "0.7"
+  }
+ ],
+ "chemistry.hardness": [
+  {
+   "ions_mg_L": "{'Ca(HCO3)2': 162, 'MgSO4': 120, 'CaCl2': 111}"
+  }
+ ],
+ "chemistry.huckel": [
+  {
+   "system": "butadiene"
+  },
+  {
+   "system": "benzene"
+  },
+  {
+   "system": "allyl",
+   "electrons": "2"
+  }
+ ],
+ "chemistry.ice_table": [
+  {
+   "K": "4",
+   "initial": "{'A': 1, 'B': 1}",
+   "stoich": "{'A': -1, 'B': -1, 'C': 1, 'D': 1}"
+  }
+ ],
+ "chemistry.ionic_strength": [
+  {
+   "ions": "[(0.01, 2), (0.02, -1)]"
+  }
+ ],
+ "chemistry.ir_frequency": [
+  {
+   "k": "516",
+   "m1": "1",
+   "m2": "35"
+  }
+ ],
+ "chemistry.kinetics_fit": [
+  {
+   "data": "[(0, 1), (10, 0.74), (20, 0.55), (30, 0.41), (40, 0.3)]"
+  }
+ ],
+ "chemistry.kohlrausch": [
+  {
+   "lambdas": "{'HCl': 426.2, 'CH3COONa': 91.0, 'NaCl': 126.5}",
+   "combine": "{'+': ['HCl', 'CH3COONa'], '-': ['NaCl']}"
+  }
+ ],
+ "chemistry.mass_spec_isotopes": [
+  {
+   "n_Cl": "2"
+  }
+ ],
+ "chemistry.nernst": [
+  {
+   "E0": "0.34",
+   "n": "2",
+   "ox": "0.01",
+   "red": "1"
+  }
+ ],
+ "chemistry.polymer_mw": [
+  {
+   "fractions": "[(10, 10000.0), (20, 20000.0), (5, 50000.0)]"
+  }
+ ],
+ "chemistry.reduce_representation": [
+  {
+   "group": "C2v",
+   "characters": "None",
+   "atoms_unmoved": "[3, 1, 3, 1]"
+  },
+  {
+   "group": "Td",
+   "characters": "None",
+   "atoms_unmoved": "[5, 2, 1, 1, 3]"
+  }
+ ],
+ "chemistry.steady_state": [
+  {
+   "mechanism": "lindemann"
+  }
+ ],
+ "circuits.cauer1": [
+  {
+   "Z": "(s^4+4s^2+3)/(s^3+2s)"
+  }
+ ],
+ "circuits.foster1": [
+  {
+   "Z": "2(s^2+1)(s^2+9)/(s(s^2+4))"
+  }
+ ],
+ "circuits.hay": [
+  {
+   "R1": "1000",
+   "R2": "500",
+   "R3": "800",
+   "C1": "0.5u",
+   "f": "1000"
+  }
+ ],
+ "circuits.is_positive_real": [
+  {
+   "F": "(s+1)/(s+2)"
+  }
+ ],
+ "circuits.power_factor_correction": [
+  {
+   "P": "10k",
+   "pf_old": "0.7",
+   "pf_new": "0.95",
+   "V": "230",
+   "f": "50"
+  }
+ ],
+ "circuits.star_to_delta": [
+  {
+   "Ra": "1",
+   "Rb": "2",
+   "Rc": "3"
+  }
+ ],
+ "circuits.three_phase": [
+  {
+   "VL": "400",
+   "Z": "8+6j",
+   "connection": "delta"
+  }
+ ],
+ "circuits.two_wattmeter": [
+  {
+   "W1": "5000",
+   "W2": "2000"
+  }
+ ],
+ "circuits.waveform": [
+  {
+   "f": "[('10 sin t', 0, 'pi'), ('0', 'pi', '2 pi')]"
+  }
+ ],
+ "civil.bearing_capacity": [
+  {
+   "c": "20",
+   "gamma": "18",
+   "phi": "30",
+   "B": "2",
+   "Df": "1.5",
+   "shape": "square"
+  }
+ ],
+ "civil.best_section": [
+  {
+   "Q": "10",
+   "n": "0.015",
+   "S": "0.001",
+   "z": "1"
+  }
+ ],
+ "civil.earth_pressure": [
+  {
+   "H": "6",
+   "gamma": "18",
+   "phi": "30"
+  },
+  {
+   "H": "6",
+   "gamma": "18",
+   "phi": "20",
+   "c": "10"
+  }
+ ],
+ "civil.effective_stress": [
+  {
+   "layers": "[(3, 17, 19), (5, 18, 20)]",
+   "water_table": "2"
+  }
+ ],
+ "civil.horton": [
+  {
+   "f0": "8",
+   "fc": "1",
+   "k": "0.5",
+   "t": "2",
+   "T": "4"
+  }
+ ],
+ "civil.hydraulic_jump": [
+  {
+   "y1": "0.3",
+   "V1": "6"
+  }
+ ],
+ "civil.infinite_slope": [
+  {
+   "beta": "25",
+   "phi": "35",
+   "c": "5",
+   "gamma": "18",
+   "z": "3"
+  }
+ ],
+ "civil.manning": [
+  {
+   "n": "0.015",
+   "S": "0.0005",
+   "b": "3",
+   "y": "1.2",
+   "z": "1"
+  },
+  {
+   "n": "0.015",
+   "S": "0.0005",
+   "b": "3",
+   "z": "1",
+   "Q": "4"
+  }
+ ],
+ "civil.mohr_coulomb": [
+  {
+   "c": "10",
+   "phi": "30",
+   "sigma3": "100"
+  }
+ ],
+ "civil.permeability": [
+  {
+   "kind": "layers",
+   "p": "layers = [('1e-5', 2), ('1e-7', 1)]"
+  }
+ ],
+ "civil.phase_relations": [
+  {
+   "Gs": "2.7",
+   "e": "0.6",
+   "w": "0.15"
+  }
+ ],
+ "civil.rational_method": [
+  {
+   "C": "0.6",
+   "i_mm_hr": "50",
+   "A_km2": "2"
+  }
+ ],
+ "civil.settlement": [
+  {
+   "H": "4",
+   "e0": "0.9",
+   "Cc": "0.3",
+   "sigma0": "80",
+   "dsigma": "60"
+  }
+ ],
+ "civil.shear_tests": [
+  {
+   "tests": "[(50, 180), (100, 300), (200, 540)]"
+  }
+ ],
+ "civil.sight_distance": [
+  {
+   "V_kmh": "80"
+  }
+ ],
+ "civil.specific_energy": [
+  {
+   "q": "2",
+   "y": "0.5",
+   "plot": true
+  }
+ ],
+ "civil.superelevation": [
+  {
+   "V_kmh": "80",
+   "R": "250"
+  }
+ ],
+ "civil.traffic": [
+  {
+   "vf": "80",
+   "kj": "120",
+   "k": "40"
+  }
+ ],
+ "civil.traverse": [
+  {
+   "legs": "[(100, 0), (100, 90), (100, 180), (100.1, 270)]"
+  }
+ ],
+ "civil.unit_hydrograph": [
+  {
+   "uh": "[0, 5, 12, 8, 3, 0]",
+   "excess": "[1.5, 2.0]"
+  }
+ ],
+ "classical.central_force": [
+  {
+   "V": "-k/r"
+  }
+ ],
+ "classical.foucault": [
+  {
+   "latitude_deg": "45"
+  }
+ ],
+ "classical.hamiltonian": [
+  {
+   "L": "m/2 (r'^2 + r^2 theta'^2) + k/r",
+   "coords": "r theta"
+  }
+ ],
+ "classical.inertia_tensor": [
+  {
+   "points": "[(1, (1, 0, 0)), (1, (0, 1, 0)), (2, (1, 1, 0))]"
+  }
+ ],
+ "classical.lagrangian": [
+  {
+   "L": "m/2 (r'^2 + r^2 theta'^2) + k/r",
+   "coords": "r theta"
+  }
+ ],
+ "classical.normal_modes": [
+  {
+   "L": "m/2 (x1'^2 + x2'^2) - k/2 (x1^2 + (x2-x1)^2 + x2^2)",
+   "coords": "x1 x2"
+  }
+ ],
+ "classical.orbit_from_energy": [
+  {
+   "E": "-1/4",
+   "l": "1",
+   "k": "1",
+   "mass": "1"
+  }
+ ],
+ "classical.poisson_bracket": [
+  {
+   "f": "x p_y - y p_x",
+   "g": "y p_z - z p_y",
+   "coords": "x y z"
+  }
+ ],
+ "classical.rocket": [
+  {
+   "ve": "3000",
+   "m0": "500",
+   "mf": "100"
+  }
+ ],
+ "classical.rotating_frame": [
+  {
+   "omega": "(0, 0, 'Omega')",
+   "r": "('x', 'y', 0)",
+   "v": "('v_x', 'v_y', 0)",
+   "mass": "m"
+  }
+ ],
+ "classical.rutherford": [
+  {
+   "Z1": "2",
+   "Z2": "79",
+   "E_MeV": "5",
+   "theta": "60"
+  }
+ ],
+ "classical.variational": [
+  {
+   "F": "sqrt(1 + y'^2)",
+   "bcs": "y(0)=0, y(1)=1"
+  }
+ ],
+ "complex_analysis.bilinear": [
+  {
+   "z_points": "['1', 'i', '-1']",
+   "w_points": "['i', '0', '-i']"
+  },
+  {
+   "z_points": "['0', '1', 'oo']",
+   "w_points": "['-1', '-i', '1']"
+  }
+ ],
+ "complex_analysis.cauchy_riemann": [
+  {
+   "f": "z^3"
+  },
+  {
+   "f": "conjugate(z)"
+  },
+  {
+   "u": "x^2 - y^2",
+   "v": "2x y"
+  }
+ ],
+ "complex_analysis.conformal_plot": [
+  {
+   "mapping": "z^2",
+   "x_range": "(0.1, 2)",
+   "y_range": "(-1.5, 1.5)"
+  }
+ ],
+ "complex_analysis.contour_integral": [
+  {
+   "f": "conjugate(z)",
+   "contour": "e^(i t)"
+  },
+  {
+   "f": "z^2",
+   "contour": "t + i t^2",
+   "t_range": "(0, 1)"
+  }
+ ],
+ "complex_analysis.fixed_points": [
+  {
+   "mapping": "(z - 1)/(z + 1)"
+  }
+ ],
+ "complex_analysis.harmonic_conjugate": [
+  {
+   "u": "e^x cos y"
+  }
+ ],
+ "complex_analysis.is_harmonic": [
+  {
+   "u": "e^x cos y"
+  }
+ ],
+ "complex_analysis.laurent": [
+  {
+   "f": "e^z/(z - 1)^2",
+   "about": "1",
+   "n": "3"
+  }
+ ],
+ "complex_analysis.milne_thomson": [
+  {
+   "u": "x^3 - 3x y^2 + 3x^2 - 3y^2 + 1"
+  },
+  {
+   "v": "e^x (x sin y + y cos y)"
+  }
+ ],
+ "complex_analysis.real_integral": [
+  {
+   "f": "1/(5 + 4 cos theta)",
+   "kind": "trig"
+  },
+  {
+   "f": "1/(2 + cos theta)",
+   "kind": "trig"
+  },
+  {
+   "f": "1/(x^2 + 1)^2"
+  }
+ ],
+ "complex_analysis.residue_integral": [
+  {
+   "f": "(4 - 3z)/(z (z - 1)(z - 2))",
+   "center": "0",
+   "radius": "3/2"
+  }
+ ],
+ "complex_analysis.residues": [
+  {
+   "f": "1/((z - 1)^2 (z + 2))"
+  }
+ ],
+ "complex_analysis.singularities": [
+  {
+   "f": "(z^2 + 1)/(z^2 (z - 2))"
+  },
+  {
+   "f": "sin(z)/z"
+  },
+  {
+   "f": "e^(1/z)"
+  }
+ ],
+ "computing.amdahl": [
+  {
+   "parallel_fraction": "0.9",
+   "processors": "16"
+  }
+ ],
+ "computing.cache_performance": [
+  {
+   "hit_rate": "0.95",
+   "hit_time": "1",
+   "miss_penalty": "100"
+  }
+ ],
+ "computing.compare_growth": [
+  {
+   "funcs": "n^2\nn log n\n2^n\nn^(3/2)\nlog n"
+  }
+ ],
+ "computing.confusion_metrics": [
+  {
+   "tp": "40",
+   "fp": "10",
+   "fn": "5",
+   "tn": "45"
+  }
+ ],
+ "computing.cross_entropy": [
+  {
+   "p": "[0.5, 0.5]",
+   "q": "[0.9, 0.1]"
+  }
+ ],
+ "computing.float_error": [
+  {
+   "expr": "(1 + x) - 1",
+   "values": "{'x': '1e-8'}"
+  }
+ ],
+ "computing.gradient_descent": [
+  {
+   "f": "(x-1)^2 + 2(y+2)^2",
+   "start": "[0, 0]",
+   "lr": "0.1",
+   "steps": "60"
+  }
+ ],
+ "computing.ieee754": [
+  {
+   "x": "0.1"
+  }
+ ],
+ "computing.kmeans": [
+  {
+   "points": "[[1, 1], [1.5, 2], [3, 4], [5, 7], [3.5, 5], [4.5, 5], [3.5, 4.5]]",
+   "k": "2"
+  }
+ ],
+ "computing.least_squares": [
+  {
+   "x": "[1, 2, 3, 4, 5]",
+   "y": "[2.2, 4.1, 6.2, 7.9, 10.1]",
+   "plot": true
+  }
+ ],
+ "computing.logistic_regression": [
+  {
+   "X": "[[0.5], [1.0], [1.5], [2.0], [2.5], [3.0], [3.5], [4.0]]",
+   "y": "[0, 0, 0, 1, 0, 1, 1, 1]"
+  }
+ ],
+ "computing.master_theorem": [
+  {
+   "a": "2",
+   "b": "2",
+   "f": "n"
+  },
+  {
+   "a": "8",
+   "b": "2",
+   "f": "n^2"
+  },
+  {
+   "a": "3",
+   "b": "4",
+   "f": "n log n"
+  }
+ ],
+ "computing.multiple_regression": [
+  {
+   "X": "[[1, 2], [2, 1], [3, 4], [4, 3], [5, 5]]",
+   "y": "[5, 4, 11, 10, 15]"
+  }
+ ],
+ "computing.pagerank": [
+  {
+   "adjacency": "[[0, 1, 1], [0, 0, 1], [1, 0, 0]]"
+  }
+ ],
+ "computing.pca": [
+  {
+   "data": "[[2.5, 2.4], [0.5, 0.7], [2.2, 2.9], [1.9, 2.2], [3.1, 3.0], [2.3, 2.7], [2, 1.6], [1, 1.1], [1.5, 1.6], [1.1, 0.9]]"
+  }
+ ],
+ "computing.queue": [
+  {
+   "lam": "2",
+   "mu": "3"
+  },
+  {
+   "lam": "4",
+   "mu": "3",
+   "c": "2"
+  }
+ ],
+ "computing.recurrence": [
+  {
+   "rec": "a(n) = a(n-1) + a(n-2)",
+   "initial": "{'a(0)': 0, 'a(1)': 1}"
+  }
+ ],
+ "control.lead_design": [
+  {
+   "G": "4/(s (s+2))",
+   "pm": "50",
+   "Kv": "20"
+  }
+ ],
+ "control.limit_cycle": [
+  {
+   "G": "10/(s (s+1) (s+2))",
+   "kind": "relay",
+   "kw": "M = 1"
+  }
+ ],
+ "control.lyapunov": [
+  {
+   "A": "0 1; -2 -3"
+  }
+ ],
+ "control.mason": [
+  {
+   "edges": "[('R', '1', 1), ('1', '2', 'G1'), ('2', '3', 'G2'), ('3', 'C', 1), ('3', '2', '-H1'), ('3', '1', '-H2')]",
+   "source": "R",
+   "sink": "C"
+  }
+ ],
+ "control.routh": [
+  {
+   "poly": "s^5+2s^4+24s^3+48s^2-25s-50"
+  }
+ ],
+ "control.ultimate_gain": [
+  {
+   "G": "1/(s (s+1) (s+5))"
+  }
+ ],
+ "discrete.arrangements": [
+  {
+   "word": "MISSISSIPPI"
+  }
+ ],
+ "discrete.cartesian": [
+  {
+   "sets": "{1, 2}\n{'b', 'a'}"
+  }
+ ],
+ "discrete.catalan": [
+  {
+   "n": "4"
+  }
+ ],
+ "discrete.classify": [
+  {
+   "expr": "p | ~p"
+  },
+  {
+   "expr": "p & ~p"
+  },
+  {
+   "expr": "p -> q"
+  }
+ ],
+ "discrete.cnf": [
+  {
+   "expr": "(p & q) | (~p & r)"
+  }
+ ],
+ "discrete.combinations": [
+  {
+   "n": "10",
+   "r": "3"
+  },
+  {
+   "n": "5",
+   "r": "3",
+   "repetition": true
+  }
+ ],
+ "discrete.derangements": [
+  {
+   "n": "5"
+  }
+ ],
+ "discrete.dnf": [
+  {
+   "expr": "p -> (q & r)"
+  }
+ ],
+ "discrete.equivalent": [
+  {
+   "a": "p -> q",
+   "b": "~p | q"
+  },
+  {
+   "a": "~(p & q)",
+   "b": "~p | ~q"
+  },
+  {
+   "a": "p -> q",
+   "b": "q -> p"
+  }
+ ],
+ "discrete.generating_function": [
+  {
+   "term": "2^n"
+  },
+  {
+   "term": "n"
+  }
+ ],
+ "discrete.inclusion_exclusion": [
+  {
+   "sets": "{'A': {1, 2, 3, 4}, 'B': {3, 4, 5}, 'C': {4, 5, 6}}"
+  }
+ ],
+ "discrete.partitions": [
+  {
+   "n": "7"
+  }
+ ],
+ "discrete.permutations": [
+  {
+   "n": "5",
+   "r": "3"
+  }
+ ],
+ "discrete.pigeonhole": [
+  {
+   "items": "25",
+   "boxes": "7"
+  }
+ ],
+ "discrete.power_set": [
+  {
+   "s": "{1, 2, 3}"
+  }
+ ],
+ "discrete.simplify_logic": [
+  {
+   "expr": "(p & q) | (p & ~q)"
+  }
+ ],
+ "discrete.solve_recurrence": [
+  {
+   "rec": "a(n) = 5a(n-1) - 6a(n-2)",
+   "initial": "a(0)=1, a(1)=0"
+  },
+  {
+   "rec": "a_n = 6a_{n-1} - 9a_{n-2} + 2^n",
+   "initial": "a_0=1, a_1=4"
+  },
+  {
+   "rec": "F(n) = F(n-1) + F(n-2)",
+   "initial": "F(0)=0, F(1)=1"
+  }
+ ],
+ "discrete.stirling2": [
+  {
+   "n": "5",
+   "k": "2"
+  }
+ ],
+ "discrete.truth_table": [
+  {
+   "expr": "(p -> q) <-> (~q -> ~p)"
+  }
+ ],
+ "discrete.valid_argument": [
+  {
+   "premises": "['p -> q', 'q -> r', 'p']",
+   "conclusion": "r"
+  },
+  {
+   "premises": "['p -> q', 'q']",
+   "conclusion": "p"
+  }
+ ],
+ "earth.barometric": [
+  {
+   "z": "5000"
+  }
+ ],
+ "earth.bouguer": [
+  {
+   "g_obs": "979800",
+   "g_ref": "979750",
+   "h": "200"
+  }
+ ],
+ "earth.co2_forcing": [
+  {
+   "C": "560"
+  }
+ ],
+ "earth.coriolis": [
+  {
+   "latitude": "45",
+   "v": "10"
+  }
+ ],
+ "earth.energy_balance_model": [
+  {
+   "t_end_years": "150",
+   "plot": true
+  }
+ ],
+ "earth.gravity_anomaly": [
+  {
+   "kind": "sphere",
+   "drho": "500",
+   "R": "100",
+   "z": "300",
+   "plot": true
+  }
+ ],
+ "earth.gutenberg_richter": [
+  {
+   "data": "[(3, 1000), (4, 110), (5, 9), (6, 1.2)]"
+  }
+ ],
+ "earth.heat_flow": [
+  {
+   "k": "2.5",
+   "dT": "30",
+   "dz": "1000"
+  }
+ ],
+ "earth.isostasy": [
+  {
+   "h": "3000"
+  }
+ ],
+ "earth.lapse_rate": [
+  {
+   "kind": "moist",
+   "T": "293"
+  }
+ ],
+ "earth.leaky_greenhouse": [
+  {
+   "eps": "0.78"
+  }
+ ],
+ "earth.locate_epicentre": [
+  {
+   "stations": "[(0, 0), (100, 0), (0, 100)]",
+   "distances": "[70.7, 70.7, 70.7]"
+  }
+ ],
+ "earth.ocean_wave": [
+  {
+   "T": "10",
+   "depth": "20"
+  }
+ ],
+ "earth.potential_temperature": [
+  {
+   "T": "263",
+   "p": "70000"
+  }
+ ],
+ "earth.refraction_survey": [
+  {
+   "v1": "1.5",
+   "v2": "4",
+   "t_intercept": "0.05"
+  }
+ ],
+ "earth.saturation_vapour_pressure": [
+  {
+   "T_C": "25"
+  }
+ ],
+ "earth.seismic_velocities": [
+  {
+   "K": "50G",
+   "mu": "30G",
+   "rho": "2700"
+  }
+ ],
+ "earth.snell_layers": [
+  {
+   "velocities": "[2, 4, 6]",
+   "thicknesses": "[1, 2, 3]",
+   "angle0": "20"
+  }
+ ],
+ "earth.sp_distance": [
+  {
+   "dt": "10",
+   "Vp": "6",
+   "Vs": "3.5"
+  }
+ ],
+ "electronics.bcd": [
+  {
+   "n": "259"
+  }
+ ],
+ "electronics.bjt_bias": [
+  {
+   "kind": "divider",
+   "VCC": "12",
+   "RC": "2k",
+   "RE": "1k",
+   "R1": "40k",
+   "R2": "10k",
+   "beta": "100"
+  }
+ ],
+ "electronics.counter_design": [
+  {
+   "sequence": "[0, 1, 3, 7, 6, 4]",
+   "ff": "JK"
+  }
+ ],
+ "electronics.diode_circuit": [
+  {
+   "Vs": "5",
+   "R": "1k",
+   "plot": true
+  }
+ ],
+ "electronics.feedback_amp": [
+  {
+   "A": "1000",
+   "beta": "0.05",
+   "f_H": "20k",
+   "topology": "voltage-series"
+  }
+ ],
+ "electronics.gray": [
+  {
+   "n": "5",
+   "bits": "3"
+  }
+ ],
+ "electronics.hybrid_pi": [
+  {
+   "IC": "1 mA",
+   "beta": "100",
+   "VA": "100"
+  }
+ ],
+ "electronics.kmap": [
+  {
+   "minterms": "[1, 3, 7, 11, 15]",
+   "nvars": "4",
+   "dont_cares": "[0, 2, 5]",
+   "pos": true,
+   "plot": true
+  }
+ ],
+ "electronics.lc_oscillator": [
+  {
+   "kind": "colpitts",
+   "L": "10u",
+   "C1": "1n",
+   "C2": "10n"
+  }
+ ],
+ "electronics.mosfet_bias": [
+  {
+   "VDD": "15",
+   "RD": "3k",
+   "RS": "1k",
+   "VG": "5",
+   "Kn": "0.5 mA/V^2",
+   "Vt": "2"
+  }
+ ],
+ "electronics.opamp": [
+  {
+   "kind": "integrator",
+   "v": "R = 10k\nC = 1u\nvin = 2 sin(100 t)"
+  },
+  {
+   "kind": "difference",
+   "v": "R1 = 10k\nR2 = 50k"
+  }
+ ],
+ "electronics.power_amplifier": [
+  {
+   "kind": "B",
+   "VCC": "20",
+   "RL": "8"
+  }
+ ],
+ "electronics.quine_mccluskey": [
+  {
+   "minterms": "[0, 1, 2, 5, 6, 7, 8, 9, 10, 14]",
+   "nvars": "4"
+  }
+ ],
+ "electronics.rectifier": [
+  {
+   "Vm": "10",
+   "RL": "1k",
+   "kind": "half"
+  },
+  {
+   "Vm": "10",
+   "RL": "1k",
+   "kind": "bridge",
+   "C": "100u"
+  }
+ ],
+ "electronics.timer555": [
+  {
+   "mode": "astable",
+   "RA": "1k",
+   "RB": "10k",
+   "C": "10n"
+  }
+ ],
+ "electronics.twos_complement": [
+  {
+   "n": "-5"
+  }
+ ],
+ "electronics.wien_oscillator": [
+  {
+   "R": "10k",
+   "C": "10n"
+  }
+ ],
+ "electronics.zener_regulator": [
+  {
+   "Vin": "(15, 20)",
+   "Vz": "10",
+   "Iz_min": "5 mA",
+   "Pz_max": "1",
+   "IL": "('10 mA', '50 mA')"
+  }
+ ],
+ "em.capacitance": [
+  {
+   "kind": "coaxial",
+   "eps_r": "2.25",
+   "p": "a = 0.5 mm\nb = 1.75 mm\nL = 1"
+  }
+ ],
+ "em.cavity": [
+  {
+   "a": "0.02286",
+   "b": "0.01016",
+   "d": "0.03"
+  }
+ ],
+ "em.charge_distribution": [
+  {
+   "kind": "ring"
+  },
+  {
+   "kind": "disk"
+  }
+ ],
+ "em.circular_waveguide": [
+  {
+   "radius": "1c"
+  }
+ ],
+ "em.faraday": [
+  {
+   "flux": "0.5 sin(100 pi t)",
+   "N": "100"
+  }
+ ],
+ "em.gauss_law": [
+  {
+   "D": "[x^2, y^2, z^2]",
+   "shape": "('box', (0, 1), (0, 1), (0, 1))"
+  }
+ ],
+ "em.image_charge": [
+  {
+   "q": "1n",
+   "d": "0.1",
+   "kind": "sphere",
+   "R": "0.05"
+  }
+ ],
+ "em.line_parameters": [
+  {
+   "R": "0.1",
+   "L": "0.25u",
+   "G": "0",
+   "C": "100p",
+   "f": "10 MHz"
+  }
+ ],
+ "em.magnetic_circuit": [
+  {
+   "segments": "[('iron', 0.5, '4e-4', 2000), ('gap', '1 mm', '4e-4', 1)]",
+   "N": "500",
+   "I": "2"
+  }
+ ],
+ "em.maxwell_check": [
+  {
+   "E": "[0, E0 cos(w t - k z), 0]",
+   "H": "[-H0 cos(w t - k z), 0, 0]"
+  }
+ ],
+ "em.multipole": [
+  {
+   "charges": "[('q', (0, 0, 'd')), ('-q', (0, 0, '-d'))]"
+  }
+ ],
+ "em.plane_wave": [
+  {
+   "f": "1 MHz",
+   "sigma": "58000000.0"
+  }
+ ],
+ "em.point_charges": [
+  {
+   "charges": "[('1n', (0, 0, 0)), ('-2n', (1, 0, 0))]",
+   "at": "(0, 1, 0)"
+  }
+ ],
+ "em.potential_field": [
+  {
+   "V": "x^2 - y^2"
+  }
+ ],
+ "em.poynting": [
+  {
+   "E": "[0, E0 cos(w t - k z), 0]",
+   "H": "[-H0 cos(w t - k z), 0, 0]"
+  }
+ ],
+ "em.reflection": [
+  {
+   "n1": "1",
+   "n2": "1.5",
+   "theta_i": "30"
+  },
+  {
+   "eta1": "377",
+   "eta2": "377/2"
+  }
+ ],
+ "em.single_stub": [
+  {
+   "Z0": "50",
+   "ZL": "100+50j"
+  }
+ ],
+ "em.smith": [
+  {
+   "ZL": "100+50j",
+   "Z0": "50"
+  }
+ ],
+ "em.sphere_potential": [
+  {
+   "V_surface": "x",
+   "terms": "3"
+  }
+ ],
+ "em.transmission_line": [
+  {
+   "Z0": "50",
+   "ZL": "100+50j",
+   "length": "0.125λ",
+   "wavelength": "1"
+  }
+ ],
+ "em.waveguide": [
+  {
+   "a": "0.02286",
+   "b": "0.01016",
+   "f": "10G"
+  }
+ ],
+ "finance.annuity": [
+  {
+   "C": "1000",
+   "r": "5%",
+   "n": "10"
+  }
+ ],
+ "finance.apt": [
+  {
+   "rf": "4%",
+   "betas": "[1.1, 0.5, -0.3]",
+   "premiums": "['6%', '2%', '3%']"
+  }
+ ],
+ "finance.beta": [
+  {
+   "asset": "['2%', '-3%', '5%', '1%', '-1%']",
+   "market": "['1.5%', '-2%', '3%', '1%', '-1%']"
+  }
+ ],
+ "finance.binomial": [
+  {
+   "S": "100",
+   "K": "100",
+   "r": "5%",
+   "steps": "200",
+   "kind": "put",
+   "american": true,
+   "sigma": "20%",
+   "T": "1"
+  }
+ ],
+ "finance.black_scholes": [
+  {
+   "S": "100",
+   "K": "100",
+   "r": "5%",
+   "sigma": "20%",
+   "T": "1"
+  }
+ ],
+ "finance.bond": [
+  {
+   "face": "1000",
+   "coupon": "6%",
+   "years": "5",
+   "y": "7%",
+   "dy": "1%"
+  }
+ ],
+ "finance.bootstrap": [
+  {
+   "coupons": "['5%', '6%', '6.5%']"
+  }
+ ],
+ "finance.capm": [
+  {
+   "rf": "4%",
+   "market": "10%",
+   "beta": "1.3",
+   "expected": "14%"
+  }
+ ],
+ "finance.credit_spread": [
+  {
+   "spread": "120 bps",
+   "recovery": "40%",
+   "T": "5",
+   "fx_jump": "-20%"
+  }
+ ],
+ "finance.cva": [
+  {
+   "exposure": "[5, 8, 9, 6, 3]",
+   "spread": "2%",
+   "r": "3%"
+  }
+ ],
+ "finance.debt_dynamics": [
+  {
+   "debt": "60%",
+   "interest": "7%",
+   "growth": "5%",
+   "deficit": "1%",
+   "years": "5"
+  }
+ ],
+ "finance.diversification": [
+  {
+   "sigma": "40%",
+   "rho": "0.3"
+  }
+ ],
+ "finance.dividend_discount": [
+  {
+   "dividends": "[2, 2.5, 3]",
+   "r": "12%",
+   "g": "5%"
+  }
+ ],
+ "finance.effective_rate": [
+  {
+   "apr": "12%",
+   "m": "monthly"
+  }
+ ],
+ "finance.efficient_frontier": [
+  {
+   "mu": "['10%', '6%']",
+   "sigma": "['20%', '10%']",
+   "corr": "0.2",
+   "rf": "3%",
+   "risk_aversion": "4"
+  }
+ ],
+ "finance.equivalent_annual_cost": [
+  {
+   "cost": "10000",
+   "r": "10%",
+   "n": "5",
+   "yearly": "800"
+  }
+ ],
+ "finance.expected_return": [
+  {
+   "returns": "['30%', '10%', '-20%']",
+   "probabilities": "[0.25, 0.5, 0.25]"
+  }
+ ],
+ "finance.factor_covariance": [
+  {
+   "B": "[[1, 0.2], [0.8, -0.1], [1.2, 0.4]]",
+   "omega": "[[0.04, 0], [0, 0.01]]",
+   "specific": "[0.02, 0.03, 0.01]"
+  }
+ ],
+ "finance.forward_price": [
+  {
+   "S": "5000",
+   "r": "5%",
+   "T": "6 months",
+   "q": "1.5%",
+   "quoted": "5150"
+  }
+ ],
+ "finance.forward_rates": [
+  {
+   "spot": "['5%', '6%']"
+  }
+ ],
+ "finance.free_cash_flow": [
+  {
+   "EBIT": "500",
+   "tax": "25%",
+   "depreciation": "80",
+   "capex": "120",
+   "change_nwc": "20"
+  }
+ ],
+ "finance.future_value": [
+  {
+   "amount": "1000",
+   "r": "6%",
+   "T": "10",
+   "m": "continuous"
+  }
+ ],
+ "finance.gamblers_ruin": [
+  {
+   "start": "50",
+   "target": "100",
+   "p": "0.49"
+  }
+ ],
+ "finance.garch": [
+  {
+   "omega": "2e-06",
+   "alpha": "0.08",
+   "beta": "0.9"
+  }
+ ],
+ "finance.gordon": [
+  {
+   "D1": "20",
+   "r": "12%",
+   "g": "5%"
+  }
+ ],
+ "finance.growth_opportunities": [
+  {
+   "EPS": "10",
+   "r": "12%",
+   "retention": "60%",
+   "ROE": "15%"
+  }
+ ],
+ "finance.hedge_ratio": [
+  {
+   "rho": "0.9",
+   "sigma_spot": "20%",
+   "sigma_futures": "25%",
+   "exposure": "1 crore",
+   "contract": "5 lakh"
+  }
+ ],
+ "finance.hjm_drift": [
+  {
+   "sigma": "sigma exp(-kappa (T - t))"
+  }
+ ],
+ "finance.implied_density": [
+  {
+   "strikes": "[80, 90, 100, 110, 120]",
+   "prices": "[24.6, 16.7, 10.5, 6, 3.2]",
+   "r": "5%",
+   "T": "1"
+  }
+ ],
+ "finance.implied_volatility": [
+  {
+   "price": "10.45",
+   "S": "100",
+   "K": "100",
+   "r": "5%",
+   "T": "1"
+  }
+ ],
+ "finance.irr": [
+  {
+   "cashflows": "[-100, 230, -132]"
+  }
+ ],
+ "finance.ito": [
+  {
+   "f": "ln(S)",
+   "drift": "mu S",
+   "diffusion": "sigma S",
+   "x": "S"
+  }
+ ],
+ "finance.kelly": [
+  {
+   "mu": "8%",
+   "r": "3%",
+   "sigma": "20%"
+  }
+ ],
+ "finance.leveraged_return": [
+  {
+   "leverage": "10",
+   "r_assets": "5%",
+   "r_debt": "3%"
+  }
+ ],
+ "finance.loan": [
+  {
+   "principal": "₹20,00,000",
+   "apr": "9%",
+   "years": "20"
+  }
+ ],
+ "finance.market_price_of_risk": [
+  {
+   "mu": "8%",
+   "r": "3%",
+   "sigma": "20%"
+  }
+ ],
+ "finance.mean_reversion": [
+  {
+   "phi": "0.6"
+  }
+ ],
+ "finance.money_multiplier": [
+  {
+   "reserve_ratio": "10%",
+   "deposit": "1000"
+  }
+ ],
+ "finance.monte_carlo_option": [
+  {
+   "S": "100",
+   "K": "100",
+   "r": "5%",
+   "sigma": "20%",
+   "T": "1",
+   "style": "asian"
+  }
+ ],
+ "finance.npv": [
+  {
+   "cashflows": "[-500, 150, 150, 150, 150, 150]",
+   "r": "12%"
+  }
+ ],
+ "finance.optimal_execution": [
+  {
+   "X": "1000000",
+   "T": "1",
+   "sigma": "0.3",
+   "eta": "0.1",
+   "risk_aversion": "5",
+   "steps": "5"
+  }
+ ],
+ "finance.option_to_wait": [
+  {
+   "cost": "100",
+   "value_now": "110",
+   "up": "150",
+   "down": "70",
+   "r": "10%"
+  }
+ ],
+ "finance.perpetuity": [
+  {
+   "C": "5",
+   "r": "10%",
+   "g": "4%"
+  }
+ ],
+ "finance.pooling": [
+  {
+   "p": "1%",
+   "loss": "100000",
+   "n": "10000"
+  }
+ ],
+ "finance.portfolio": [
+  {
+   "weights": "['50%', '50%']",
+   "mu": "['10%', '6%']",
+   "sigma": "['20%', '10%']",
+   "corr": "0.2",
+   "rf": "3%"
+  }
+ ],
+ "finance.present_value": [
+  {
+   "amount": "100000",
+   "r": "8%",
+   "T": "5"
+  }
+ ],
+ "finance.project": [
+  {
+   "cashflows": "[-1000, 300, 400, 500, 200]",
+   "r": "10%"
+  }
+ ],
+ "finance.put_call_parity": [
+  {
+   "S": "50",
+   "K": "50",
+   "r": "5%",
+   "T": "1",
+   "call": "6",
+   "put": "3",
+   "m": "1"
+  }
+ ],
+ "finance.real_rate": [
+  {
+   "nominal": "7%",
+   "inflation": "5%"
+  }
+ ],
+ "finance.returns": [
+  {
+   "data": "['10%', '-5%', '12%', '3%', '-8%', '15%']",
+   "rf": "3%"
+  }
+ ],
+ "finance.risk_parity": [
+  {
+   "sigma": "['20%', '10%', '5%']",
+   "corr": "0.3"
+  }
+ ],
+ "finance.ross_recovery": [
+  {
+   "P": "[[0.57, 0.304], [0.35625, 0.665]]"
+  }
+ ],
+ "finance.simulate": [
+  {
+   "model": "gbm",
+   "x0": "100",
+   "T": "1",
+   "mu": "8%",
+   "sigma": "20%",
+   "paths": "8"
+  }
+ ],
+ "finance.strategy": [
+  {
+   "legs": "buy call 100 at 10; sell call 120 at 4"
+  }
+ ],
+ "finance.tax_equivalent_yield": [
+  {
+   "y": "3%",
+   "tax": "35%"
+  }
+ ],
+ "finance.taylor_rule": [
+  {
+   "inflation": "3%",
+   "output_gap": "1%"
+  }
+ ],
+ "finance.value_at_risk": [
+  {
+   "value": "1 crore",
+   "sigma": "1.5%"
+  }
+ ],
+ "finance.wacc": [
+  {
+   "equity": "60%",
+   "debt": "40%",
+   "r_equity": "12%",
+   "r_debt": "7%",
+   "tax": "25%"
+  }
+ ],
+ "graphs.bipartite_complete": [
+  {
+   "m": "3",
+   "n": "3"
+  }
+ ],
+ "graphs.complete": [
+  {
+   "n": "5"
+  },
+  {
+   "n": "4"
+  }
+ ],
+ "graphs.cycle": [
+  {
+   "n": "5"
+  }
+ ],
+ "linalg.basis": [
+  {
+   "vectors": "['[1, 0, 1]', '[0, 1, 1]', '[1, 1, 2]', '[1, 0, 0]']"
+  }
+ ],
+ "linalg.cayley_hamilton": [
+  {
+   "A": "2 -1 1; -1 2 -1; 1 -1 2",
+   "power": "4"
+  }
+ ],
+ "linalg.diagonalize": [
+  {
+   "A": "8 -6 2; -6 7 -4; 2 -4 3"
+  },
+  {
+   "A": "1 1; 0 2"
+  }
+ ],
+ "linalg.echelon": [
+  {
+   "A": "1 2 3; 2 4 7; 3 6 10"
+  }
+ ],
+ "linalg.eigen": [
+  {
+   "A": "8 -6 2; -6 7 -4; 2 -4 3"
+  },
+  {
+   "A": "2 1 1; 1 2 1; 0 0 1"
+  },
+  {
+   "A": "2 1; 1 2"
+  }
+ ],
+ "linalg.gram_schmidt": [
+  {
+   "vectors": "['[1, 1, 0]', '[1, 0, 1]', '[0, 1, 1]']"
+  },
+  {
+   "vectors": "['1', 'x', 'x^2', 'x^3']",
+   "interval": "(-1, 1)"
+  }
+ ],
+ "linalg.inner": [
+  {
+   "u": "x",
+   "v": "x^2 + 1",
+   "interval": "(0, 1)"
+  }
+ ],
+ "linalg.inverse": [
+  {
+   "A": "1 2; 3 4"
+  },
+  {
+   "A": "2 0 1; 1 1 0; 0 3 1",
+   "method": "adjoint"
+  }
+ ],
+ "linalg.is_independent": [
+  {
+   "vectors": "['[1, 2, 3]', '[4, 5, 6]', '[7, 8, 9]']"
+  }
+ ],
+ "linalg.normal_form": [
+  {
+   "A": "1 2 3 4; 2 1 4 3; 3 0 5 -10"
+  }
+ ],
+ "linalg.null_space": [
+  {
+   "A": "1 2 3; 2 4 6"
+  }
+ ],
+ "linalg.quadratic_form": [
+  {
+   "q": "3x^2 + 5y^2 + 3z^2 - 2yz + 2zx - 2xy"
+  },
+  {
+   "q": "x^2 + 2xy - y^2"
+  }
+ ],
+ "linalg.rref": [
+  {
+   "A": "1 2 1; 2 4 3; 3 6 4"
+  }
+ ],
+ "linalg.solve_system": [
+  {
+   "A": "['x + y + z = 6', 'x - y + 2z = 5', '3x + y + z = 8']"
+  },
+  {
+   "A": "['2x + y = 5', 'x - y = 1']",
+   "method": "gauss-jordan"
+  },
+  {
+   "A": "['x + y + z = 6', 'x + 2y + 3z = 10', 'x + 2y + lamda z = mu']"
+  }
+ ],
+ "markov.mm1": [
+  {
+   "arrival_rate": "4",
+   "service_rate": "6"
+  }
+ ],
+ "mathphys.curvilinear": [
+  {
+   "system": "spherical",
+   "scalar": "1/r",
+   "vector": "[r^2, 0, 0]"
+  },
+  {
+   "system": "cylindrical",
+   "scalar": "rho^2 cos(phi)"
+  }
+ ],
+ "mathphys.phase_plane": [
+  {
+   "fx": "x(3 - x - 2y)",
+   "fy": "y(2 - x - y)",
+   "plot": true,
+   "window": "(0, 3.5)"
+  },
+  {
+   "fx": "y",
+   "fy": "-sin(x)"
+  }
+ ],
+ "mathphys.picard": [
+  {
+   "f": "x + y",
+   "x0": "0",
+   "y0": "1",
+   "n": "3"
+  }
+ ],
+ "mathphys.power_series_radius": [
+  {
+   "coeff": "1/n!"
+  }
+ ],
+ "mathphys.rotation": [
+  {
+   "axis": "x"
+  }
+ ],
+ "mathphys.series_test": [
+  {
+   "term": "1/n^2"
+  },
+  {
+   "term": "n!/n^n"
+  }
+ ],
+ "mathphys.special": [
+  {
+   "name": "hermite",
+   "n": "3"
+  },
+  {
+   "name": "laguerre",
+   "n": "2",
+   "m": "1"
+  },
+  {
+   "name": "spherical_harmonic",
+   "n": "1",
+   "m": "1"
+  }
+ ],
+ "mechanics.balance": [
+  {
+   "masses": "[(10, 0.1, 0), (5, 0.2, 90), (8, 0.15, 210)]",
+   "radius_b": "0.2"
+  }
+ ],
+ "mechanics.bearing_life": [
+  {
+   "C": "25000",
+   "P": "5000",
+   "N": "1000"
+  }
+ ],
+ "mechanics.belt": [
+  {
+   "T_tight": "2000",
+   "mu": "0.3",
+   "wrap_deg": "165",
+   "v": "10"
+  }
+ ],
+ "mechanics.cam": [
+  {
+   "h": "20",
+   "beta_deg": "120",
+   "law": "cycloidal",
+   "N": "300",
+   "plot": true
+  }
+ ],
+ "mechanics.cylinder": [
+  {
+   "p": "2",
+   "d": "1",
+   "t": "10 mm",
+   "E": "200000.0",
+   "nu": "0.3"
+  }
+ ],
+ "mechanics.equilibrium": [
+  {
+   "forces": "[('RA', 90, (0, 0)), ('RB', 90, (6, 0)), (10, -90, (2, 0)), (20, -90, (4, 0))]",
+   "unknowns": "['RA', 'RB']"
+  }
+ ],
+ "mechanics.euler_buckling": [
+  {
+   "E": "200000000000.0",
+   "I": "8e-06",
+   "L": "3",
+   "ends": "fixed",
+   "A": "0.004"
+  }
+ ],
+ "mechanics.fatigue": [
+  {
+   "sigma_a": "100",
+   "sigma_m": "200",
+   "Se": "250",
+   "Sut": "600",
+   "Sy": "400"
+  }
+ ],
+ "mechanics.flywheel": [
+  {
+   "N": "600",
+   "Cs": "0.02",
+   "torque": "5000 + 1500 sin(2 theta)"
+  }
+ ],
+ "mechanics.forced_response": [
+  {
+   "m": "10",
+   "k": "4000",
+   "c": "40",
+   "F0": "100",
+   "w": "25"
+  }
+ ],
+ "mechanics.four_bar": [
+  {
+   "a": "2",
+   "b": "7",
+   "c": "9",
+   "d": "6",
+   "theta2": "60"
+  }
+ ],
+ "mechanics.gears": [
+  {
+   "z1": "20",
+   "z2": "40",
+   "module": "5",
+   "N1": "1000"
+  }
+ ],
+ "mechanics.incline": [
+  {
+   "W": "100",
+   "angle": "30",
+   "mu": "0.3"
+  }
+ ],
+ "mechanics.influence_line": [
+  {
+   "L": "10",
+   "quantity": "M_at",
+   "at": "4",
+   "plot": true,
+   "loads": "[(10, 2), (20, 6)]"
+  }
+ ],
+ "mechanics.log_decrement": [
+  {
+   "x1": "10",
+   "xn": "2",
+   "n": "5"
+  }
+ ],
+ "mechanics.mohr": [
+  {
+   "sx": "80",
+   "sy": "-40",
+   "txy": "30",
+   "plot": true
+  }
+ ],
+ "mechanics.motion": [
+  {
+   "a": "6t - 4",
+   "v0": "2"
+  }
+ ],
+ "mechanics.projectile": [
+  {
+   "v0": "20",
+   "angle": "30"
+  }
+ ],
+ "mechanics.resultant": [
+  {
+   "forces": "[(10, 0, (0, 0)), (20, 90, (2, 0)), (15, 225, (0, 1))]"
+  }
+ ],
+ "mechanics.screw_jack": [
+  {
+   "d_mean": "50 mm",
+   "pitch": "10 mm",
+   "mu": "0.1",
+   "W": "20 kN"
+  }
+ ],
+ "mechanics.sdof": [
+  {
+   "m": "1",
+   "k": "100",
+   "c": "4",
+   "x0": "0.1"
+  }
+ ],
+ "mechanics.section": [
+  {
+   "parts": "[('rect', (100, 20), (50, 110)), ('rect', (20, 100), (50, 50))]"
+  }
+ ],
+ "mechanics.shaft_design": [
+  {
+   "T": "1500",
+   "M": "1000",
+   "tau_allow": "50 MPa",
+   "Km": "1.5",
+   "Kt": "1"
+  }
+ ],
+ "mechanics.slider_crank": [
+  {
+   "r": "0.1",
+   "l": "0.4",
+   "theta": "30",
+   "omega": "100"
+  }
+ ],
+ "mechanics.spring": [
+  {
+   "d": "10 mm",
+   "D": "80 mm",
+   "n": "10",
+   "G": "80 GPa",
+   "F": "500"
+  }
+ ],
+ "mechanics.torsion": [
+  {
+   "tau_allow": "60 MPa",
+   "P": "20k",
+   "N": "300"
+  }
+ ],
+ "mechanics.truss": [
+  {
+   "nodes": "{'A': (0, 0), 'B': (4, 0), 'C': (2, 3)}",
+   "members": "[('A', 'B'), ('A', 'C'), ('B', 'C')]",
+   "supports": "{'A': 'pin', 'B': 'roller_y'}",
+   "loads": "{'C': (0, -10)}",
+   "plot": true
+  }
+ ],
+ "mechanics.truss_stiffness": [
+  {
+   "nodes": "{'1': (0, 0), '2': (4, 0), '3': (0, 3)}",
+   "elements": "[('1', '2'), ('2', '3'), ('1', '3')]",
+   "supports": "{'1': (1, 1), '3': (1, 1)}",
+   "loads": "{'2': (0, -10)}",
+   "E": "200000000000.0",
+   "A": "0.0001"
+  }
+ ],
+ "mechanics.two_dof": [
+  {
+   "m1": "1",
+   "m2": "1",
+   "k1": "1",
+   "k2": "1",
+   "k3": "1"
+  }
+ ],
+ "numbertheory.crt": [
+  {
+   "remainders": "[2, 3, 2]",
+   "moduli": "[3, 5, 7]"
+  }
+ ],
+ "numbertheory.euler_theorem": [
+  {
+   "a": "7",
+   "n": "10"
+  }
+ ],
+ "numbertheory.extended_gcd": [
+  {
+   "a": "240",
+   "b": "46"
+  }
+ ],
+ "numbertheory.factorize": [
+  {
+   "n": "360"
+  }
+ ],
+ "numbertheory.fermat": [
+  {
+   "a": "3",
+   "p": "7"
+  }
+ ],
+ "numbertheory.gcd": [
+  {
+   "a": "252",
+   "b": "198"
+  }
+ ],
+ "numbertheory.is_prime": [
+  {
+   "n": "97"
+  }
+ ],
+ "numbertheory.mod_inverse": [
+  {
+   "a": "17",
+   "m": "3120"
+  }
+ ],
+ "numbertheory.mod_pow": [
+  {
+   "a": "7",
+   "e": "128",
+   "m": "13"
+  }
+ ],
+ "numbertheory.order": [
+  {
+   "a": "2",
+   "n": "7"
+  }
+ ],
+ "numbertheory.phi": [
+  {
+   "n": "36"
+  }
+ ],
+ "numbertheory.primitive_roots": [
+  {
+   "n": "7"
+  }
+ ],
+ "numbertheory.rsa_encrypt": [
+  {
+   "message": "65",
+   "e": "17",
+   "n": "3233"
+  }
+ ],
+ "numbertheory.rsa_keygen": [
+  {
+   "p": "61",
+   "q": "53",
+   "e": "17"
+  }
+ ],
+ "numbertheory.solve_congruence": [
+  {
+   "a": "14",
+   "b": "30",
+   "m": "100"
+  },
+  {
+   "a": "4",
+   "b": "3",
+   "m": "6"
+  }
+ ],
+ "numerical.adams_bashforth": [
+  {
+   "f": "x^2 (1 + y)",
+   "x0": "1",
+   "y0": "1",
+   "h": "0.1",
+   "steps": "1",
+   "start": "[1, 1.233, 1.548, 1.979]"
+  }
+ ],
+ "numerical.bisection": [
+  {
+   "f": "x^3 - x - 1",
+   "a": "1",
+   "b": "2",
+   "tol": "0.001"
+  }
+ ],
+ "numerical.difference_table": [
+  {
+   "x": "[1, 2, 3, 4, 5]",
+   "y": "[1, 8, 27, 64, 125]"
+  }
+ ],
+ "numerical.divided_difference": [
+  {
+   "x": "[4, 5, 7, 10, 11, 13]",
+   "y": "[48, 100, 294, 900, 1210, 2028]",
+   "at": "8"
+  }
+ ],
+ "numerical.euler": [
+  {
+   "f": "x + y",
+   "x0": "0",
+   "y0": "1",
+   "h": "0.1",
+   "steps": "3"
+  }
+ ],
+ "numerical.fixed_point": [
+  {
+   "g": "cos x",
+   "x0": "0.5"
+  }
+ ],
+ "numerical.lagrange_interpolation": [
+  {
+   "x": "[5, 6, 9, 11]",
+   "y": "[12, 13, 14, 16]",
+   "at": "10"
+  }
+ ],
+ "numerical.milne": [
+  {
+   "f": "x - y^2",
+   "x0": "0",
+   "y0": "0",
+   "h": "0.2",
+   "steps": "1",
+   "start": "[0, 0.02, 0.0795, 0.1762]"
+  }
+ ],
+ "numerical.modified_euler": [
+  {
+   "f": "x + y",
+   "x0": "0",
+   "y0": "1",
+   "h": "0.1",
+   "steps": "2"
+  }
+ ],
+ "numerical.newton_raphson": [
+  {
+   "f": "x log10(x) - 1.2",
+   "x0": "2.5"
+  }
+ ],
+ "numerical.regula_falsi": [
+  {
+   "f": "x^3 - 2x - 5",
+   "a": "2",
+   "b": "3"
+  }
+ ],
+ "numerical.rk4": [
+  {
+   "f": "x + y^2",
+   "x0": "0",
+   "y0": "1",
+   "h": "0.1",
+   "steps": "2"
+  }
+ ],
+ "numerical.secant": [
+  {
+   "f": "cos x - x e^x",
+   "x0": "0",
+   "x1": "1"
+  }
+ ],
+ "numerical.simpson_13": [
+  {
+   "f": "([0, 0.5, 1, 1.5, 2], [1, 0.8, 0.5, 0.31, 0.2])"
+  }
+ ],
+ "numerical.taylor_method": [
+  {
+   "f": "x^2 + y^2",
+   "x0": "0",
+   "y0": "1",
+   "h": "0.1",
+   "steps": "1",
+   "order": "4"
+  }
+ ],
+ "optics.antireflection": [
+  {
+   "n_substrate": "1.5",
+   "wavelength": "550n"
+  }
+ ],
+ "optics.attenuation": [
+  {
+   "P_in": "1 mW",
+   "P_out": "0.5 mW",
+   "L_km": "10"
+  }
+ ],
+ "optics.brewster": [
+  {
+   "n1": "1",
+   "n2": "1.5"
+  }
+ ],
+ "optics.cavity_modes": [
+  {
+   "L": "0.3",
+   "wavelength": "632.8n",
+   "linewidth": "1.5G"
+  }
+ ],
+ "optics.coherence": [
+  {
+   "wavelength": "632.8n",
+   "dlambda": "0.01p"
+  }
+ ],
+ "optics.double_slit": [
+  {
+   "a": "0.1 mm",
+   "d": "0.4 mm",
+   "wavelength": "600n",
+   "plot": true
+  }
+ ],
+ "optics.fiber": [
+  {
+   "n1": "1.48",
+   "n2": "1.46",
+   "a": "25u",
+   "wavelength": "1.3u",
+   "L": "1000"
+  }
+ ],
+ "optics.gaussian_beam": [
+  {
+   "w0": "0.5 mm",
+   "wavelength": "632.8n",
+   "z": "10"
+  }
+ ],
+ "optics.laser_threshold": [
+  {
+   "L": "0.3",
+   "R1": "0.99",
+   "R2": "0.95",
+   "alpha": "0.01"
+  }
+ ],
+ "optics.lensmaker": [
+  {
+   "n": "1.5",
+   "R1": "20",
+   "R2": "-20"
+  }
+ ],
+ "optics.link_budget": [
+  {
+   "P_tx_dBm": "0",
+   "sensitivity_dBm": "-30",
+   "L_km": "40",
+   "alpha_dB_km": "0.35",
+   "connectors": "2",
+   "splices": "8"
+  }
+ ],
+ "optics.malus": [
+  {
+   "I0": "100",
+   "theta": "None",
+   "polarizers": "[0, 45, 90]"
+  }
+ ],
+ "optics.michelson": [
+  {
+   "N": "1000",
+   "d": "0.2945 mm"
+  }
+ ],
+ "optics.mirror": [
+  {
+   "f": "-15",
+   "u": "-25"
+  }
+ ],
+ "optics.newton_rings": [
+  {
+   "R": "1",
+   "D_n": "4.2 mm",
+   "D_np": "6.0 mm",
+   "p": "10"
+  }
+ ],
+ "optics.population": [
+  {
+   "wavelength": "632.8n",
+   "T": "300"
+  }
+ ],
+ "optics.ray_matrix": [
+  {
+   "elements": "[('T', 10), ('L', 20), ('T', 5)]"
+  }
+ ],
+ "optics.resolving_power": [
+  {
+   "D": "0.1",
+   "wavelength": "550n"
+  }
+ ],
+ "optics.single_slit": [
+  {
+   "a": "0.1 mm",
+   "wavelength": "600n",
+   "D": "1"
+  }
+ ],
+ "optics.thin_film": [
+  {
+   "n_film": "1.38",
+   "wavelength": "550n",
+   "n_below": "1.5"
+  }
+ ],
+ "optics.thin_lens": [
+  {
+   "f": "20",
+   "u": "-30",
+   "h": "2"
+  }
+ ],
+ "optics.wave_plate": [
+  {
+   "wavelength": "589n",
+   "n_o": "1.544",
+   "n_e": "1.553"
+  }
+ ],
+ "optics.young": [
+  {
+   "d": "0.5 mm",
+   "D": "1",
+   "wavelength": "600n",
+   "n": "3",
+   "plot": true
+  }
+ ],
+ "optimize.lp_graphical": [
+  {
+   "objective": "3x + 5y",
+   "constraints": "['x <= 4', '2y <= 12', '3x + 2y <= 18']"
+  },
+  {
+   "objective": "2x + 3y",
+   "constraints": "['x + y >= 5', 'x + 3y >= 9', 'x <= 8', 'y <= 6']",
+   "maximize": false
+  }
+ ],
+ "optimize.simplex": [
+  {
+   "objective": "3x + 5y",
+   "constraints": "['x <= 4', '2y <= 12', '3x + 2y <= 18']"
+  },
+  {
+   "objective": "12x1 + 16x2",
+   "constraints": "['10x1 + 20x2 >= 120', '8x1 + 8x2 >= 80']",
+   "maximize": false,
+   "variables": "x1 x2"
+  },
+  {
+   "objective": "3x + 2y",
+   "constraints": "['x + y = 4', 'x + 3y <= 6', 'x <= 3']"
+  }
+ ],
+ "pde_tools.charpit": [
+  {
+   "f": "p q = 1"
+  },
+  {
+   "f": "z = p x + q y + p q"
+  },
+  {
+   "f": "p - x^2 = q + y^2"
+  }
+ ],
+ "pde_tools.form_pde": [
+  {
+   "relation": "z = (x - a)^2 + (y - b)^2"
+  },
+  {
+   "relation": "z = a x + b y + a b"
+  },
+  {
+   "relation": "z = f(x^2 - y^2)"
+  }
+ ],
+ "pde_tools.lagrange": [
+  {
+   "P": "y z",
+   "Q": "z x",
+   "R": "x y"
+  },
+  {
+   "P": "y - z",
+   "Q": "z - x",
+   "R": "x - y"
+  },
+  {
+   "P": "x (y - z)",
+   "Q": "y (z - x)",
+   "R": "z (x - y)"
+  }
+ ],
+ "power.abcd_line": [
+  {
+   "z": "0.1+0.5j",
+   "y": "3e-6j",
+   "length": "200",
+   "model": "nominal_pi"
+  }
+ ],
+ "power.ac_voltage_controller": [
+  {
+   "Vs": "230",
+   "alpha": "60",
+   "R": "10"
+  }
+ ],
+ "power.all_day_efficiency": [
+  {
+   "S": "100k",
+   "core_loss": "1000",
+   "cu_loss_fl": "1500",
+   "schedule": "[(8, 1, 0.8), (6, 0.5, 0.8), (10, 0, 1)]"
+  }
+ ],
+ "power.alternator_regulation": [
+  {
+   "V": "2000",
+   "I": "100",
+   "pf": "0.8",
+   "Xs": "8",
+   "Ra": "0.8"
+  }
+ ],
+ "power.chopper": [
+  {
+   "kind": "buck",
+   "Vin": "48",
+   "D": "0.5",
+   "L": "100u",
+   "C": "100u",
+   "R": "5",
+   "f": "20k"
+  }
+ ],
+ "power.controlled_rectifier": [
+  {
+   "Vm": "325",
+   "alpha": "30",
+   "kind": "1ph_full",
+   "load": "R",
+   "R": "10"
+  },
+  {
+   "Vm": "325",
+   "alpha": "30",
+   "kind": "3ph_full",
+   "load": "RL"
+  }
+ ],
+ "power.corona": [
+  {
+   "r_cm": "1",
+   "D_cm": "200",
+   "m0": "0.9",
+   "V_kV": "110"
+  }
+ ],
+ "power.dc_emf": [
+  {
+   "P": "4",
+   "phi": "21 mWb",
+   "Z": "728",
+   "N": "1800",
+   "A": "2"
+  }
+ ],
+ "power.dc_machine": [
+  {
+   "V": "220",
+   "Ra": "0.5",
+   "kind": "shunt_motor",
+   "IL": "20",
+   "Rsh": "110",
+   "N": "1000"
+  }
+ ],
+ "power.drive_dynamics": [
+  {
+   "J": "2",
+   "Tm": "100 - 0.5 omega",
+   "TL": "0.5 omega"
+  }
+ ],
+ "power.economic_dispatch": [
+  {
+   "costs": "['0.004P^2 + 5.3P + 500', '0.006P^2 + 5.5P + 400', '0.009P^2 + 5.8P + 200']",
+   "demand": "800"
+  }
+ ],
+ "power.equal_area": [
+  {
+   "Pm": "1",
+   "Pmax_pre": "2",
+   "Pmax_fault": "0",
+   "Pmax_post": "2",
+   "H": "5",
+   "f": "50"
+  }
+ ],
+ "power.error_propagation": [
+  {
+   "expr": "V^2/R",
+   "values": "{'V': 100, 'R': 50}",
+   "errors": "{'V': 1, 'R': 0.5}"
+  }
+ ],
+ "power.fault": [
+  {
+   "kind": "LG",
+   "Z1": "0.25j",
+   "Z2": "0.35j",
+   "Z0": "0.1j"
+  },
+  {
+   "kind": "LLG",
+   "Z1": "0.25j",
+   "Z2": "0.35j",
+   "Z0": "0.1j"
+  }
+ ],
+ "power.gmd_gmr": [
+  {
+   "positions": "[(0, 0), (4, 0), (8, 0)]",
+   "radius": "0.01"
+  }
+ ],
+ "power.induction_motor": [
+  {
+   "V": "400",
+   "f": "50",
+   "poles": "4",
+   "R1": "0.5",
+   "X1": "1",
+   "R2": "0.4",
+   "X2": "1",
+   "Xm": "40",
+   "slip": "0.04",
+   "plot": true
+  }
+ ],
+ "power.inverter_harmonics": [
+  {
+   "kind": "quasi",
+   "Vdc": "100",
+   "n_max": "11",
+   "width": "120",
+   "plot": true
+  }
+ ],
+ "power.meter_extension": [
+  {
+   "Rm": "5",
+   "Ifs": "1 mA",
+   "I": "1"
+  }
+ ],
+ "power.per_unit": [
+  {
+   "base_MVA": "100",
+   "base_kV": "132",
+   "Z": "20+50j"
+  }
+ ],
+ "power.restriking_voltage": [
+  {
+   "V": "9000",
+   "L": "6 mH",
+   "C": "0.01 uF"
+  }
+ ],
+ "power.sag": [
+  {
+   "w": "0.6",
+   "span": "300",
+   "T": "2000"
+  }
+ ],
+ "power.salient_pole": [
+  {
+   "V": "1",
+   "I": "1",
+   "pf": "0.8",
+   "Xd": "1.0",
+   "Xq": "0.6"
+  }
+ ],
+ "power.starting": [
+  {
+   "method": "star_delta",
+   "Isc": "30",
+   "Ifl": "5",
+   "sfl": "0.04"
+  }
+ ],
+ "power.string_efficiency": [
+  {
+   "n": "3",
+   "m": "0.1",
+   "V": "33"
+  }
+ ],
+ "power.swing_equation": [
+  {
+   "H": "5",
+   "f": "50",
+   "Pm": "0.8",
+   "Pmax_fault": "0.3",
+   "Pmax_post": "1.8",
+   "Pmax_pre": "2",
+   "t_clear": "0.15",
+   "t_end": "2",
+   "plot": true
+  }
+ ],
+ "power.transformer_performance": [
+  {
+   "S": "10k",
+   "V2": "230",
+   "R_pu": "0.02",
+   "X_pu": "0.04",
+   "pf": "0.8",
+   "core_loss": "100",
+   "cu_loss_fl": "200",
+   "load": "0.5"
+  }
+ ],
+ "power.transformer_tests": [
+  {
+   "oc": "(220, 2, 100)",
+   "sc": "(15, 30, 200)"
+  }
+ ],
+ "power.travelling_wave": [
+  {
+   "V": "100",
+   "Z1": "400",
+   "Z2": "40"
+  }
+ ],
+ "power.v_curves": [
+  {
+   "V": "1",
+   "Xs": "0.8",
+   "powers": "[0.2, 0.5, 0.8]",
+   "E_range": "(0.6, 2.2)"
+  }
+ ],
+ "power.ybus": [
+  {
+   "lines": "[(1, 2, '0.02+0.04j', 0), (1, 3, '0.01+0.03j', 0), (2, 3, '0.0125+0.025j', 0)]"
+  }
+ ],
+ "probability.bayes": [
+  {
+   "priors": "[0.3, 0.45, 0.25]",
+   "likelihoods": "[0.03, 0.02, 0.01]",
+   "names": "['A', 'B', 'C']"
+  }
+ ],
+ "probability.binomial": [
+  {
+   "n": "10",
+   "p": "0.5"
+  },
+  {
+   "n": "20",
+   "p": "0.3"
+  }
+ ],
+ "probability.continuous_rv": [
+  {
+   "pdf": "k x e^(-x)",
+   "support": "(0, 'oo')"
+  },
+  {
+   "pdf": "[('x', 0, 1), ('2 - x', 1, 2)]"
+  }
+ ],
+ "probability.discrete_rv": [
+  {
+   "pmf": "{0: '0', 1: 'k', 2: '2k', 3: '2k', 4: '3k', 5: 'k^2', 6: '2k^2', 7: '7k^2 + k'}"
+  },
+  {
+   "pmf": "k x",
+   "values": "[1, 2, 3, 4]"
+  }
+ ],
+ "probability.exponential": [
+  {
+   "lam": "0.5"
+  }
+ ],
+ "probability.joint_continuous": [
+  {
+   "pdf": "k(x + y)",
+   "x_range": "(0, 1)",
+   "y_range": "(0, 1)"
+  },
+  {
+   "pdf": "4 x y",
+   "x_range": "(0, 1)",
+   "y_range": "(0, 1)"
+  }
+ ],
+ "probability.joint_discrete": [
+  {
+   "table": "[['2k', '3k', 'k'], ['k', 'k', '2k'], ['k', '2k', 'k']]",
+   "x_values": "[0, 1, 2]",
+   "y_values": "[0, 1, 2]"
+  }
+ ],
+ "probability.normal": [
+  {
+   "mu": "50",
+   "sigma": "10"
+  },
+  {
+   "mu": "0",
+   "sigma": "1"
+  }
+ ],
+ "probability.poisson": [
+  {
+   "lam": "2"
+  }
+ ],
+ "probability.random_process": [
+  {
+   "expr": "A cos(w t + theta)",
+   "random_vars": "{'theta': ('uniform', 0, '2pi')}"
+  }
+ ],
+ "probability.rank_correlation": [
+  {
+   "x": "[68, 64, 75, 50, 64, 80, 75, 40, 55, 64]",
+   "y": "[62, 58, 68, 45, 81, 60, 68, 48, 50, 70]"
+  }
+ ],
+ "probability.regression": [
+  {
+   "x": "[1, 2, 3, 4, 5]",
+   "y": "[2, 4, 5, 4, 5]"
+  }
+ ],
+ "probability.uniform": [
+  {
+   "a": "0",
+   "b": "4"
+  }
+ ],
+ "probability.white_noise": [
+  {
+   "N0": "N0"
+  }
+ ],
+ "quantum.add_angular_momenta": [
+  {
+   "j1": "1",
+   "j2": "1/2"
+  }
+ ],
+ "quantum.angular_momentum": [
+  {
+   "j": "1"
+  }
+ ],
+ "quantum.born": [
+  {
+   "V": "V0 e^(-mu r)/r"
+  }
+ ],
+ "quantum.check_schrodinger": [
+  {
+   "psi": "e^(-a x^2)",
+   "V": "2 a^2 hbar^2 x^2/m"
+  }
+ ],
+ "quantum.circuit": [
+  {
+   "initial": "|00>",
+   "steps": "[('H', 0), ('CNOT', 0, 1)]"
+  }
+ ],
+ "quantum.clebsch_gordan": [
+  {
+   "j1": "1/2",
+   "j2": "1/2"
+  }
+ ],
+ "quantum.commutator": [
+  {
+   "A": "x",
+   "B": "p"
+  },
+  {
+   "A": "x^2",
+   "B": "p"
+  },
+  {
+   "A": "x",
+   "B": "p^2"
+  }
+ ],
+ "quantum.compton": [
+  {
+   "theta": "90"
+  }
+ ],
+ "quantum.de_broglie": [
+  {
+   "V": "100"
+  }
+ ],
+ "quantum.density_matrix": [
+  {
+   "mixture": "[('1/2', '|0>'), ('1/2', '|1>')]"
+  }
+ ],
+ "quantum.expectation": [
+  {
+   "psi": "e^(-x^2/2)"
+  }
+ ],
+ "quantum.finite_well": [
+  {
+   "V0": "10",
+   "a": "1"
+  }
+ ],
+ "quantum.harmonic_oscillator": [
+  {
+   "n": "1",
+   "plot": true
+  }
+ ],
+ "quantum.hydrogen": [
+  {
+   "n": "2",
+   "l": "1",
+   "mlev": "0",
+   "plot": true
+  }
+ ],
+ "quantum.particle_in_box": [
+  {
+   "dims": "3"
+  }
+ ],
+ "quantum.perturbation": [
+  {
+   "H0": "1 0 0; 0 2 0; 0 0 2",
+   "V": "0 1/10 0; 1/10 0 1/5; 0 1/5 0"
+  }
+ ],
+ "quantum.photoelectric": [
+  {
+   "wavelength": "400n",
+   "work_function_eV": "2.3"
+  }
+ ],
+ "quantum.spin_measurement": [
+  {
+   "state": "[1, 0]",
+   "axis": "x"
+  }
+ ],
+ "quantum.tunneling": [
+  {
+   "E": "1",
+   "V0": "2",
+   "a": "0.5n",
+   "units": "eV"
+  }
+ ],
+ "quantum.two_level": [
+  {
+   "Delta": "1",
+   "Omega": "2"
+  }
+ ],
+ "quantum.variational": [
+  {
+   "trial": "e^(-a x^2)",
+   "V": "m w^2 x^2/2"
+  },
+  {
+   "trial": "e^(-a r)",
+   "V": "-k/r",
+   "var": "r"
+  }
+ ],
+ "quantum.wkb": [
+  {
+   "V": "m w^2 x^2/2"
+  }
+ ],
+ "relativity.doppler": [
+  {
+   "beta": "0.5"
+  }
+ ],
+ "relativity.einstein_tensor": [
+  {
+   "g": "1, 0; 0, sin(theta)^2",
+   "coords": "theta phi"
+  }
+ ],
+ "relativity.energy_momentum": [
+  {
+   "KE": "1",
+   "rest_MeV": "0.511"
+  }
+ ],
+ "relativity.friedmann": [
+  {
+   "plot": true
+  }
+ ],
+ "relativity.gamma": [
+  {
+   "beta": "0.8"
+  }
+ ],
+ "relativity.hubble": [
+  {
+   "z": "0.01"
+  }
+ ],
+ "relativity.invariant_mass": [
+  {
+   "particles": "[(10, 6, 0, 0), (10, -6, 0, 0)]"
+  }
+ ],
+ "relativity.length_contraction": [
+  {
+   "L0": "100",
+   "beta": "0.6"
+  }
+ ],
+ "relativity.lorentz": [
+  {
+   "t_": "t",
+   "x_": "x",
+   "v": "v",
+   "units": "symbolic"
+  }
+ ],
+ "relativity.time_dilation": [
+  {
+   "proper_time": "2.2e-06",
+   "beta": "0.99"
+  }
+ ],
+ "relativity.velocity_addition": [
+  {
+   "u": "0.5",
+   "v": "0.5"
+  }
+ ],
+ "signals.am": [
+  {
+   "mu": "0.5",
+   "fc": "1 MHz",
+   "fm": "5k",
+   "Pc": "100"
+  }
+ ],
+ "signals.array_factor": [
+  {
+   "N": "4",
+   "d": "0.5",
+   "beta": "0",
+   "plot": true
+  }
+ ],
+ "signals.ber": [
+  {
+   "scheme": "bpsk",
+   "EbN0_dB": "9.6"
+  },
+  {
+   "scheme": "qam",
+   "EbN0_dB": "12",
+   "M": "16"
+  }
+ ],
+ "signals.bilinear": [
+  {
+   "Hs": "2/((s+1)(s+2))",
+   "T": "1"
+  }
+ ],
+ "signals.butterworth": [
+  {
+   "Ap": "3",
+   "As": "40",
+   "wp": "1000",
+   "ws": "5000"
+  }
+ ],
+ "signals.cellular": [
+  {
+   "SIR_dB": "18"
+  }
+ ],
+ "signals.channel": [
+  {
+   "P": "0.9 0.1; 0.1 0.9",
+   "px": "[0.5, 0.5]"
+  }
+ ],
+ "signals.convolve": [
+  {
+   "x": "u(t+1) - u(t-1)",
+   "h": "u(t+1) - u(t-1)"
+  }
+ ],
+ "signals.convolve_discrete": [
+  {
+   "x": "[1, 2, 3]",
+   "h": "[1, 1]"
+  },
+  {
+   "x": "[1, 2, 3, 4]",
+   "h": "[1, 1, 1]",
+   "circular": "4"
+  }
+ ],
+ "signals.dft": [
+  {
+   "x": "[1, 2, 3, 4]"
+  }
+ ],
+ "signals.difference_equation": [
+  {
+   "eq": "y[n] - 3/4 y[n-1] + 1/8 y[n-2] = x[n]"
+  }
+ ],
+ "signals.dipole": [
+  {
+   "kind": "half"
+  }
+ ],
+ "signals.directivity": [
+  {
+   "U": "sin(theta)^2"
+  }
+ ],
+ "signals.energy_power": [
+  {
+   "x": "e^(-2t) u(t)"
+  },
+  {
+   "x": "5 cos(3 t)"
+  }
+ ],
+ "signals.entropy": [
+  {
+   "probs": "['1/2', '1/4', '1/8', '1/8']"
+  }
+ ],
+ "signals.fft": [
+  {
+   "x": "[1, 2, 3, 4, 4, 3, 2, 1]"
+  }
+ ],
+ "signals.fir_window": [
+  {
+   "N": "7",
+   "wc": "pi/2",
+   "window": "hamming"
+  }
+ ],
+ "signals.fm": [
+  {
+   "delta_f": "75k",
+   "fm_": "15k"
+  }
+ ],
+ "signals.freq_response_z": [
+  {
+   "H": "(1 + z^-1)/2"
+  }
+ ],
+ "signals.friis": [
+  {
+   "Pt": "1",
+   "Gt": "10",
+   "Gr": "10",
+   "f": "2.4G",
+   "d": "1000"
+  }
+ ],
+ "signals.friis_noise": [
+  {
+   "F": "['2dB', '6dB']",
+   "G": "['10dB']"
+  }
+ ],
+ "signals.hata": [
+  {
+   "f_MHz": "900",
+   "hb": "50",
+   "hm": "1.5",
+   "d_km": "5"
+  }
+ ],
+ "signals.huffman": [
+  {
+   "probs": "[0.4, 0.2, 0.2, 0.1, 0.1]"
+  }
+ ],
+ "signals.impulse_invariance": [
+  {
+   "Hs": "2/((s+1)(s+2))",
+   "T": "1"
+  }
+ ],
+ "signals.pcm": [
+  {
+   "bits": "8",
+   "fs": "8k"
+  }
+ ],
+ "signals.sampling": [
+  {
+   "freqs": "[100, 300]",
+   "fs": "400"
+  }
+ ],
+ "signals.shannon_capacity": [
+  {
+   "B": "3k",
+   "SNR_dB": "30"
+  }
+ ],
+ "signals.stability": [
+  {
+   "h": "e^(-2t) u(t)"
+  }
+ ],
+ "signals.system_properties": [
+  {
+   "rule": "y(t) = t x(t)"
+  },
+  {
+   "rule": "y[n] = x[n] + x[n-1]"
+  }
+ ],
+ "solidstate.crystal": [
+  {
+   "structure": "diamond"
+  }
+ ],
+ "solidstate.hall": [
+  {
+   "I": "10 mA",
+   "B": "0.5 T",
+   "V_H": "1 mV",
+   "thickness": "0.5 mm"
+  }
+ ],
+ "solidstate.kronig_penney": [
+  {
+   "P": "3 pi/2",
+   "plot": true
+  }
+ ],
+ "solidstate.miller": [
+  {
+   "h": "1",
+   "k": "0",
+   "l": "1",
+   "a": "3",
+   "c": "5",
+   "gamma": "120"
+  }
+ ],
+ "solidstate.moseley": [
+  {
+   "Z": "29"
+  }
+ ],
+ "solidstate.phonons": [
+  {
+   "kind": "diatomic",
+   "M": "M",
+   "plot": true
+  }
+ ],
+ "solidstate.reciprocal_lattice": [
+  {
+   "a1": "['a/2', 'a/2', 0]",
+   "a2": "[0, 'a/2', 'a/2']",
+   "a3": "['a/2', 0, 'a/2']"
+  }
+ ],
+ "statmech.blackbody": [
+  {
+   "Tv": "5800",
+   "plot": true
+  }
+ ],
+ "statmech.debye": [
+  {
+   "theta_D": "428",
+   "Tv": "20"
+  }
+ ],
+ "statmech.maxwell_relations": [
+  {
+   "F": "-N k T log(V - N b) - a N^2/V",
+   "vars": "('T', 'V')"
+  }
+ ],
+ "statmech.mean_field_ising": [
+  {
+   "z": "4",
+   "J": "1",
+   "h": "0",
+   "Tv": "3"
+  }
+ ],
+ "statmech.occupancy": [
+  {
+   "E": "0.1",
+   "mu": "0",
+   "Tv": "300",
+   "kind": "FD"
+  },
+  {
+   "E": "0.1",
+   "mu": "0",
+   "Tv": "300",
+   "kind": "BE"
+  }
+ ],
+ "statmech.partition_function": [
+  {
+   "levels": "['0', 'epsilon']",
+   "degeneracies": "[1, 2]"
+  }
+ ],
+ "statmech.random_walk": [
+  {
+   "N": "100"
+  }
+ ],
+ "stats.chi2_goodness": [
+  {
+   "observed": "[1026, 1107, 997, 966, 1075, 933, 1107, 972, 964, 853]"
+  },
+  {
+   "observed": "[22, 38, 40]",
+   "probs": "[0.25, 0.5, 0.25]"
+  }
+ ],
+ "stats.chi2_independence": [
+  {
+   "table": "[[30, 10], [20, 40]]"
+  }
+ ],
+ "stats.ci_mean": [
+  {
+   "data": "[12, 15, 11, 14, 13, 16]",
+   "conf": "0.95"
+  },
+  {
+   "mean": "72",
+   "sd": "8",
+   "n": "64",
+   "conf": "0.99"
+  }
+ ],
+ "stats.ci_proportion": [
+  {
+   "x": "130",
+   "n": "400",
+   "conf": "0.95"
+  }
+ ],
+ "stats.describe": [
+  {
+   "data": "[12, 15, 11, 14, 13, 16]"
+  }
+ ],
+ "stats.f_test": [
+  {
+   "s1": "8.4",
+   "n1": "10",
+   "s2": "6.2",
+   "n2": "12"
+  },
+  {
+   "x": "[25, 28, 26, 30, 27, 29]",
+   "y": "[21, 30, 26, 35, 22, 32, 28]"
+  }
+ ],
+ "stats.sampling_mean": [
+  {
+   "mu": "68",
+   "sigma": "3",
+   "n": "25",
+   "a": "66.8",
+   "b": "68.3"
+  }
+ ],
+ "stats.t_test": [
+  {
+   "data": "[63, 63, 66, 67, 68, 69, 70, 70, 71, 71]",
+   "mu0": "66"
+  }
+ ],
+ "stats.t_test_paired": [
+  {
+   "before": "[71, 72, 75, 68, 70, 72, 74]",
+   "after": "[75, 73, 77, 70, 71, 75, 78]",
+   "alternative": "greater"
+  }
+ ],
+ "stats.t_test_two": [
+  {
+   "x": "[18, 20, 36, 50, 49, 36, 34, 49, 41]",
+   "y": "[29, 28, 26, 35, 30, 44, 46]"
+  }
+ ],
+ "stats.z_test": [
+  {
+   "mu0": "50",
+   "mean": "48",
+   "sigma": "5",
+   "n": "36"
+  }
+ ],
+ "stats.z_test_proportion": [
+  {
+   "x": "560",
+   "n": "1000",
+   "p0": "0.5",
+   "alternative": "greater"
+  }
+ ],
+ "stats.z_test_two": [
+  {
+   "mean1": "67.5",
+   "sd1": "2.5",
+   "n1": "1000",
+   "mean2": "68.0",
+   "sd2": "2.5",
+   "n2": "2000"
+  }
+ ],
+ "stats.z_test_two_proportions": [
+  {
+   "x1": "400",
+   "n1": "600",
+   "x2": "450",
+   "n2": "900"
+  }
+ ],
+ "thermal.affinity": [
+  {
+   "N1": "1450",
+   "N2": "2900",
+   "Q1": "0.05",
+   "H1": "30",
+   "P1": "20000.0"
+  }
+ ],
+ "thermal.air_cycle": [
+  {
+   "kind": "otto",
+   "r": "8"
+  },
+  {
+   "kind": "diesel",
+   "r": "16",
+   "rc": "2"
+  },
+  {
+   "kind": "brayton",
+   "rp": "10",
+   "T1": "300",
+   "T3": "1400"
+  }
+ ],
+ "thermal.bernoulli": [
+  {
+   "p1": "200000.0",
+   "v1": "2",
+   "z1": "0",
+   "v2": "8",
+   "z2": "0"
+  }
+ ],
+ "thermal.boundary_layer": [
+  {
+   "x": "1",
+   "U": "5"
+  }
+ ],
+ "thermal.buckingham_pi": [
+  {
+   "variables": "['F', 'rho', 'V', 'D', 'mu']",
+   "dims": "[[1, 1, -2], [1, -3, 0], [0, 1, -1], [0, 1, 0], [1, -1, -1]]"
+  }
+ ],
+ "thermal.carnot": [
+  {
+   "T_hot": "600",
+   "T_cold": "300"
+  }
+ ],
+ "thermal.compressor": [
+  {
+   "p1": "100000.0",
+   "p2": "900000.0",
+   "T1": "300",
+   "n": "1.3",
+   "stages": "2"
+  }
+ ],
+ "thermal.conduction": [
+  {
+   "layers": "[(0.8, 0.2), (0.1, 0.05)]",
+   "T_in": "1000",
+   "T_out": "30",
+   "A": "1",
+   "h_in": "50",
+   "h_out": "10"
+  },
+  {
+   "layers": "[(50, 0.025, 0.03), (0.05, 0.03, 0.06)]",
+   "T_in": "200",
+   "T_out": "25",
+   "h_out": "10",
+   "kind": "cylinder"
+  }
+ ],
+ "thermal.convection": [
+  {
+   "Re": "50000.0",
+   "Pr": "0.7",
+   "k": "0.026",
+   "L": "0.05"
+  }
+ ],
+ "thermal.critical_radius": [
+  {
+   "k": "0.17",
+   "h": "10"
+  }
+ ],
+ "thermal.drag": [
+  {
+   "Cd": "0.47",
+   "rho": "1.2",
+   "V": "20",
+   "A": "0.05"
+  }
+ ],
+ "thermal.effectiveness_ntu": [
+  {
+   "UA": "1000",
+   "C_hot": "2000",
+   "C_cold": "4000",
+   "Th_in": "150",
+   "Tc_in": "30"
+  }
+ ],
+ "thermal.entropy_change": [
+  {
+   "T1": "300",
+   "T2": "600",
+   "p1": "100000.0",
+   "p2": "500000.0"
+  }
+ ],
+ "thermal.fin": [
+  {
+   "h": "25",
+   "k": "200",
+   "L": "0.1",
+   "T_base": "100",
+   "T_inf": "25",
+   "d": "0.005"
+  }
+ ],
+ "thermal.friction_factor": [
+  {
+   "Re": "100000.0",
+   "rel_rough": "0.0002"
+  }
+ ],
+ "thermal.hydrostatics": [
+  {
+   "depth": "10"
+  },
+  {
+   "shape": "rect",
+   "width": "2",
+   "height": "3",
+   "top": "1"
+  }
+ ],
+ "thermal.impulse_stage": [
+  {
+   "V1": "600",
+   "alpha1_deg": "20",
+   "u": "250"
+  }
+ ],
+ "thermal.lmtd": [
+  {
+   "Th_in": "150",
+   "Th_out": "90",
+   "Tc_in": "30",
+   "Tc_out": "70",
+   "U": "500",
+   "Q": "50k"
+  }
+ ],
+ "thermal.lumped": [
+  {
+   "h": "10",
+   "rho": "8900",
+   "c": "385",
+   "k": "400",
+   "T0": "300",
+   "T_inf": "25",
+   "T": "50",
+   "d": "0.01"
+  }
+ ],
+ "thermal.otto_states": [
+  {
+   "r": "8",
+   "T1": "300",
+   "p1": "100000.0",
+   "q_in": "1800000.0",
+   "plot": true
+  }
+ ],
+ "thermal.pelton": [
+  {
+   "H": "300",
+   "Q": "0.5",
+   "D": "1.5"
+  }
+ ],
+ "thermal.pipe_flow": [
+  {
+   "Q": "0.01",
+   "D": "0.1",
+   "L": "100",
+   "rough": "0.045 mm",
+   "minor_K": "2"
+  }
+ ],
+ "thermal.process": [
+  {
+   "kind": "polytropic",
+   "p1": "100000.0",
+   "V1": "1",
+   "T1": "300",
+   "p2": "800000.0",
+   "n": "1.3"
+  }
+ ],
+ "thermal.psychrometry": [
+  {
+   "T_db": "30",
+   "phi": "0.6"
+  }
+ ],
+ "thermal.pump": [
+  {
+   "Q": "0.05",
+   "H": "30",
+   "efficiency": "0.75",
+   "N": "1450"
+  }
+ ],
+ "thermal.radiation": [
+  {
+   "T1": "800",
+   "T2": "300",
+   "eps": "0.8",
+   "A": "1",
+   "eps2": "0.6",
+   "kind": "plates"
+  }
+ ],
+ "thermal.slab_transient": [
+  {
+   "alpha": "1e-05",
+   "L": "0.1",
+   "T0": "100",
+   "Ts": "0",
+   "x": "0.05",
+   "t": "100",
+   "plot": true
+  }
+ ],
+ "thermal.vapour_compression": [
+  {
+   "h1": "400",
+   "h2": "435",
+   "h3": "250"
+  }
+ ],
+ "transforms.convolution": [
+  {
+   "f": "t",
+   "g": "e^t"
+  }
+ ],
+ "transforms.fourier_series": [
+  {
+   "f": "x^2"
+  },
+  {
+   "f": "[('-pi', '-pi', 0), ('x', 0, 'pi')]",
+   "terms": "8"
+  },
+  {
+   "f": "x",
+   "interval": "(0, 2)",
+   "terms": "3"
+  }
+ ],
+ "transforms.fourier_transform": [
+  {
+   "f": "[('1', '-a', 'a')]"
+  },
+  {
+   "f": "e^(-a|x|)"
+  },
+  {
+   "f": "e^(-x^2/2)"
+  }
+ ],
+ "transforms.half_range_series": [
+  {
+   "f": "x",
+   "L": "pi",
+   "kind": "sine"
+  },
+  {
+   "f": "x",
+   "L": "2",
+   "kind": "cosine"
+  },
+  {
+   "f": "x (pi - x)",
+   "L": "pi",
+   "kind": "sine",
+   "terms": "6"
+  }
+ ],
+ "transforms.harmonic_analysis": [
+  {
+   "x": "[0, 60, 120, 180, 240, 300, 360]",
+   "y": "[1.98, 1.3, 1.05, 1.3, -0.88, -0.25, 1.98]",
+   "harmonics": "2",
+   "degrees": true
+  }
+ ],
+ "transforms.inverse_fourier_transform": [
+  {
+   "F": "2a/(a^2 + s^2)"
+  }
+ ],
+ "transforms.inverse_laplace": [
+  {
+   "F": "1/(s^2 + 2s + 5)"
+  }
+ ],
+ "transforms.inverse_z": [
+  {
+   "F": "z/((z - 1)(z - 2))"
+  },
+  {
+   "F": "z^2/((z - 1)(z - 1/2))"
+  }
+ ],
+ "transforms.laplace": [
+  {
+   "f": "e^(-t)"
+  }
+ ],
+ "transforms.laplace_periodic": [
+  {
+   "f": "[('1', 0, 'a'), ('-1', 'a', '2a')]",
+   "period": "2a"
+  }
+ ],
+ "transforms.parseval": [
+  {
+   "f": "x",
+   "interval": "('-pi', 'pi')"
+  }
+ ],
+ "transforms.solve_laplace": [
+  {
+   "ode": "y'' + 4y' + 3y = e^(-t)",
+   "ics": "y(0)=1, y'(0)=1"
+  },
+  {
+   "ode": "y'' + y = u(t - pi)",
+   "ics": "y(0)=0, y'(0)=0"
+  },
+  {
+   "ode": "q'' + 6q' + 9q = 18",
+   "ics": "q(0)=0, q'(0)=0"
+  }
+ ],
+ "vector.curl": [
+  {
+   "F": "[x y, y z, z x]"
+  }
+ ],
+ "vector.div": [
+  {
+   "F": "[x^2 y, y z, x z]"
+  }
+ ],
+ "vector.gauss": [
+  {
+   "F": "[4x z, -y^2, y z]",
+   "shape": "('box', (0, 1), (0, 1), (0, 1))"
+  },
+  {
+   "F": "[x, y, z]",
+   "shape": "('sphere', 'a')"
+  },
+  {
+   "F": "[x^3, y^3, z^3]",
+   "shape": "('cylinder', 'a', 'h')"
+  }
+ ],
+ "vector.grad": [
+  {
+   "phi": "x^2 y + y z^2"
+  }
+ ],
+ "vector.green": [
+  {
+   "P": "x y + y^2",
+   "Q": "x^2",
+   "region": "[('y', 'x^2', 'x'), ('x', 0, 1)]"
+  }
+ ],
+ "vector.is_solenoidal": [
+  {
+   "F": "[x + 3y, y - 2z, x - 2z]"
+  }
+ ],
+ "vector.laplacian": [
+  {
+   "phi": "x^2 + y^2 + z^2"
+  }
+ ],
+ "vector.line_integral": [
+  {
+   "F": "[3x^2 + 6y, -14y z, 20x z^2]",
+   "curve": "[t, t^2, t^3]",
+   "t_range": "(0, 1)"
+  },
+  {
+   "F": "x y",
+   "curve": "[cos t, sin t]",
+   "t_range": "(0, 'pi/2')",
+   "scalar": true
+  }
+ ],
+ "vector.stokes": [
+  {
+   "F": "[y, z, x]",
+   "surface": "[sin u cos v, sin u sin v, cos u]",
+   "u_range": "(0, 'pi/2')",
+   "v_range": "(0, '2pi')",
+   "boundary": "[('[cos t, sin t, 0]', (0, '2pi'))]"
+  }
+ ],
+ "vector.surface_integral": [
+  {
+   "F": "[18 z, -12, 3 y]",
+   "surface": "[u, v, (12 - 2u - 3v)/6]",
+   "u_range": "(0, 6)",
+   "v_range": "(0, '(12 - 2u)/3')"
+  }
+ ],
+ "vector.volume_integral": [
+  {
+   "f": "x y z",
+   "lims": "('z', 0, 1)\n('y', 0, 1)\n('x', 0, 1)"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{% macro block(b) %}
+{% if b.type == "math" %}<div class="math">{% if b.kind %}<p class="kind">{{ b.kind }}</p>{% endif %}<div class="formula">{{ b.mathml|mathml }}</div><button type="button" class="copy" data-copy="{{ b.text }}" aria-label="Copy as text">Copy</button></div>
+{% elif b.type == "value" %}<p class="value">{{ b.text }}</p>
+{% elif b.type == "text" %}<pre>{{ b.text }}</pre>
+{% elif b.type == "note" %}<p class="note">{{ b.text }}</p>
+{% elif b.type == "error" %}<pre class="error" role="alert">{{ b.text }}</pre>
+{% elif b.type == "call" %}<div class="call"><code>{{ b.text }}</code><button type="button" class="copy" data-copy="{{ b.text }}" aria-label="Copy the Python call">Copy</button></div>
+{% elif b.type == "figure" %}<img class="figure" src="{{ b.src }}" alt="{{ b.alt }}">
+{% elif b.type == "table" %}{% if b.title %}<p class="kind">{{ b.title }}</p>{% endif %}<div class="scroll"><table><thead><tr>{% for c in b.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead><tbody>{% for r in b.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% if b.more %}<p class="note">{{ b.more }} more rows not shown.</p>{% endif %}
+{% elif b.type == "items" %}<dl class="items">{% for i in b["items"] %}<dt>{{ i.name|label }}</dt><dd>{% for x in i.blocks %}{{ block(x) }}{% endfor %}</dd>{% endfor %}</dl>
+{% elif b.type == "section" %}<section>{% if b.title %}<h3>{{ b.title }}</h3>{% endif %}{% for x in b.blocks %}{{ block(x) }}{% endfor %}</section>
+{% elif b.type == "problem" %}<h2 class="problem">{% if b.plain %}{{ b.text }}{% else %}<code>{{ b.text }}</code>{% endif %}</h2>
+{% elif b.type == "answer" %}<p class="big"><span>{{ b.name }} =</span> {{ b.text }}</p>
+{% elif b.type == "equations" %}
+{% for e in b["items"] %}<article class="read"><p class="kind">{% if e.label %}Equation {{ e.label }}{% else %}Equation{% endif %}, page {{ e.page }}</p><img src="{{ e.src }}" alt="The equation as it appears in the document">{% if e.text %}<div class="call"><code>{{ e.text }}</code><button type="button" class="copy" data-copy="{{ e.text }}">Copy</button><a href="{{ url_for('workspace', text=e.text) }}">Open in workspace</a></div>{% endif %}{% if e.problem %}<p class="note">{{ e.problem }}</p>{% endif %}<details><summary>LaTeX</summary><pre>{{ e.latex }}</pre></details></article>
+{% else %}<p class="note">No equations were found. If this is a photo, try “Each line is an equation”.</p>{% endfor %}
+{% endif %}
+{% endmacro %}
+
+{% macro examples(endpoint, list) %}<p class="examples"><span>Try</span>{% for e in list %} <a href="{{ url_for(endpoint, example=loop.index0) }}">{{ e[0] }}</a>{% endfor %}</p>{% endmacro %}

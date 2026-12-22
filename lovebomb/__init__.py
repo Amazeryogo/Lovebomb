@@ -22,10 +22,11 @@ Maths toolkits:       linalg, calculus, transforms, vector, complex (complex_ana
                       optimize, advanced
 Engineering/science:  circuits, control, electronics, signals, em, power, mechanics, thermal, civil,
                       chemical, chemistry, biology, earth, computing, quantum, classical, statmech,
-                      solidstate, optics, atomic, relativity, mathphys
+                      solidstate, optics, atomic, relativity, mathphys, astro
+Finance:              finance
 
-The code lives in two files: ``_maths.py`` (parsing, Fn/ODE/PDE objects and the maths toolkits) and
-``_engineering.py`` (the science and engineering toolkits built on it).
+The code lives in ``_maths.py`` (parsing, Fn/ODE/PDE objects and the maths toolkits), ``_engineering.py``
+(the science and engineering toolkits built on it) and ``_finance.py`` (financial mathematics).
 """
 from __future__ import annotations
 
@@ -34,6 +35,7 @@ import re as _re
 import sys as _sys
 
 from . import _engineering, _maths
+from . import _finance  # noqa: F401  (adds the finance toolkit to _engineering.TOOLKITS)
 from ._maths import (ODE, PDE, Fn, InputError, display, ODESystem, ParseError, Relation, Result, Table, define, defined,
                      forget, load, loads, orthogonal_trajectories, parse, plot, save, system)
 from ._engineering import (Formula, FormulaSet, Quantity, UnitError, const, formula, formula_constants,

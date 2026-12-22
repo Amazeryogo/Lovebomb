@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Toolkits{% endblock %}
+{% block main %}
+<form method="get" action="{{ url_for('tools') }}" class="search" role="search">
+  <h1><label for="q">Find a calculation</label></h1>
+  <div class="row"><input id="q" name="q" type="search" value="{{ query }}" placeholder="bearing capacity, eigenvalues, half-life" maxlength="100"><button class="go">Search</button></div>
+</form>
+{% if query %}
+  {% if hits %}<ul class="tools">{% for tk, name, t in hits %}<li><a href="{{ url_for('tool', tk=tk, name=name) }}">{{ name|words }}</a> <span class="tag">{{ tk|subject }}</span><p>{{ t.doc.split("\n\n")[0] }}</p></li>{% endfor %}</ul>
+  {% else %}<p class="note">Nothing matches “{{ query }}”. Try one word, or browse the subjects below.</p>{% endif %}
+{% endif %}
+{% if not hits %}<ul class="subjects">{% for tk, tools in catalog.items() %}<li><a href="{{ url_for('toolkit', tk=tk) }}">{{ tk|subject }}</a> <span>{{ tools|length }}</span></li>{% endfor %}</ul>{% endif %}
+{% endblock %}

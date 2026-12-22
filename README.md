@@ -18,12 +18,15 @@ lb.mechanics.Beam("6 m").point("10 kN", at="2 m").udl("4 kN/m").solve()
 lb.control.TF("10/(s(s+2)(s+5))").margins()
 lb.astro.kepler(a="1 AU")                                # P ≈ 365.25 days
 
+lb.finance.loan("₹20,00,000", "9%", years=20)            # 17,994.52 a month
+lb.finance.black_scholes(100, 100, "5%", "20%", T=1)     # call 10.45, put 5.57
+
 lb.formula("E = h c / lambda")(lambda_="500 nm")        # E = 3.97289e-19 J
 
 lb.find("bearing capacity")                              # which function does …?
 ```
 
-It covers a full engineering-maths syllabus (calculus, ODEs and PDEs, linear algebra, transforms, complex analysis, numerical methods, probability and statistics, discrete maths, optimisation), plus 23 science and engineering toolkits, from circuits and control to thermodynamics, soils, chemistry, quantum mechanics and astrophysics.
+It covers a full engineering-maths syllabus (calculus, ODEs and PDEs, linear algebra, transforms, complex analysis, numerical methods, probability and statistics, discrete maths, optimisation), plus 23 science and engineering toolkits, from circuits and control to thermodynamics, soils, chemistry, quantum mechanics and astrophysics, and a financial mathematics toolkit.
 
 ## Install
 
@@ -176,6 +179,7 @@ this result has no 'Ra'. Did you mean 'R_a'?
 | `atomic` | Bohr model and series, fine structure, Zeeman, term symbols, rotation–vibration spectra, decay chains, SEMF, Q-values |
 | `relativity` | Lorentz kinematics, four-momentum, thresholds, Doppler, Einstein tensor, Schwarzschild, precession, cosmology |
 | `astro` | Kepler's third law, vis-viva orbits, Hohmann transfers, Hill sphere, Roche limit, Stefan–Boltzmann stars, magnitudes and distance modulus, parallax, main-sequence scalings, Schwarzschild/Eddington/Chandrasekhar/Hawking, Jeans mass, Lane–Emden polytropes, transits, radial velocity, redshift |
+| `finance` | present value, loans, NPV/IRR, bonds (yield, duration, convexity), yield curves, forwards, Black–Scholes and Greeks, trees, implied volatility, option strategies, portfolios, CAPM, VaR, GARCH, Itô's lemma, simulated SDEs, HJM, CVA, Ross recovery |
 | `mathphys` | special functions, Green's functions, curvilinear operators, Picard, phase planes, Jordan form, series tests |
 
 Descriptive topics with nothing to compute (cell biology, manufacturing, operating systems, databases, VLSI layout, code-based RCC/steel design, steam tables, organic mechanisms) are left out on purpose.

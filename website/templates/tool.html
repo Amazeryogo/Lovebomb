@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ t.name|title_words if t.toolkit == 'finance' else t.name|words|capitalize }}{% endblock %}
+{% block main %}
+<p class="crumb">{% if t.toolkit == "finance" %}<a href="{{ url_for('finance') }}">Finance</a>{% else %}<a href="{{ url_for('tools') }}">Toolkits</a> / <a href="{{ url_for('toolkit', tk=t.toolkit) }}">{{ t.toolkit|subject }}</a>{% endif %}</p>
+<div class="split">
+  <form method="post" action="{{ url_for('tool', tk=t.toolkit, name=t.name) }}" data-live>
+    <h1>{{ t.name|title_words if t.toolkit == 'finance' else t.name|words|capitalize }}</h1>
+    {% if t.doc %}<pre class="doc">{{ t.doc }}</pre>{% endif %}
+    {% for f in t.fields %}
+      {% set v = values.get(f.name, "") %}
+      {% if f.kind == "flag" %}<label class="check"><input type="checkbox" name="a:{{ f.name }}" value="yes"{% if values.get(f.name, f.default) %} checked{% endif %}> {{ f.name|words }}</label>
+      {% elif f.kind in ("list", "named") %}<label class="tall"><span>{{ f.name|words }}</span> <small>{{ "one per line" if f.kind == "list" else "one “name = value” per line" }}</small><textarea name="a:{{ f.name }}" rows="3" class="code" spellcheck="false" maxlength="4000">{{ v }}</textarea></label>
+      {% elif "\n" in v|string %}<label class="tall"><span>{{ f.name }}</span><textarea name="a:{{ f.name }}" rows="5" class="code" spellcheck="false" maxlength="4000">{{ v }}</textarea></label>
+      {% else %}<label class="pair"><span>{{ f.name }}</span><input name="a:{{ f.name }}" value="{{ v }}" class="code" autocomplete="off" spellcheck="false" maxlength="4000"{% if f.required %} required{% endif %} placeholder="{{ f.default if f.default else ('' if f.required else 'optional') }}"></label>{% endif %}
+    {% endfor %}
+    <div class="row"><button class="go">Calculate</button></div>
+    {% if examples|length > 1 %}<p class="examples"><span>Try</span>{% for e in examples %} <a href="{{ url_for('tool', tk=t.toolkit, name=t.name, example=loop.index0) }}">Example {{ loop.index }}</a>{% endfor %}</p>{% endif %}
+    <details class="help"><summary>How to fill in the boxes</summary><p>{% if t.toolkit == 'finance' %}Rates as <code>9%</code>, amounts as <code>₹20,00,000</code>, <code>20 lakh</code> or <code>$2 million</code>, times as <code>6 months</code>. {% endif %}Numbers, or numbers with units such as <code>5 mm</code>. Matrices as <code>1 2; 3 4</code>. Lists as <code>[1, 2, 3]</code>. Functions as <code>sin(x)/x</code>.</p></details>
+  </form>
+  {% set hint = "The answer appears here, with the Python call that gives it." %}{% include "_result.html" %}
+</div>
+{% endblock %}

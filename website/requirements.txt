@@ -1,0 +1,2 @@
+flask>=3.1
+lovebomb            # from this repository: pip install -e ..

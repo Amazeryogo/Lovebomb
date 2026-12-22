@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="split">
+  <form method="post" action="{{ url_for('workspace') }}" data-live>
+    <h1><label for="text">Write it as you would on paper</label></h1>
+    <textarea id="text" name="text" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="4000">{{ text }}</textarea>
+    <div class="row"><button class="go">Solve</button><kbd>⌘ or Ctrl + Enter</kbd></div>
+    <p class="examples"><span>Try</span>{% for name, ex in examples %} <a href="{{ url_for('workspace', text=ex) }}" data-fill="{{ ex }}">{{ name }}</a>{% endfor %}</p>
+    <details class="help"><summary>What you can write</summary>
+      <dl>
+        <dt><code>f(x) = A sin(w x)</code></dt><dd>a function; later lines can use f</dd>
+        <dt><code>y'' + 3y' + 2y = 0</code></dt><dd>a differential equation, with <code>y(0) = 1, y'(0) = 0</code> on the next line</dd>
+        <dt><code>u_t = k u_xx</code></dt><dd>a partial differential equation, with <code>u(x, 0) = sin(pi x)</code> on the next line</dd>
+        <dt><code>x' = y; y' = -x</code></dt><dd>a system, separated by semicolons</dd>
+        <dt><code>x^2 + y^2 = 1</code></dt><dd>any equation</dd>
+        <dt><code>x = 0..20</code></dt><dd>the range to plot</dd>
+        <dt><code>k = 0.1</code></dt><dd>the value of a constant</dd>
+      </dl>
+      <p>LaTeX works too. Anything after # is ignored.</p>
+    </details>
+  </form>
+  {% set hint = "Solutions, derivatives and plots appear here." %}{% include "_result.html" %}
+</div>
+{% endblock %}

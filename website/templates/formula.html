@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% from "_macros.html" import block, examples as ex %}
+{% block title %}Formulas{% endblock %}
+{% block main %}
+<div class="split">
+  <form method="post" action="{{ url_for('formula') }}">
+    <h1><label for="text">Formula</label></h1>
+    <input id="text" name="text" class="code" value="{{ form.text }}" placeholder="E = hc/lambda" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="4000">
+    {% if info %}<input type="hidden" name="made_for" value="{{ form.text }}">
+    <fieldset><legend>Fill in what you know, with units, and leave one box empty</legend>
+      {% for v in info.variables %}<label class="pair"><span>{{ v }}</span><input name="v:{{ v }}" value="{{ form.known.get(v, '') }}" class="code" autocomplete="off" spellcheck="false" placeholder="unknown"></label>{% endfor %}
+      <label class="pair"><span>answer in</span><input name="unit" value="{{ form.unit }}" class="code" autocomplete="off" spellcheck="false" placeholder="any unit"></label>
+    </fieldset>{% endif %}
+    <div class="row"><button class="go">{{ "Calculate" if info else "Read formula" }}</button></div>
+    {{ ex("formula", examples) }}
+  </form>
+  <div id="answer" class="answer" aria-live="polite">
+    {% if info %}<div class="math"><div class="formula">{{ info.mathml|mathml }}</div></div>{% endif %}
+    {% for b in blocks or [] if b.type != "formula" %}{{ block(b) }}{% endfor %}
+    {% if info and info.constants %}<h3>Constants filled in for you</h3><div class="scroll"><table><tbody>{% for c in info.constants %}<tr><th scope="row">{{ c.name }}</th><td>{{ c.value }}</td><td>{{ c.what }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+    {% if not blocks %}<p class="empty">Physical constants such as h, c and k_B are recognised, and units are checked and converted.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}
