@@ -1,8 +1,12 @@
 """Textbook checks for lovebomb. Run: pytest -q."""
 import math
+import time
 
+import numpy as np
 import pytest
 import sympy as sp
+from scipy.integrate import solve_ivp
+from scipy.linalg import expm
 
 import lovebomb as lb
 
@@ -57,6 +61,75 @@ def test_rc_and_rlc_transients():
     rlc = lb.circuits.Circuit("V1 1 0 10\nR1 1 2 2\nL1 2 3 1\nC1 3 0 0.25")
     v3 = rlc.transient("V(3)")["V(3)"]
     assert close(v3.subs(lb.t, 100), 10)
+
+
+@pytest.mark.parametrize("R, L, C", [
+    ("100", "10m", "1u"),      # underdamped, sin and cos of an irrational frequency
+    ("101", "10m", "1u"),      # underdamped, no tidy phase angle
+    ("200", "10m", "1u"),      # critically damped
+    ("250", "10m", "1u"),      # overdamped, rational poles
+    ("230", "10m", "1u"),      # overdamped, irrational poles
+    ("10k", "10m", "1u"),      # very stiff: e^(-at) cosh(bt) would overflow
+])
+def test_rlc_transient_with_real_component_values_is_quick_and_right(R, L, C):
+    # SymPy used to factor e^(-5000 t) as a degree-5000 polynomial, taking minutes
+    start = time.perf_counter()
+    res = lb.circuits.Circuit(f"V1 1 0 10\nR1 1 2 {R}\nL1 2 3 {L}\nC1 3 0 {C}").transient("V(3)", "I(L1)")
+    assert time.perf_counter() - start < 5         # about 0.2 s; the margin is for slow CI machines
+    r, l, c = (float(lb.value(x + unit)) for x, unit in ((R, "ohm"), (L, "H"), (C, "F")))
+    # the same circuit as an ODE in v (capacitor) and i, solved numerically
+    slowest = min(abs(np.roots([1, r / l, 1 / (l * c)]).real))
+    ts = np.linspace(0, 8 / slowest, 100)
+    ref = solve_ivp(lambda _, y: [y[1] / c, (10 - r * y[1] - y[0]) / l], (0, ts[-1]), [0, 0],
+                    t_eval=ts, method="Radau", rtol=1e-8, atol=1e-11)
+    for got, want in zip(res.values(), ref.y):
+        assert np.allclose(sp.lambdify(lb.t, got, "numpy")(ts), want, rtol=0, atol=1e-6 * abs(want).max())
+
+
+def test_transient_leaves_unrelated_fast_rates_as_a_plain_sum():
+    # poles at -5000 and -5003 share no useful common factor
+    f = lb.transforms.inverse_laplace("1/((s + 5000)(s + 5003))")
+    assert str(f) == "exp(-5000*t)/3 - exp(-5003*t)/3"
+
+
+@pytest.mark.parametrize("sections", [2, 5])
+def test_multi_loop_transient_is_quick_and_right(sections):
+    # an R-L-C ladder: the denominator has no exact factors, so its poles are found numerically
+    n = sections
+    net = "V1 a0 0 10\n" + "\n".join(f"R{k} a{k - 1} b{k} 50\nL{k} b{k} a{k} 10m\nC{k} a{k} 0 {k}u"
+                                     for k in range(1, n + 1))
+    start = time.perf_counter()
+    res = lb.circuits.Circuit(net).transient("V(a1)", f"V(a{n})", "I(L1)")
+    assert time.perf_counter() - start < 5         # about 0.3 s; the margin is for slow CI machines
+
+    def ladder(_, y):
+        v, i = [10, *y[:n]], [*y[n:], 0]
+        return ([(i[k] - i[k + 1]) / ((k + 1) * 1e-6) for k in range(n)]
+                + [(v[k] - v[k + 1] - 50 * i[k]) / 1e-2 for k in range(n)])
+    ts = np.linspace(0, 1e-2, 100)
+    ref = solve_ivp(ladder, (0, ts[-1]), [0] * (2 * n), t_eval=ts, method="Radau", rtol=1e-8, atol=1e-11).y
+    for got, want in zip(res.values(), (ref[0], ref[n - 1], ref[n])):
+        assert np.allclose(sp.lambdify(lb.t, got, "numpy")(ts), want, rtol=0, atol=1e-6 * abs(want).max())
+
+
+@pytest.mark.parametrize("den", [
+    "s^3 + 0.0003s^2 + 4*10^(-8)*s + 10^(-12)",         # slow poles, which used to be merged into one
+    "s^3 + 3*10^7*s^2 + 4*10^14*s + 10^21",             # fast poles
+    "(s^3 + s^2 + 3s + 1)^2",                           # repeated complex poles
+    "(s + 1)(s + 1.0001)(s^3 + 2s^2 + 3s + 1)",         # nearly equal poles
+])
+def test_numeric_inverse_laplace_at_any_time_scale(den):
+    f = lb.control.TF(f"1/({den})").impulse()
+    d = np.array(sp.Poly(lb.value(den), lb.s).all_coeffs(), dtype=float)
+    T = 5 / min(abs(np.roots(d).real))
+    # the impulse response of the companion form, with time measured in units of T
+    a = d[1:] / d[0] * T ** np.arange(1, len(d))
+    A = np.eye(len(a), k=1)
+    A[-1] = -a[::-1]
+    ts = np.linspace(0.02, 1, 50)
+    want = np.array([expm(A * u)[0, -1] for u in ts]) * T ** (len(a) - 1) / d[0]
+    got = sp.lambdify(lb.t, f, "numpy")(ts * T)
+    assert np.allclose(got, want, rtol=0, atol=1e-6 * abs(want).max())
 
 
 def test_switching_and_loop_analysis():

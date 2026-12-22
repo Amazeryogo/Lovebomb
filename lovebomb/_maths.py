@@ -4378,13 +4378,42 @@ def laplace(f):
 
 def _tidy(e, v):
     """Pick the most textbook-looking of a few equivalent forms."""
-    simp = sp.simplify(e)
-    cands = [simp, sp.factor(simp), sp.expand(simp)]
     def cost(c):
         trig_pow = sum(1 for p in c.atoms(sp.Pow) if p.base.func in (sp.sin, sp.cos))
         return sp.count_ops(c) + 10 * trig_pow
-    best = min(cands, key=cost)
-    return best
+    def best(f):
+        simp = sp.simplify(f)
+        return min([simp, sp.factor(simp), sp.expand(simp)], key=cost)
+    return _at_unit_rate(best, e, v)
+
+
+_MAX_EXP_DEGREE = 40
+
+
+def _at_unit_rate(simplify, e, v):
+    """``simplify(e)``, but quick when e holds fast exponentials such as e^(−5000 v).
+
+    SymPy factors e^(−5000 v) as the 5000th power of e^v, which takes minutes. So the rates' common
+    factor is moved into v first (−5000 and −20000 become −1 and −4) and put back afterwards. Rates
+    that still differ too much (−1 and −5003) leave e as its plain expanded sum.
+    """
+    rates = []
+    for a in e.atoms(sp.exp, sp.sinh, sp.cosh, sp.tanh, sp.coth):
+        for term in sp.Add.make_args(sp.expand(a.args[0])):
+            k = term.diff(v)
+            if k != 0 and not k.has(v):
+                c = k.as_coeff_Mul()[0]
+                if c.is_Rational:
+                    rates.append(abs(c))
+    if not rates:
+        return simplify(e)
+    den = sp.ilcm(1, *(c.q for c in rates))
+    if max(rates) * den <= _MAX_EXP_DEGREE:          # the degree SymPy would see
+        return simplify(e)
+    unit = sp.Rational(sp.igcd(0, *(c * den for c in rates)), den)
+    if max(rates) / unit > _MAX_EXP_DEGREE:
+        return sp.expand(e)
+    return simplify(sp.expand(e.subs(v, v / unit))).subs(v, unit * v)
 
 
 def inverse_laplace(F):

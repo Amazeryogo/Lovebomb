@@ -786,24 +786,89 @@ def _poly(e):
     return sp.Poly(sp.expand(e), s)
 
 
-def _real_expr(terms):
-    """Σ r e^{pt} with complex-conjugate pairs folded into real cos/sin form."""
-    out, used = 0, set()
-    for i, (r, p) in enumerate(terms):
-        if i in used:
+def _poles(d):
+    """Roots of a real polynomial in s as [(root, multiplicity)] in the current mpmath precision.
+
+    Real roots are exactly real, complex ones are given once (Im > 0), and roots that agree to about
+    1e-6 are merged into one repeated root, as rounded coefficients split them.
+    """
+    import mpmath as mp
+    found = []
+    for q, m in d.sqf_list()[1]:
+        k = 0
+        while q.eval(0) == 0:                      # a pole at the origin is exactly 0
+            q, k = sp.quo(q, sp.Poly(s, s)), k + 1
+        found += [(mp.mpf(0), m)] * k
+        if q.degree() < 1:
             continue
-        if abs(p.imag) < 1e-10:
-            out += sp.Float(r.real, 8) * sp.exp(sp.Float(p.real, 8) * t)
-            continue
-        for k in range(i + 1, len(terms)):
-            if k not in used and abs(terms[k][1] - p.conjugate()) < 1e-8:
-                used.add(k)
+        cs = [mp.mpf(c.p) / c.q for c in q.monic().all_coeffs()]
+        n = len(cs) - 1
+        size = mp.root(abs(cs[-1]), n)             # solve with roots of size ~1 whatever the time scale
+        zs = mp.polyroots([c / size ** i for i, c in enumerate(cs)], maxsteps=500, extraprec=200)
+        zs = sorted(zs, key=lambda z: abs(mp.im(z)))
+        real = q.count_roots()
+        found += [(mp.re(z) * size, m) for z in zs[:real]]
+        for z in zs[real:]:
+            if mp.im(z) > 0:
+                re_ = mp.re(z) if abs(mp.re(z)) > mp.mpf(10) ** -25 * abs(z) else mp.mpf(0)
+                found.append((mp.mpc(re_, mp.im(z)) * size, m))
+    merged = []
+    for z, m in found:
+        if mp.im(z) and abs(mp.im(z)) < 1e-6 * abs(z):
+            z, m = mp.re(z), 2 * m
+        for i, (z2, m2) in enumerate(merged):
+            if abs(z - z2) < 1e-6 * max(abs(z), abs(z2)):
+                merged[i] = ((z * m + z2 * m2) / (m + m2), m + m2)
                 break
-        a, b = p.real, abs(p.imag)
-        rr = r if p.imag > 0 else r.conjugate()
-        out += sp.exp(sp.Float(a, 8) * t) * (sp.Float(2 * rr.real, 8) * sp.cos(sp.Float(b, 8) * t)
-                                            - sp.Float(2 * rr.imag, 8) * sp.sin(sp.Float(b, 8) * t))
-    return out
+        else:
+            merged.append((z, m))
+    return merged
+
+
+def _numeric_ilaplace(n, d):
+    """Inverse Laplace of n(s)/d(s) by partial fractions at numeric poles, to 8 digits, in real form."""
+    import mpmath as mp
+
+    def rational(c):                               # floats by their shortest decimal; π, √2 to 40 digits
+        return c if c.is_Rational else sp.nsimplify(c, rational=True) if c.is_Float else sp.Rational(str(c.evalf(40)))
+    n, d = (sp.Poly([rational(c) for c in _poly(e).all_coeffs()], s) for e in (n, d))
+    n = n.rem(d)                                   # a polynomial part is only impulses at t = 0
+    with mp.workdps(50):
+        half = _poles(d)
+        poles = half + [(mp.conj(z), m) for z, m in half if mp.im(z)]
+        gap = min((abs(z - z2) / max(abs(z), abs(z2)) for i, (z, _) in enumerate(poles)
+                   for z2, _ in poles[:i]), default=1)
+        # terms from close poles nearly cancel, so they need more digits
+        dig = 8 if gap > 0.01 else min(17, 8 + int(mp.ceil(-mp.log10(gap))))
+        num = [mp.mpf(c.p) / c.q for c in (c / d.LC() for c in n.all_coeffs())]
+
+        def fl_(v):
+            return sp.Float(mp.nstr(v, dig + 3), dig)
+        out = 0
+        for z, m in half:
+            g, cs = [], num                        # Taylor series of (s − z)^m n/d about s = z
+            for _ in range(m):
+                rem = [mp.mpc(0)]
+                for c in cs:
+                    rem.append(rem[-1] * z + c)
+                g.append(rem[-1])
+                cs = rem[1:-1]
+            for z2, m2 in poles:
+                for _ in range(m2 if z2 != z else 0):
+                    for k in range(m):
+                        g[k] = (g[k] - (g[k - 1] if k else 0)) / (z - z2)
+            for k, c in enumerate(g):
+                r = m - 1 - k
+                c = c / mp.factorial(r)
+                env = t ** r * sp.exp(fl_(mp.re(z)) * t) if mp.re(z) else t ** r
+                if not mp.im(z):
+                    out += fl_(mp.re(c)) * env if c else 0
+                    continue
+                w = fl_(mp.im(z)) * t
+                tiny = mp.mpf(10) ** -25 * abs(c)
+                cosine, sine = (fl_(2 * v) if abs(v) > tiny else 0 for v in (mp.re(c), mp.im(c)))
+                out += env * (cosine * sp.cos(w) - sine * sp.sin(w))
+    return sp.sympify(out)
 
 
 def ilaplace(F):
@@ -812,27 +877,12 @@ def ilaplace(F):
     F = sp.cancel(_control_sv(F))
     if F == 0:
         return sp.Integer(0)
-    if F.has(sp.exp) or F.free_symbols - {s}:
+    if F.free_symbols - {s} or not F.is_rational_function(s):
         return _tv(sf.transforms.inverse_laplace(F))
     n, d = sp.fraction(F)
     if all(sp.degree(f, s) <= 2 for f, _ in sp.factor_list(d)[1]):
         return _tv(sf.transforms.inverse_laplace(F))
-    from scipy import signal
-    num = [float(c) for c in _poly(n).all_coeffs()]
-    den = [float(c) for c in _poly(d).all_coeffs()]
-    r, p, k = signal.residue(num, den)
-    # repeated roots: scipy returns them in order with powers 1..m
-    terms, out = [], 0
-    p_round = [complex(round(x.real, 9), round(x.imag, 9)) for x in p]
-    counts = {}
-    for ri, pi, pr in zip(r, p, p_round):
-        counts[pr] = counts.get(pr, 0) + 1
-        m = counts[pr]
-        if m == 1:
-            terms.append((complex(ri), complex(pi)))
-        else:
-            out += sp.Float(complex(ri).real, 8) * t ** (m - 1) / math.factorial(m - 1) * sp.exp(sp.Float(complex(pi).real, 8) * t)
-    return sp.nsimplify(0) + _real_expr(terms) + out
+    return _numeric_ilaplace(n, d)
 
 
 class TF:
@@ -2060,7 +2110,7 @@ class Circuit:
         if A.shape[0] == 0:
             return {}, {}, elems
         try:
-            x = A.LUsolve(z)
+            x = (_solve_rational(A, z) if mode == "s" else None) or A.LUsolve(z)
         except (ValueError, ZeroDivisionError):
             sol = sp.solve(list(A * sp.Matrix(sp.symbols(f"x0:{len(unknowns)}")) - z),
                            sp.symbols(f"x0:{len(unknowns)}"), dict=True)
@@ -2260,8 +2310,7 @@ class Circuit:
         out = Result()
         for tg in targets:
             X = _simp_s(self._target(tg, V, Ib, elems, "s", None))
-            x = sp.simplify(sf.transforms.inverse_laplace(X)) if X != 0 else sp.Integer(0)
-            x = _bind_t(x)
+            x = _tidy_response(ilaplace(X)) if X != 0 else sp.Integer(0)
             out[tg] = x
             if show_s:
                 out[tg + " (s)"] = X
@@ -2474,6 +2523,25 @@ def _diff(V, a, b):
     return sp.simplify(va - vb)
 
 
+def _solve_rational(A, z):
+    """x with A x = z, exactly, cancelling at every step (plain LU lets the expressions in s balloon).
+
+    None if the entries aren't rational functions or A is singular.
+    """
+    from sympy.polys.matrices import DomainMatrix
+    from sympy.polys.matrices.exceptions import DMNonInvertibleMatrixError
+    if not all(e.is_rational_function() for e in [*A, *z]):
+        return None
+    dA, dz = DomainMatrix.from_Matrix(A), DomainMatrix.from_Matrix(z)
+    field = dA.domain.unify(dz.domain).get_field()
+    if not field.is_Exact:
+        return None
+    try:
+        return dA.convert_to(field).lu_solve(dz.convert_to(field)).to_Matrix()
+    except DMNonInvertibleMatrixError:
+        return None
+
+
 def _simp_s(e):
     e = sp.sympify(e)
     if e.is_rational_function(s):
@@ -2487,6 +2555,32 @@ def _circuits_bind_s(e):
 
 def _bind_t(e):
     return e.xreplace({x: t for x in e.free_symbols if x.name == "t"})
+
+
+def _tidy_response(x):
+    """Simplify a time response, keeping it a sum of decaying terms.
+
+    Forms such as e^(−at) sinh(bt) or (e^(15000t) − 1) e^(−20000t) are equal on paper but overflow to
+    nan when evaluated, so real unequal poles are written as two exponentials.
+    """
+    if x.has(sp.Float):                  # numeric partial fractions are already in their final form
+        return x
+    if x.free_symbols - {t}:
+        return sp.simplify(x)
+    if x.has(sp.exp) and x.has(sp.sinh, sp.cosh):
+        coeffs = {}
+        for term in sp.Add.make_args(sp.expand(x.rewrite(sp.exp))):
+            c, exps = term.as_independent(sp.exp)
+            rate = sp.expand(sum(a.args[0] for a in sp.Mul.make_args(exps) if isinstance(a, sp.exp)))
+            rest = sp.Mul(*(a for a in sp.Mul.make_args(exps) if not isinstance(a, sp.exp)))
+            key = rest * sp.exp(sp.collect(rate, t))
+            coeffs[key] = coeffs.get(key, 0) + c
+        return sp.Add(*(sp.radsimp(c) * k for k, c in coeffs.items()))
+
+    def grows(e):
+        return any(sp.expand(a.args[0]).coeff(t).is_positive for a in e.atoms(sp.exp))
+    y = sf._at_unit_rate(sp.simplify, x, t)
+    return x if grows(y) and not grows(x) else y
 
 
 def _time_scale(exprs):
