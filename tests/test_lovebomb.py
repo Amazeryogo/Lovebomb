@@ -367,3 +367,24 @@ def test_plots_run(tmp_path):
     lb.control.TF("10/(s(s+2)(s+5))").bode(show=False, save=tmp_path / "b.png")
     lb.mechanics.Beam(4).point(1, 2).plot(show=False, save=tmp_path / "beam.png")
     assert (tmp_path / "b.png").exists() and (tmp_path / "beam.png").exists()
+
+
+@pytest.mark.parametrize("F, exact", [
+    # 1/((s + a)^2 + w^2)^2  ->  e^(-at) (sin wt - wt cos wt)/(2 w^3)
+    ("1/(s^2 + 7s/10 + 33/10)^2", lambda t, a=.35, w=math.sqrt(3.3 - .35 ** 2):
+        math.exp(-a * t) * (math.sin(w * t) - w * t * math.cos(w * t)) / (2 * w ** 3)),
+    # s/(s^2 + w^2)^2  ->  t sin(wt)/(2w)
+    ("s/(s^2 + 2/7)^2", lambda t, w=math.sqrt(2 / 7): t * math.sin(w * t) / (2 * w)),
+    # 1/(s^2 + w^2)^3  ->  ((3 - w^2 t^2) sin wt - 3wt cos wt)/(8 w^5)
+    ("3/(3s^2 + 1)^3", lambda t, w=math.sqrt(1 / 3):
+        ((3 - (w * t) ** 2) * math.sin(w * t) - 3 * w * t * math.cos(w * t)) / (8 * w ** 5) / 9),
+    ("exp(-2s)/(s^2 + 1/3)^2", lambda t, w=math.sqrt(1 / 3): 0 if t < 2 else
+        (math.sin(w * (t - 2)) - w * (t - 2) * math.cos(w * (t - 2))) / (2 * w ** 3)),
+])
+def test_inverse_laplace_repeated_complex_poles_with_fractions(F, exact):
+    """SymPy's own transform is on the wrong branch here once wt passes pi, without a warning."""
+    f = lb.transforms.inverse_laplace(F)
+    assert not f.has(sp.I)
+    var = next(x for x in f.free_symbols if x.name == "t")
+    for at in (0.7, 1.9, 3.1, 6.4, 17.3):
+        assert abs(complex(f.subs(var, at)) - exact(at)) < 1e-9 * max(1, abs(exact(at)))

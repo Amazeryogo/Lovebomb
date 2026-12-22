@@ -4416,11 +4416,79 @@ def _at_unit_rate(simplify, e, v):
     return simplify(sp.expand(e.subs(v, v / unit))).subs(v, unit * v)
 
 
+def _repeated_pair(term):
+    """L⁻¹ of (αs + β)/(s² + bs + c)^m for m ≥ 2 and complex poles; None for any other term.
+
+    With a = b/2 and w² = c − a², gₘ = L⁻¹{1/(s² + w²)^m} and hₘ = L⁻¹{s/(s² + w²)^m} follow from
+    differentiating in s:  hₘ = t gₘ₋₁/(2(m−1)),  gₘ = [(2m−3) gₘ₋₁ − t hₘ₋₁]/(2(m−1)w²).
+    """
+    n, d = sp.fraction(sp.together(term))
+    if not d.is_polynomial(_S) or d.free_symbols - {_S}:
+        return None
+    k, factors = sp.factor_list(d, _S)
+    if len(factors) != 1 or factors[0][1] < 2 or sp.degree(factors[0][0], _S) != 2:
+        return None
+    (q, m), = factors
+    lead, b, c = sp.Poly(q, _S).all_coeffs()
+    a = b / lead / 2
+    w2 = c / lead - a ** 2
+    if not w2.is_positive or sp.degree(n, _S) > 1:
+        return None
+    w = sp.sqrt(w2)
+    g, h = sp.sin(w * _T) / w, sp.cos(w * _T)
+    for j in range(2, m + 1):
+        g, h = ((2 * j - 3) * g - _T * h) / (2 * (j - 1) * w2), _T * g / (2 * (j - 1))
+    alpha, beta = n.coeff(_S, 1), n.subs(_S, 0)
+    return sp.exp(-a * _T) * sp.expand((alpha * h + (beta - a * alpha) * g) / (k * lead ** m))
+
+
+def _inverse_repeated(F):
+    """L⁻¹ of a rational F(s), or of delayed ones e^(−as) F(s), that has repeated complex poles. None otherwise.
+
+    SymPy's own transform takes fractional powers of e^(iwt) for these, which is wrong once wt passes π.
+    """
+    delays = {a: sp.Dummy() for a in F.atoms(sp.exp) if a.has(_S)}
+    E = F.xreplace(delays)
+    n, d = sp.fraction(sp.together(E))
+    if not E.is_rational_function(_S) or any(not a.args[0].is_polynomial(_S) for a in delays):
+        return None
+    under = 0                                         # e^(as) may also be written in the denominator
+    if delays and d.has(*delays.values()):
+        k, factors = sp.factor_list(d, _S, *delays.values())
+        d = k
+        for q, m in factors:
+            a = next((a for a, x in delays.items() if x == q), None)
+            if a is not None:
+                under += m * a.args[0]
+            elif q.has(*delays.values()):
+                return None
+            else:
+                d *= q ** m
+    if not any(m > 1 and sp.degree(q, _S) == 2 for q, m in sp.factor_list(d, _S)[1]):
+        return None
+    pieces = sp.Poly(n, *delays.values()).terms() if delays else [((), n)]
+    out, found = 0, False
+    for powers, c in pieces:
+        rate = sp.expand(sum(p * a.args[0] for p, a in zip(powers, delays)) - under)
+        wait = -rate.coeff(_S, 1)
+        if sp.degree(rate, _S) > 1 or not wait.is_nonnegative:
+            return None
+        f = 0
+        for term in sp.Add.make_args(sp.apart(c / d, _S)):
+            g = _repeated_pair(term)
+            found = found or g is not None
+            f += g if g is not None else sp.inverse_laplace_transform(term, _S, _T).subs(sp.Heaviside(_T), 1)
+        out += sp.exp(rate.coeff(_S, 0)) * (f.subs(_T, _T - wait) * sp.Heaviside(_T - wait) if wait else f)
+    return out if found else None
+
+
 def inverse_laplace(F):
     """L⁻¹{F(s)} = f(t), t > 0 (the Heaviside(t) factor is dropped)."""
     e = _lex(F)
     parts = sp.apart(e, _S) if e.is_rational_function(_S) else e
-    f = sp.inverse_laplace_transform(parts, _S, _T)
+    f = _inverse_repeated(e)
+    if f is None:
+        f = sp.inverse_laplace_transform(parts, _S, _T)
     f = f.subs(sp.Heaviside(_T), 1)
     def cost(c):
         trig_pow = sum(1 for p in c.atoms(sp.Pow) if p.base.func in (sp.sin, sp.cos))
